@@ -70,6 +70,7 @@ export function getPrimaryTopic(article: KnowledgeLike): PrimaryTopic {
   if (title === "酒店要不要装充电桩？先看住客停车多久、车位够不够") return 'investment'
   if (title === "轻资产酒店集团扩张，争取合同的资金该投向哪里？") return 'investment'
   if (title === "酒店收购一票否决信号：尽调出现哪四类硬伤必须立即放弃交易") return 'investment'
+  if (title === "酒店收购估值：翻牌改造前必须核清的五项隐性负债") return 'investment'
   if (title === "酒店餐饮，该自营还是外包") return 'operations'
   if (title === "酒店早餐含在房价里，账应该怎么拆") return 'operations'
   if (title === "酒店宴会，这场会该不该接") return 'operations'
