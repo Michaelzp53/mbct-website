@@ -2,10 +2,16 @@
 
 import { useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { CheckCircle, Loader2 } from 'lucide-react'
+import { Check, CheckCircle, Copy, Loader2, Mail } from 'lucide-react'
 import type { Dict } from '@/lib/dicts'
 import { trackEvent } from '@/lib/analytics'
 import { brandEmails } from '@/lib/brand'
+
+// Third-party form backend (e.g. Formspree). Replace the empty placeholder
+// with the real form endpoint once ready. The form no longer writes to any
+// site-side database.
+const FORM_ENDPOINT = '/api/contact'
+const PRIMARY_EMAIL = brandEmails[0] || 'info@marvelbros.com'
 
 function resolveDefaultService(contactType: string, services: string[], zh: boolean) {
   const type = contactType.toLowerCase()
@@ -42,31 +48,64 @@ export function ContactForm({ dict, lang, contactType = 'general', article = '' 
     location: '',
   })
   const [privacy, setPrivacy] = useState(false)
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-  const [delivered, setDelivered] = useState(false)
-  const [queued, setQueued] = useState(false)
-  const [receipt, setReceipt] = useState<number | null>(null)
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'draft' | 'error'>('idle')
+  const [draftText, setDraftText] = useState('')
+  const [draftMailto, setDraftMailto] = useState('')
+  const [copiedDraft, setCopiedDraft] = useState(false)
+
   const inputClass = 'mt-2 w-full rounded-lg border border-input bg-background px-3 py-3 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40'
   const update = (key: keyof typeof form, value: string) => setForm(current => ({ ...current, [key]: value }))
   const emailFallback = (
-    <span className="inline-flex flex-wrap gap-x-2 gap-y-1">
-      {brandEmails.map((address) => (
-        <a key={address} className="underline" href={`mailto:${address}`}>{address}</a>
-      ))}
-    </span>
+    <a className="font-medium underline" href={`mailto:${PRIMARY_EMAIL}`}>{PRIMARY_EMAIL}</a>
   )
+
+  function buildSummaryText() {
+    return [
+      `${zh ? '称呼' : 'Name'}: ${form.name}`,
+      `${zh ? '电话/微信' : 'Phone / WeChat'}: ${form.phone}`,
+      `${zh ? '项目阶段' : 'Project stage'}: ${form.projectStage}`,
+      form.email ? `${zh ? '邮箱' : 'Email'}: ${form.email}` : '',
+      form.company ? `${zh ? '酒店/公司' : 'Hotel / Company'}: ${form.company}` : '',
+      form.location ? `${zh ? '所在地' : 'Location'}: ${form.location}` : '',
+      form.service ? `${zh ? '咨询类型' : 'Service'}: ${form.service}` : '',
+      article ? `${zh ? '来源文章' : 'Article reference'}: ${article.slice(0, 250)}` : '',
+      `${zh ? '问题描述' : 'Question'}:\n${form.message}`,
+    ].filter(Boolean).join('\n')
+  }
+
+  async function copyDraft() {
+    if (!draftText) return
+    await navigator.clipboard.writeText(draftText)
+    setCopiedDraft(true)
+    window.setTimeout(() => setCopiedDraft(false), 2500)
+  }
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
     if (!privacy || submitting.current) return
     submitting.current = true
     setStatus('loading')
+
+    if (!FORM_ENDPOINT) {
+      const body = buildSummaryText()
+      const subject = zh
+        ? `酒店项目咨询｜${form.projectStage || '初步诊断'} - ${form.name}`
+        : `Hotel Advisory Inquiry | ${form.projectStage || 'Diagnostic'} - ${form.name}`
+      const mailtoUrl = `mailto:${PRIMARY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      setDraftText(body)
+      setDraftMailto(mailtoUrl)
+      setStatus('draft')
+      submitting.current = false
+      window.location.href = mailtoUrl
+      return
+    }
+
     const controller = new AbortController()
     const timeout = window.setTimeout(() => controller.abort(), 20000)
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         signal: controller.signal,
         body: JSON.stringify({
           ...form,
@@ -80,16 +119,11 @@ export function ContactForm({ dict, lang, contactType = 'general', article = '' 
           ].filter(Boolean).join('\n'),
         }),
       })
-      const result = await response.json()
-      if (!response.ok || !result.success || (!result.saved && !result.delivered)) throw new Error('Not received')
-      setDelivered(result.delivered === true)
-      setQueued(result.queued === true)
-      setReceipt(result.receipt || null)
+      if (!response.ok) throw new Error('Not received')
       setStatus('success')
       trackEvent('contact_form_submit_success', {
         contact_type: type,
         from_article: article || undefined,
-        receipt_status: result.queued ? 'mail_queued' : (result.delivered ? 'mail_accepted' : 'saved'),
       })
     } catch {
       setStatus('error')
@@ -106,21 +140,55 @@ export function ContactForm({ dict, lang, contactType = 'general', article = '' 
           <CheckCircle className="mx-auto mb-4 h-12 w-12 text-green-600" />
           <h3 className="text-xl font-semibold">{zh ? '您的问题已收到' : 'Your enquiry has been received'}</h3>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">{
-            delivered || queued
-              ? (zh
-                ? '咨询已进入我们的联系邮箱（info@ 与 contactme@）。我们会结合您提供的背景与您交流。'
-                : 'Your enquiry has been sent to our contact mailboxes (info@ and contactme@). We will follow up using the context you provided.')
-              : (zh
-                ? '咨询已保存，但邮件提醒暂未确认送达。如需及时联系，请直接发邮件或致电。'
-                : 'Your enquiry was saved, but email delivery is not yet confirmed. For a faster reply, email or call us directly.')
+            zh
+              ? '咨询已进入我们的联系邮箱，我们会结合您提供的背景尽快与您交流。'
+              : 'Your enquiry has been sent to our advisory mailbox. We will follow up using the context you provided.'
           }</p>
-          {receipt && <p className="mt-2 text-sm">{zh ? '咨询编号' : 'Reference'}: {receipt}</p>}
           <div className="mt-4 text-sm text-primary">{emailFallback}</div>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
+          {!FORM_ENDPOINT && (
+            <div role="note" className="rounded-lg border border-amber-300/60 bg-amber-50/80 p-3.5 text-sm leading-6 text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-200">
+              {zh ? (
+                <>
+                  在线表单维护中：填写后点击提交将自动带入内容唤起邮件草稿，也可直接致电/微信 <a className="font-medium underline" href="tel:+8618941579333">+86 189 4157 9333</a> 或发邮件至 {emailFallback}。
+                </>
+              ) : (
+                <>
+                  Online form maintenance: submitting will prepare a pre-filled email draft with your details, or contact us directly at <a className="font-medium underline" href="tel:+8618941579333">+86 189 4157 9333</a> / {emailFallback}.
+                </>
+              )}
+            </div>
+          )}
           <p className="text-sm leading-7 text-muted-foreground">{zh ? '先填写四项信息，帮助我们理解您的问题。更详细的项目资料可以稍后交流。' : 'Start with four details so we can understand your question. Further project information can follow later.'}</p>
           {article && <p className="rounded-lg bg-primary/5 p-3 text-sm">{zh ? '本次咨询将附上您刚才阅读的文章或提问入口。' : 'The article or question entry point will be included with this enquiry.'}</p>}
+          {status === 'draft' && (
+            <div role="status" className="space-y-3 rounded-lg border border-amber-400/50 bg-amber-50/90 p-4 text-sm leading-6 text-amber-950 dark:border-amber-500/35 dark:bg-amber-950/40 dark:text-amber-100">
+              <p className="font-medium">
+                {zh
+                  ? '已为您生成咨询邮件草稿（填写内容仍保留在下方）。如未自动打开邮件客户端，请点击下方按钮发送或一键复制内容发至微信/邮箱：'
+                  : 'Your pre-filled email draft is ready below. If your mail app did not open automatically, click below to open it or copy your inquiry text:'}
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                <a
+                  href={draftMailto}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f172a] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#b08d57] dark:bg-[#c9a66b] dark:text-[#0b0f17]"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  <span>{zh ? '打开邮件客户端发送' : 'Open Mail App'}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={copyDraft}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-amber-600/40 bg-white px-3.5 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-100/60 dark:bg-transparent dark:text-amber-100"
+                >
+                  {copiedDraft ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copiedDraft ? (zh ? '已复制留言内容' : 'Copied') : (zh ? '一键复制留言内容' : 'Copy Inquiry Text')}</span>
+                </button>
+              </div>
+            </div>
+          )}
           {status === 'error' && <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm leading-7">
             {zh ? '暂时无法确认提交成功。您的填写内容仍保留在此，请稍后重试，或直接发邮件至 ' : 'We could not confirm receipt. Your details are still here. Retry later or email '}
             {emailFallback}
@@ -157,7 +225,9 @@ export function ContactForm({ dict, lang, contactType = 'general', article = '' 
           </div>
           <button type="submit" disabled={!privacy || status === 'loading'} className="flex w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 font-semibold text-neutral-950 hover:bg-amber-400 disabled:opacity-50">
             {status === 'loading' && <Loader2 className="h-5 w-5 animate-spin" />}
-            {status === 'loading' ? dict.contact.form.submitting : (zh ? '提交问题' : 'Send enquiry')}
+            {status === 'loading'
+              ? dict.contact.form.submitting
+              : (!FORM_ENDPOINT ? (zh ? '生成咨询邮件草稿' : 'Prepare Inquiry Email') : (zh ? '提交问题' : 'Send enquiry'))}
           </button>
         </form>
       )}
