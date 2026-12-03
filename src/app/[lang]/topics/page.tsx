@@ -79,8 +79,8 @@ export default async function TopicsIndexPage({
       badge: isZh ? '连载专题 · 每周三更' : 'Serialized Column · 3x Weekly',
       title: isZh ? '未来酒店' : 'Future Hotels',
       description: isZh
-        ? '从宏观经济周期、人口结构与技术变革的真实交汇处，持续推演未来十年的酒店业演进与业主决策。'
-        : 'A serialized column examining how macroeconomic cycles, demographic shifts, and technological change reshape the hotel industry over the next decade.',
+        ? '过去二十年靠地段、硬件和规模扩张赚钱的酒店逻辑正在失效。在这部长篇连载里，我们不谈虚无缥缈的未来概念，而是直面 AI 重构、消费代际更替与资产周期的挤压，拆解未来十年真正能活下来、赚到钱、值得长期持有的酒店究竟长什么样——写给每一位不想被周期淘汰的酒店业主与经营者。'
+        : 'The old hotel playbook—winning on location, hardware, and sheer scale—is running out of road. In this serialized column, we skip sci-fi hype to examine how AI, generational shifts, and capital cycles are rewriting hospitality, uncovering what kinds of hotels will actually survive, compound value, and stay worth owning over the next decade.',
       countLabel:
         futureHotelEpisodes.length > 0
           ? isZh
