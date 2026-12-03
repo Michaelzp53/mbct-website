@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # MarvelBros 静态产物上传脚本
-# 正式站：腾讯云香港 119.28.189.36，Ubuntu，Nginx 1.24.0。
-# 2026-12-04 01:28（北京时间）实测 www.marvelbros.com 指向该 IP。
-# SSH 登录用户未记录，调用时传入 user@119.28.189.36，同步前再核一次 DNS。
+# 正式站：ubuntu@119.28.189.36（腾讯云香港，Ubuntu，主机名 VM-0-11-ubuntu）
+# 主席 2026-12-04 本机实测：SSH 免密直连成功；/var/www/mbct/out 存在；
+# www.marvelbros.com 与裸域都解析到这台；Nginx 1.24.0 直接挂这个目录。
 # 用法：
 #   chmod +x deploy/deploy-vps.sh
-#   ./deploy/deploy-vps.sh user@119.28.189.36
-# 前提：本机可 SSH 到目标机；目标机已装 Nginx，/var/www/mbct/out 目录已建。
-# 说明：本脚本只做产物同步，不在目标机执行付费购买、域名解析或 SSL 签发。
-# Vercel 不是当前正式站。仓库 workflow 里的 vercel --prod 不要当成这台机器。
+#   ./deploy/deploy-vps.sh ubuntu@119.28.189.36
+# 脚本先备份到 /var/www/mbct/backup-<时间戳>，再 rsync --delete 到 /var/www/mbct/out，
+# 然后 chown www-data、nginx -t、reload。
+# 上线判据：中英栏目页 curl 都是 200，且文章页能看到当期标题。Git 推送和 Vercel 检查不算上线。
+# .github/workflows/deploy.yml 里的 npx vercel --prod 是旧流水线，不要照它操作。
 
 set -euo pipefail
 

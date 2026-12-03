@@ -1,12 +1,24 @@
 ---
-description: MBCT 正式站在腾讯云香港 Nginx，不在 Vercel
+description: MBCT 正式站主机、部署命令和上线判据
 alwaysApply: true
 ---
 
-# 正式站服务器
+# 正式站
 
-`www.marvelbros.com` 由腾讯云香港 `119.28.189.36` 响应。系统 Ubuntu，服务 Nginx 1.24.0，站点目录 `/var/www/mbct/out`，同步脚本 `deploy/deploy-vps.sh`。
+主席 2026-12-04 本机实测。不要把 Vercel 当成当前部署路径。
 
-2026-12-04 01:28（北京时间）实测：该 IP 归属 `AS132203 Tencent`，响应头 `Server: nginx/1.24.0 (Ubuntu)`。根域 301 到 www。证书为 Let's Encrypt，2026-11-29 15:24（北京时间）生效。
+## 主机
 
-`.github/workflows/deploy.yml` 在推送 `main` 时执行 `npx vercel --prod`。那是另一条流水线，不是当前正式域名的服务器。SSH 用户、实例编号和旧服务器地址没有记录，不得编造。同步前用 DNS 复核仍是 `119.28.189.36`。
+`ubuntu@119.28.189.36`。腾讯云香港，Ubuntu，主机名 `VM-0-11-ubuntu`。SSH 免密直连成功。`/var/www/mbct/out` 存在。`www.marvelbros.com` 与裸域都解析到这台。Nginx 1.24.0 直接挂这个目录。
+
+## 部署
+
+`./deploy/deploy-vps.sh ubuntu@119.28.189.36`。脚本先备份到 `/var/www/mbct/backup-<时间戳>`，再 `rsync --delete` 到 `/var/www/mbct/out`，然后 `chown www-data`、`nginx -t`、`reload`。
+
+## 上线判据
+
+`curl` 中文与英文两个栏目页都是 200，且文章页能看到当期标题，才算上线。只看 Git 推送、只看 Vercel 检查，都不算上线。
+
+## Vercel
+
+`.github/workflows/deploy.yml` 里的 `npx vercel --prod` 是旧流水线，不是当前部署路径。今后不要照它操作。
