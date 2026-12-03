@@ -18,8 +18,8 @@ export async function generateMetadata({
     ? '未来酒店｜连载专题 · 迈创兄弟C&T'
     : 'Future Hotels | Serialized Column · MarvelBros C&T'
   const description = isZh
-    ? '《未来酒店》是迈创兄弟C&T推出的深度连载专题，每周三更，从宏观经济周期、人口代际与技术变革视角推演未来十年的酒店业演进。'
-    : 'Future Hotels is a serialized column by MarvelBros C&T, published three times weekly, exploring the next decade of hospitality through economic cycles, generational shifts, and technology.'
+    ? '超越一间房的边界，探索未来酒店的商业趋势、空间重塑与无限想象。'
+    : 'Beyond four walls and a bed: exploring the trends, reinvention, and possibilities shaping future hotels.'
 
   return {
     title,
@@ -66,8 +66,8 @@ export default async function FutureHotelTopicPage({
 
   const seriesTitle = isZh ? '未来酒店' : 'Future Hotels'
   const seriesSubtitle = isZh
-    ? '从宏观经济周期、人口结构与技术变革的真实交汇处，持续推演未来十年的酒店业演进与业主决策。'
-    : 'A serialized column examining how macroeconomic cycles, demographic shifts, and technological change reshape the hotel industry over the next decade.'
+    ? '超越一间房的边界，探索未来酒店的商业趋势、空间重塑与无限想象。'
+    : 'Beyond four walls and a bed: exploring the trends, reinvention, and possibilities shaping future hotels.'
 
   const jsonLd = {
     '@context': 'https://schema.org',

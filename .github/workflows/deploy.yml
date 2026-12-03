@@ -1,32 +1,19 @@
-name: Deploy to Vercel
+# 2026-12-04 主席确认：Vercel 已废止，MBCT 网站已整体迁出。
+# 本文件不再在推送 main 时执行 npx vercel --prod。
+# 正式部署：./deploy/deploy-vps.sh ubuntu@119.28.189.36
+# 正式站：腾讯云香港 119.28.189.36，Nginx 1.24.0，目录 /var/www/mbct/out。
+name: Production deploy retired
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  deploy:
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-        env:
-          NEXT_PUBLIC_SITE_URL: https://www.marvelbros.com
-
-      - name: Deploy to Vercel
-        run: npx vercel --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
-        env:
-          NODE_OPTIONS: --max-old-space-size=4096
+      - name: Vercel path is retired
+        run: |
+          echo "Vercel 已废止。本工作流不发布网站。"
+          echo "正式站上传只在已经有完整 out/ 的机器上执行 ./deploy/deploy-vps.sh ubuntu@119.28.189.36"
+          echo "npm run build 不会生成 out/。out/ 缺失或不完整时，脚本会退出，不会 rsync。"
+          exit 1
