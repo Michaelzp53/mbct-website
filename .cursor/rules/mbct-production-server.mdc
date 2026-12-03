@@ -5,7 +5,7 @@ alwaysApply: true
 
 # 正式站
 
-主席 2026-12-04 本机实测。不要把 Vercel 当成当前部署路径。
+主席 2026-12-04 本机实测，并书面确认 Vercel 已废止、网站已整体迁出。今后正式站不在 Vercel 上。
 
 ## 主机
 
@@ -17,8 +17,8 @@ alwaysApply: true
 
 ## 上线判据
 
-`curl` 中文与英文两个栏目页都是 200，且文章页能看到当期标题，才算上线。只看 Git 推送、只看 Vercel 检查，都不算上线。
+`curl` 中文与英文两个栏目页都是 200，且文章页能看到当期标题，才算上线。只看 Git 推送不算上线。
 
 ## Vercel
 
-`.github/workflows/deploy.yml` 里的 `npx vercel --prod` 是旧流水线，不是当前部署路径。今后不要照它操作。
+2026-12-04 主席书面确认：Vercel 已经废掉。不要执行 `npx vercel --prod`，不要用 Vercel 检查判断上线。正式部署只走 `deploy/deploy-vps.sh`。

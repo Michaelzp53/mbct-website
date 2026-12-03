@@ -8,8 +8,8 @@
 #   ./deploy/deploy-vps.sh ubuntu@119.28.189.36
 # 脚本先备份到 /var/www/mbct/backup-<时间戳>，再 rsync --delete 到 /var/www/mbct/out，
 # 然后 chown www-data、nginx -t、reload。
-# 上线判据：中英栏目页 curl 都是 200，且文章页能看到当期标题。Git 推送和 Vercel 检查不算上线。
-# .github/workflows/deploy.yml 里的 npx vercel --prod 是旧流水线，不要照它操作。
+# 上线判据：中英栏目页 curl 都是 200，且文章页能看到当期标题。Git 推送不算上线。
+# 2026-12-04 主席确认：Vercel 已废止，网站已整体迁出。不要执行 npx vercel --prod。
 
 set -euo pipefail
 
