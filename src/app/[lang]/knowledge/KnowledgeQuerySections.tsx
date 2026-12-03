@@ -61,17 +61,17 @@ function QueryOverlay({ lang, isZh, catalog, topicArticles }: {
   const selectedTopicArticles = selectedTopic
     ? topicArticles.filter((article) => getPrimaryTopic(article) === selectedTopic || selectedSlugs.has(article.slug))
     : []
-  const override = current !== 1 || Boolean(selectedTopic)
+  const replaceList = current !== 1
 
   useEffect(() => {
     const list = document.getElementById('knowledge-static-list')
-    if (list) list.hidden = override
-  }, [override])
+    if (list) list.hidden = replaceList
+  }, [replaceList])
 
-  if (!override) return null
+  if (!replaceList && !selectedTopic) return null
   return (
     <>
-      {current !== 1 && <ArticleList lang={lang} isZh={isZh} catalog={catalog} current={current} />}
+      {replaceList && <ArticleList lang={lang} isZh={isZh} catalog={catalog} current={current} />}
       {selectedTopic && (
         <section id="topic-results" className="mb-16 scroll-mt-24">
           <div className="flex flex-col gap-3 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
