@@ -73,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
 
   const knowledgeArticles = Object.entries(knowledgeArticlesData).flatMap(([slug, article]) =>
-    localized(`/knowledge/${encodeURIComponent(slug)}`, 0.85, 'weekly', toDate(article.updated || article.date))
+    localized(`/knowledge/${encodeURIComponent(slug)}`, 0.85, 'weekly', toDate(('updated' in article ? (article as { updated?: string }).updated : undefined) || article.date))
   )
 
   const leanArticles = leanArticlesData.flatMap((article) =>
