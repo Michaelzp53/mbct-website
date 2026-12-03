@@ -14,8 +14,22 @@
 set -euo pipefail
 
 REMOTE="${1:?用法: ./deploy-vps.sh user@host}"
-LOCAL_OUT="$(cd "$(dirname "$0")/../out" && pwd)"
+LOCAL_OUT="$(cd "$(dirname "$0")/.." && pwd)/out"
 REMOTE_DIR="/var/www/mbct/out"
+
+if [ ! -d "$LOCAL_OUT" ]; then
+  echo "错误：没有 $LOCAL_OUT。npm run build 只生成 .next，不会生成 out/。中止，未连接服务器。" >&2
+  exit 1
+fi
+FILE_COUNT="$(find "$LOCAL_OUT" -type f | wc -l | tr -d ' ')"
+if [ "$FILE_COUNT" -lt 20 ]; then
+  echo "错误：out/ 只有 ${FILE_COUNT} 个文件，不像完整站点。中止，避免 rsync --delete 清掉正式站。" >&2
+  exit 1
+fi
+if [ ! -f "$LOCAL_OUT/index.html" ] && [ ! -f "$LOCAL_OUT/zh/index.html" ]; then
+  echo "错误：out/ 缺少首页 HTML。中止，避免 rsync --delete 清掉正式站。" >&2
+  exit 1
+fi
 BACKUP_DIR="/var/www/mbct/backup-$(date +%Y%m%d-%H%M%S)"
 
 echo "==> 本机产物目录: $LOCAL_OUT"

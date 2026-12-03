@@ -13,6 +13,7 @@ jobs:
     steps:
       - name: Vercel path is retired
         run: |
-          echo "Vercel 已废止。正式站是 ubuntu@119.28.189.36 的 Nginx。"
-          echo "部署命令：./deploy/deploy-vps.sh ubuntu@119.28.189.36"
+          echo "Vercel 已废止。本工作流不发布网站。"
+          echo "正式站上传只在已经有完整 out/ 的机器上执行 ./deploy/deploy-vps.sh ubuntu@119.28.189.36"
+          echo "npm run build 不会生成 out/。out/ 缺失或不完整时，脚本会退出，不会 rsync。"
           exit 1
