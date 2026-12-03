@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Check, CheckCircle, Copy, Loader2, Mail } from 'lucide-react'
 import type { Dict } from '@/lib/dicts'
@@ -32,9 +33,18 @@ function resolveDefaultService(contactType: string, services: string[], zh: bool
   return ''
 }
 
-export function ContactForm({ dict, lang, contactType = 'general', article = '' }: { dict: Dict; lang: string; contactType?: string; article?: string }) {
+export function ContactLeanNote({ lang }: { lang: string }) {
+  const article = useSearchParams().get('article')
+  if (article !== 'lean-question') return null
   const zh = lang === 'zh'
-  const type = contactType
+  return <p className="mt-4 text-base font-medium leading-7">{zh ? '这不是留言板，是诊断入口：写下你的酒店现状，我们按阶段回你一份判断。' : 'This is a diagnosis entry, not a message board. Write down the hotel’s current situation, and we will answer with a stage judgment.'}</p>
+}
+
+export function ContactForm({ dict, lang, contactType, article }: { dict: Dict; lang: string; contactType?: string; article?: string }) {
+  const query = useSearchParams()
+  const zh = lang === 'zh'
+  const type = contactType ?? query.get('type')?.slice(0, 80) ?? 'general'
+  const fromQuery = article ?? query.get('article')?.slice(0, 250) ?? ''
   const submitting = useRef(false)
   const defaultService = useMemo(() => resolveDefaultService(type, dict.contact.services, zh), [type, dict.contact.services, zh])
   const [form, setForm] = useState({
@@ -68,7 +78,7 @@ export function ContactForm({ dict, lang, contactType = 'general', article = '' 
       form.company ? `${zh ? '酒店/公司' : 'Hotel / Company'}: ${form.company}` : '',
       form.location ? `${zh ? '所在地' : 'Location'}: ${form.location}` : '',
       form.service ? `${zh ? '咨询类型' : 'Service'}: ${form.service}` : '',
-      article ? `${zh ? '来源文章' : 'Article reference'}: ${article.slice(0, 250)}` : '',
+      fromQuery ? `${zh ? '来源文章' : 'Article reference'}: ${fromQuery}` : '',
       `${zh ? '问题描述' : 'Question'}:\n${form.message}`,
     ].filter(Boolean).join('\n')
   }
@@ -113,7 +123,7 @@ export function ContactForm({ dict, lang, contactType = 'general', article = '' 
           message: [
             `${zh ? '项目阶段' : 'Project stage'}: ${form.projectStage}`,
             form.location ? `${zh ? '酒店所在地' : 'Hotel location'}: ${form.location}` : '',
-            article ? `Article reference: ${article.slice(0, 250)}` : '',
+            fromQuery ? `Article reference: ${fromQuery}` : '',
             `Contact type: ${type}`,
             form.message,
           ].filter(Boolean).join('\n'),
@@ -123,7 +133,7 @@ export function ContactForm({ dict, lang, contactType = 'general', article = '' 
       setStatus('success')
       trackEvent('contact_form_submit_success', {
         contact_type: type,
-        from_article: article || undefined,
+        from_article: fromQuery || undefined,
       })
     } catch {
       setStatus('error')
@@ -162,7 +172,7 @@ export function ContactForm({ dict, lang, contactType = 'general', article = '' 
             </div>
           )}
           <p className="text-sm leading-7 text-muted-foreground">{zh ? '先填写四项信息，帮助我们理解您的问题。更详细的项目资料可以稍后交流。' : 'Start with four details so we can understand your question. Further project information can follow later.'}</p>
-          {article && <p className="rounded-lg bg-primary/5 p-3 text-sm">{zh ? '本次咨询将附上您刚才阅读的文章或提问入口。' : 'The article or question entry point will be included with this enquiry.'}</p>}
+          {fromQuery && <p className="rounded-lg bg-primary/5 p-3 text-sm">{zh ? '本次咨询将附上您刚才阅读的文章或提问入口。' : 'The article or question entry point will be included with this enquiry.'}</p>}
           {status === 'draft' && (
             <div role="status" className="space-y-3 rounded-lg border border-amber-400/50 bg-amber-50/90 p-4 text-sm leading-6 text-amber-950 dark:border-amber-500/35 dark:bg-amber-950/40 dark:text-amber-100">
               <p className="font-medium">

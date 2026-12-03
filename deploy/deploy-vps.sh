@@ -10,6 +10,7 @@
 # 然后 chown www-data、nginx -t、reload。
 # 上线判据：中英栏目页 curl 都是 200，且文章页能看到当期标题。Git 推送不算上线。
 # 2026-12-04 主席确认：Vercel 已废止，网站已整体迁出。不要执行 npx vercel --prod。
+# 生成 out/：npm run build:out。npm run build 只生成 .next。
 
 set -euo pipefail
 
@@ -18,7 +19,7 @@ LOCAL_OUT="$(cd "$(dirname "$0")/.." && pwd)/out"
 REMOTE_DIR="/var/www/mbct/out"
 
 if [ ! -d "$LOCAL_OUT" ]; then
-  echo "错误：没有 $LOCAL_OUT。npm run build 只生成 .next，不会生成 out/。中止，未连接服务器。" >&2
+  echo "错误：没有 $LOCAL_OUT。先执行 npm run build:out。npm run build 只生成 .next。中止，未连接服务器。" >&2
   exit 1
 fi
 FILE_COUNT="$(find "$LOCAL_OUT" -type f | wc -l | tr -d ' ')"

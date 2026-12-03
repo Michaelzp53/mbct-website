@@ -1,4 +1,3 @@
-import { articleLabel } from '@/lib/article-labels'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import { getKnowledgeIndexSupplements, supplementalKnowledgeSlugs } from '@/lib/knowledge-index-supplements'
 import { categoryForKnowledgeTopic, knowledgeCategories } from '@/lib/knowledge-taxonomy'
@@ -7,10 +6,11 @@ import type { Metadata } from 'next'
 import { BookOpen, FileText, BarChart3, ArrowRight, Clock, User, Calendar } from 'lucide-react'
 import NewsletterSubscribe from './[slug]/NewsletterSubscribe'
 import KnowledgeSearchBox from './KnowledgeSearchBox'
-import { getPrimaryTopic, getTopicCopy, selectTopicArticles, topicOrder, type PrimaryTopic } from '@/lib/knowledge-topics'
+import { getPrimaryTopic } from '@/lib/knowledge-topics'
 import { ownerDecisionHref, ownerDecisions } from '@/lib/owner-decisions'
 import { ogImages } from '@/lib/seo'
 import { articleCatalog } from '@/lib/article-catalog'
+import { KnowledgeQuerySections } from './KnowledgeQuerySections'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
@@ -52,13 +52,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function KnowledgePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ lang: string }>
-  searchParams: Promise<{ topic?: string; page?: string }>
 }) {
   const { lang } = await params
-  const { topic: requestedTopic, page: requestedPage } = await searchParams
   const isZh = lang === 'zh'
 
   // 页面UI翻译
@@ -3384,14 +3381,6 @@ export default async function KnowledgePage({
     return new Date(article.date) > new Date(latest.date) ? article : latest
   }, allArticles[0])
 
-  const selectedTopic = topicOrder.includes(requestedTopic as PrimaryTopic)
-    ? requestedTopic as PrimaryTopic
-    : null
-  const selectedSlugs = new Set(selectedTopic ? selectTopicArticles(allArticles, selectedTopic).map(article => article.slug) : [])
-  const selectedTopicArticles = selectedTopic
-    ? allArticles.filter((article) => getPrimaryTopic(article) === selectedTopic || selectedSlugs.has(article.slug))
-    : []
-
   const categories = [
     {
       id: 'academic',
@@ -3510,65 +3499,25 @@ export default async function KnowledgePage({
           </nav>
         </details>
 
-        <section className="mt-8" aria-label={isZh ? '文章分页' : 'Article pages'}>
-          {(() => {
-            const indexArticles = articleCatalog().filter((item) => item.system === 'knowledge')
-            const pageSize = 24
-            const pageCount = Math.max(1, Math.ceil(indexArticles.length / pageSize))
-            const parsed = Number(requestedPage)
-            const current = Number.isFinite(parsed) && parsed > 0 ? Math.min(Math.floor(parsed), pageCount) : 1
-            const slice = indexArticles.slice((current - 1) * pageSize, current * pageSize)
-            const pageHref = (number: number) => `/${lang}/knowledge${number === 1 ? '' : `?page=${number}`}`
-            return (
-              <>
-                <h2 className="text-2xl font-semibold leading-snug">{isZh ? '文章列表' : 'Article list'}</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{isZh ? `共 ${indexArticles.length} 篇，第 ${current}/${pageCount} 页。` : `${indexArticles.length} articles, page ${current} of ${pageCount}.`}</p>
-                <ul className="mt-4 space-y-2">
-                  {slice.map((article) => (
-                    <li key={article.slug}>
-                      <Link href={`/${lang}${article.path}`} className="text-base leading-7 hover:underline">
-                        {isZh ? article.titleZh : article.titleEn}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <nav className="mt-6 flex flex-wrap gap-2" aria-label={isZh ? '文章列表分页' : 'Article list pages'}>
-                  {Array.from({ length: pageCount }, (_, index) => {
-                    const number = index + 1
-                    return <Link key={number} href={pageHref(number)} className={`px-3 py-2 text-sm font-semibold ${number === current ? 'bg-[#0b4a6f] text-white' : 'border border-slate-300 dark:border-slate-700'}`} aria-current={number === current ? 'page' : undefined}>{number}</Link>
-                  })}
-                </nav>
-              </>
-            )
-          })()}
-        </section>
-
-        {selectedTopic && (
-          <section id="topic-results" className="mb-16 scroll-mt-24">
-            <div className="flex flex-col gap-3 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-sm font-medium text-primary">{isZh ? '主题内容' : 'Topic content'}</p>
-                <h2 className="mt-2 text-2xl font-bold text-foreground">{getTopicCopy(selectedTopic, isZh).title}</h2>
-              </div>
-              <Link href={`/${lang}/knowledge`} className="text-sm font-semibold text-primary hover:opacity-80">
-                {isZh ? '返回问题导航' : 'Back to question navigation'}
-              </Link>
-            </div>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              {selectedTopicArticles.map((article) => (
-                <Link
-                  key={`topic-result-${article.slug}`}
-                  href={`/${lang}/knowledge/${encodeURIComponent(article.slug)}`}
-                  className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50"
-                >
-                  <p className="text-xs font-medium text-primary">{isZh ? article.tag : articleLabel(article.tag, 'en')}</p>
-                  <h3 className="mt-2 font-semibold text-card-foreground">{isZh ? article.title : article.titleEn || article.title}</h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{isZh ? article.summary : article.summaryEn || article.summary}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+        <KnowledgeQuerySections
+          lang={lang}
+          isZh={isZh}
+          catalog={articleCatalog().filter((item) => item.system === 'knowledge').map((item) => ({
+            slug: item.slug,
+            path: item.path,
+            titleZh: item.titleZh,
+            titleEn: item.titleEn,
+          }))}
+          topicArticles={allArticles.map((article) => ({
+            slug: article.slug,
+            date: article.date,
+            tag: article.tag,
+            title: article.title,
+            titleEn: article.titleEn,
+            summary: article.summary || '',
+            summaryEn: article.summaryEn,
+          }))}
+        />
 
 
         {false && <>

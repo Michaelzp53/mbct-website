@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
+const staticExport = process.env.MBCT_STATIC_EXPORT === "1";
+
 const nextConfig: NextConfig = {
+  ...(staticExport ? { output: "export" as const } : {}),
   turbopack: {
     root: __dirname,
   },
@@ -9,6 +12,7 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async redirects() {
+    if (staticExport) return [];
     const httpsUpgrade = {
       has: [{ type: 'header' as const, key: 'x-forwarded-proto', value: 'http' }],
       permanent: true,

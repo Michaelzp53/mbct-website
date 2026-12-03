@@ -27,11 +27,12 @@ export const supplementalKnowledgeSlugs = [
 ]
 
 export function getKnowledgeIndexSupplements() {
-  return supplementalKnowledgeSlugs.map(slug => {
+  return supplementalKnowledgeSlugs.flatMap(slug => {
     const article = articlesData[slug]
+    if (!article?.content) return []
     const firstLine = plainArticleText(article.content.find(text => text.trim() && text !== article.title && !text.startsWith('#')) || '').slice(0, 220)
     const type = /报告|report/iu.test(article.tag) ? 'report' : /案例|case/iu.test(article.tag) ? 'case' : 'article'
-    return {
+    return [{
       id: article.id, slug, type,
       title: article.title, titleEn: article.titleEn || article.title,
       summary: article.description || firstLine,
@@ -40,6 +41,6 @@ export function getKnowledgeIndexSupplements() {
       readTime: article.readTime, tag: article.tag,
       category: type === 'report' ? 'industry-report' : type === 'case' ? 'case-study' : 'industry-analysis',
       featured: false, image: '',
-    }
+    }]
   })
 }
