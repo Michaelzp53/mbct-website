@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# MarvelBros 静态产物上传脚本（香港 VPS / ECS，Nginx 托管）
+# MarvelBros 静态产物上传脚本
+# 正式站：腾讯云香港 119.28.189.36，Ubuntu，Nginx 1.24.0。
+# 2026-12-04 01:28（北京时间）实测 www.marvelbros.com 指向该 IP。
+# SSH 登录用户未记录，调用时传入 user@119.28.189.36，同步前再核一次 DNS。
 # 用法：
 #   chmod +x deploy/deploy-vps.sh
-#   ./deploy/deploy-vps.sh user@host
+#   ./deploy/deploy-vps.sh user@119.28.189.36
 # 前提：本机可 SSH 到目标机；目标机已装 Nginx，/var/www/mbct/out 目录已建。
 # 说明：本脚本只做产物同步，不在目标机执行付费购买、域名解析或 SSL 签发。
+# Vercel 不是当前正式站。仓库 workflow 里的 vercel --prod 不要当成这台机器。
 
 set -euo pipefail
 

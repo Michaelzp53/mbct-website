@@ -1,0 +1,12 @@
+---
+description: MBCT 正式站在腾讯云香港 Nginx，不在 Vercel
+alwaysApply: true
+---
+
+# 正式站服务器
+
+`www.marvelbros.com` 由腾讯云香港 `119.28.189.36` 响应。系统 Ubuntu，服务 Nginx 1.24.0，站点目录 `/var/www/mbct/out`，同步脚本 `deploy/deploy-vps.sh`。
+
+2026-12-04 01:28（北京时间）实测：该 IP 归属 `AS132203 Tencent`，响应头 `Server: nginx/1.24.0 (Ubuntu)`。根域 301 到 www。证书为 Let's Encrypt，2026-11-29 15:24（北京时间）生效。
+
+`.github/workflows/deploy.yml` 在推送 `main` 时执行 `npx vercel --prod`。那是另一条流水线，不是当前正式域名的服务器。SSH 用户、实例编号和旧服务器地址没有记录，不得编造。同步前用 DNS 复核仍是 `119.28.189.36`。
