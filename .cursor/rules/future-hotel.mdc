@@ -1,0 +1,58 @@
+---
+description: 《未来酒店》（Future Hotels）连载专栏发布规范 — 每周三更、同步双语、与公众号对齐
+globs: src/content/future-hotel/**
+alwaysApply: false
+---
+
+# 《未来酒店》连载上传规范
+
+当用户要求上传《未来酒店》新一期文章时，**严格遵守以下流程，不要修改页面 TSX 组件或 `sitemap.ts`**（所有页面和站点地图均自动读取 `src/content/future-hotel/`）：
+
+## 1. 栏目固定口径（禁止擅自修改）
+- 中文栏目名：`未来酒店`
+- 英文栏目名：`Future Hotels`
+- 栏目路径：`/[lang]/topics/future-hotel`
+- 单篇路径：`/[lang]/topics/future-hotel/[slug]`
+- 更新频率：每周三篇，发布日期（`date`）必须与公众号发布日期对齐（`YYYY-MM-DD`）。
+
+## 2. 同步双语原则（方案 A）
+- **禁止**在 `en` 字段中填入中文内容或占位符（如 `"TBD"`）。
+- 如果用户提供的是中文原稿且尚未提供 Gemini 翻译的英文版，请**先提示用户向 Gemini 获取英文翻译**（或确认已拿到英文终稿），再写入 JSON 并发布。
+
+## 3. 文件命名与 JSON 结构
+- 文件路径：`src/content/future-hotel/NNN-<english-kebab-slug>.json`（例如 `001-hotel-cycles-and-reinvention.json`）
+- `NNN` 为三位期数编号，与 `episode` 一致；`slug` 全小写英文短横线连接，不含日期前缀或特殊字符，且不与已有文件重复。
+- 必填字段示例：
+
+```json
+{
+  "episode": 1,
+  "slug": "hotel-cycles-and-reinvention",
+  "date": "2026-12-04",
+  "wechatDate": "2026-12-04",
+  "author": "迈创兄弟C&T",
+  "readTimeMinutes": 8,
+  "tags": ["未来酒店", "行业周期"],
+  "zh": {
+    "title": "中文标题",
+    "summary": "1-2句中文摘要，用于列表卡片、SEO description 与页面导语。",
+    "seoKeywords": ["未来酒店", "关键词2"],
+    "content": "## 小标题\n\n正文 Markdown（已清洗公众号引导语）..."
+  },
+  "en": {
+    "title": "English Title",
+    "summary": "1-2 sentence English summary for cards, SEO description, and lead.",
+    "seoKeywords": ["Future Hotels", "keyword 2"],
+    "content": "## Subheading\n\nFull English Markdown body..."
+  }
+}
+```
+
+## 4. 公众号排版清洗要求
+- 删除公众号专属引导语（如「点击蓝字关注」「阅读原文」「长按扫码」「在看/点赞」等）。
+- 保留清晰的 Markdown 标题层级（正文使用 `##`、`###`，不要重复放 `#` 主标题）。
+- 如含图片，确保图片文件已放入 `public/images/future-hotel/` 并使用站点相对路径引用，禁止直接盗链微信临时图片 URL（`mmbiz.qpic.cn` 会防盗链失效）。
+
+## 5. 发布前校验
+1. 运行 `npm run build` 确认静态导出（`output: "export"`）零报错，且 `out/zh/topics/future-hotel/<slug>/index.html` 与 `out/en/topics/future-hotel/<slug>/index.html` 均已生成。
+2. 运行 `./pre-deploy-check.sh` 确认 Git 状态与检查全绿后再提交推送。

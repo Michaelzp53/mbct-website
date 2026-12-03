@@ -3,6 +3,7 @@ import { articlesData as knowledgeArticlesData } from './[lang]/knowledge/[slug]
 import { allArticlesData as leanArticlesData } from './[lang]/lean/article/[slug]/articles-data'
 import { knowledgeCategories, leanCategories } from '@/lib/knowledge-taxonomy'
 import { legacyArticleSeo } from '@/lib/legacy-article-seo'
+import { getAllFutureHotelEpisodes } from '@/lib/future-hotel'
 
 // Keep the root XML route independent of request-time locale handling.
 export const dynamic = 'force-static'
@@ -33,6 +34,7 @@ function localized(path: string, priority: number, changeFrequency: MetadataRout
     alternates: { languages: {
       'zh-CN': `${siteUrl}/zh${path}`,
       'en-US': `${siteUrl}/en${path}`,
+      'x-default': `${siteUrl}/zh${path}`,
     } },
   }))
 }
@@ -43,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized('/services', 0.9, 'monthly'),
     ...localized('/services/ai-hotel-website', 0.95, 'weekly'),
     ...localized('/topics/ai-hotel-growth', 0.95, 'weekly'),
+    ...localized('/topics/future-hotel', 0.95, 'weekly'),
     ...localized('/knowledge', 0.9, 'daily'),
     ...localized('/lean', 0.9, 'daily'),
     ...localized('/topics', 0.8, 'weekly'),
@@ -70,18 +73,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
 
   const knowledgeArticles = Object.entries(knowledgeArticlesData).flatMap(([slug, article]) =>
-    localized(`/knowledge/${encodeURIComponent(slug)}`, 0.85, 'weekly', toDate(article.date))
+    localized(`/knowledge/${encodeURIComponent(slug)}`, 0.85, 'weekly', toDate(article.updated || article.date))
   )
 
   const leanArticles = leanArticlesData.flatMap((article) =>
     localized(`/lean/article/${article.slug}`, 0.8, 'weekly', toDate(article.date))
   )
   const topicPages = aiGrowthTopicSlugs.flatMap((slug) => localized(`/topics/${slug}`, 0.9, 'weekly'))
+  const futureHotelArticles = getAllFutureHotelEpisodes().flatMap((ep) =>
+    localized(`/topics/future-hotel/${ep.slug}`, 0.9, 'weekly', toDate(ep.date))
+  )
   const legacyArticles = Object.entries(legacyArticleSeo).flatMap(([path, versions]) =>
     localized(path, 0.8, 'monthly', toDate(versions.zh?.date || versions.en?.date || undefined))
   )
 
-  const urls = [...staticPages, ...topicPages, ...knowledgeArticles, ...leanArticles, ...legacyArticles]
+  const urls = [...staticPages, ...topicPages, ...futureHotelArticles, ...knowledgeArticles, ...leanArticles, ...legacyArticles]
   const deduped = new Map(urls.map((entry) => [entry.url, entry]))
 
   return Array.from(deduped.values()).sort((a, b) => a.url.localeCompare(b.url))
