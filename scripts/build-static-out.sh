@@ -29,4 +29,5 @@ done < <(find src/app/api -name 'route.ts' -print0)
 
 export MBCT_STATIC_EXPORT=1
 npx next build
+python3 scripts/write-legacy-redirects.py
 echo "out/ 已生成"

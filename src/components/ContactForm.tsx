@@ -1,7 +1,6 @@
 'use client'
 
-import { useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Check, CheckCircle, Copy, Loader2, Mail } from 'lucide-react'
 import type { Dict } from '@/lib/dicts'
@@ -33,18 +32,38 @@ function resolveDefaultService(contactType: string, services: string[], zh: bool
   return ''
 }
 
+function readContactQuery(contactType?: string, article?: string) {
+  if (contactType || article || typeof window === 'undefined') {
+    return { type: contactType || 'general', article: article || '' }
+  }
+  const query = new URLSearchParams(window.location.search)
+  return {
+    type: query.get('type')?.slice(0, 80) || 'general',
+    article: query.get('article')?.slice(0, 250) || '',
+  }
+}
+
 export function ContactLeanNote({ lang }: { lang: string }) {
-  const article = useSearchParams().get('article')
-  if (article !== 'lean-question') return null
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    setShow(new URLSearchParams(window.location.search).get('article') === 'lean-question')
+  }, [])
+  if (!show) return null
   const zh = lang === 'zh'
   return <p className="mt-4 text-base font-medium leading-7">{zh ? '这不是留言板，是诊断入口：写下你的酒店现状，我们按阶段回你一份判断。' : 'This is a diagnosis entry, not a message board. Write down the hotel’s current situation, and we will answer with a stage judgment.'}</p>
 }
 
 export function ContactForm({ dict, lang, contactType, article }: { dict: Dict; lang: string; contactType?: string; article?: string }) {
-  const query = useSearchParams()
   const zh = lang === 'zh'
-  const type = contactType ?? query.get('type')?.slice(0, 80) ?? 'general'
-  const fromQuery = article ?? query.get('article')?.slice(0, 250) ?? ''
+  const [type, setType] = useState(contactType || 'general')
+  const [fromQuery, setFromQuery] = useState(article || '')
+  useEffect(() => {
+    const next = readContactQuery(contactType, article)
+    setType(next.type)
+    setFromQuery(next.article)
+    const picked = resolveDefaultService(next.type, dict.contact.services, zh)
+    if (picked) setForm((current) => ({ ...current, service: current.service || picked }))
+  }, [contactType, article, dict.contact.services, zh])
   const submitting = useRef(false)
   const defaultService = useMemo(() => resolveDefaultService(type, dict.contact.services, zh), [type, dict.contact.services, zh])
   const [form, setForm] = useState({
@@ -136,7 +155,14 @@ export function ContactForm({ dict, lang, contactType, article }: { dict: Dict; 
         from_article: fromQuery || undefined,
       })
     } catch {
-      setStatus('error')
+      const body = buildSummaryText()
+      const subject = zh
+        ? `酒店项目咨询｜${form.projectStage || '初步诊断'} - ${form.name}`
+        : `Hotel Advisory Inquiry | ${form.projectStage || 'Diagnostic'} - ${form.name}`
+      setDraftText(body)
+      setDraftMailto(`mailto:${PRIMARY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`)
+      setStatus('draft')
+      window.location.href = `mailto:${PRIMARY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     } finally {
       window.clearTimeout(timeout)
       submitting.current = false
