@@ -176,7 +176,7 @@ export default async function FutureHotelTopicPage({
                 href={`/${lang}/topics/future-hotel/${episodes[0].slug}`}
                 className="text-sm font-semibold text-[#8c6b39] hover:underline dark:text-[#c9a66b]"
               >
-                {isZh ? '从第 01 期开始阅读 →' : 'Start from Episode 01 →'}
+                {isZh ? '从序篇开始阅读 →' : 'Start from the Prologue →'}
               </Link>
             )}
           </div>
