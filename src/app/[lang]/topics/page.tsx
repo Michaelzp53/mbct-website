@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import { topicQuestions as topics } from '@/lib/topic-questions'
 import ArticleCatalog from '@/components/ArticleCatalog'
-import { articleCatalog, categoryLabel } from '@/lib/article-catalog'
 import { formatEpisodeNumber, getAllFutureHotelEpisodes } from '@/lib/future-hotel'
 import { ogImages } from '@/lib/seo'
 
@@ -79,8 +78,8 @@ export default async function TopicsIndexPage({
       badge: isZh ? '连载专题 · 每周三更' : 'Serialized Column · 3x Weekly',
       title: isZh ? '未来酒店' : 'Future Hotels',
       description: isZh
-        ? '过去二十年靠地段、硬件和规模扩张赚钱的酒店逻辑正在失效。在这部长篇连载里，我们不谈虚无缥缈的未来概念，而是直面 AI 重构、消费代际更替与资产周期的挤压，拆解未来十年真正能活下来、赚到钱、值得长期持有的酒店究竟长什么样——写给每一位不想被周期淘汰的酒店业主与经营者。'
-        : 'The old hotel playbook—winning on location, hardware, and sheer scale—is running out of road. In this serialized column, we skip sci-fi hype to examine how AI, generational shifts, and capital cycles are rewriting hospitality, uncovering what kinds of hotels will actually survive, compound value, and stay worth owning over the next decade.',
+        ? '超越一间房的边界，探索未来酒店的商业趋势、空间重塑与无限想象。'
+        : 'Beyond four walls and a bed: exploring the trends, reinvention, and possibilities shaping future hotels.',
       countLabel:
         futureHotelEpisodes.length > 0
           ? isZh
@@ -174,17 +173,7 @@ export default async function TopicsIndexPage({
             </li>
           ))}
         </ul>
-        <ArticleCatalog
-          lang={lang}
-          items={articleCatalog().map((item) => ({
-            slug: item.slug,
-            system: item.system,
-            title: isZh ? item.titleZh : item.titleEn,
-            categoryLabel: categoryLabel(item.category, lang),
-            stage: item.stage,
-            path: item.path,
-          }))}
-        />
+        <ArticleCatalog lang={lang} />
       </section>
     </main>
   )

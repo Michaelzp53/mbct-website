@@ -131,8 +131,9 @@ echo "=========================================="
 if [ "$FAILED" -eq 0 ]; then
     echo -e "${GREEN}✅ 所有检查通过，可以安全部署${NC}"
     echo ""
-    echo "部署命令:"
-    echo "  npx vercel --prod --yes"
+    echo "部署命令（仅当本机已有完整 out/ 时）:"
+    echo "  ./deploy/deploy-vps.sh ubuntu@119.28.189.36"
+    echo "npm run build 不会生成 out/。out/ 不完整时脚本会退出。"
     exit 0
 else
     echo -e "${RED}❌ 检查失败，请修复上述问题后再部署${NC}"

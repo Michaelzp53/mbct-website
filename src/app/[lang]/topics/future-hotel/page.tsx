@@ -18,8 +18,8 @@ export async function generateMetadata({
     ? '未来酒店｜连载专题 · 迈创兄弟C&T'
     : 'Future Hotels | Serialized Column · MarvelBros C&T'
   const description = isZh
-    ? '《未来酒店》是迈创兄弟C&T推出的长篇深度连载，每周三更。不谈空洞概念，聚焦 AI 重构、消费变迁与资产周期下，未来十年酒店业的生存法则、商业重塑与业主决策。'
-    : 'Future Hotels is a serialized column by MarvelBros C&T, published three times weekly—examining how AI, shifting guest expectations, and asset cycles are reshaping hospitality over the next decade.'
+    ? '超越一间房的边界，探索未来酒店的商业趋势、空间重塑与无限想象。'
+    : 'Beyond four walls and a bed: exploring the trends, reinvention, and possibilities shaping future hotels.'
 
   return {
     title,
@@ -66,8 +66,8 @@ export default async function FutureHotelTopicPage({
 
   const seriesTitle = isZh ? '未来酒店' : 'Future Hotels'
   const seriesSubtitle = isZh
-    ? '过去二十年靠地段、硬件和规模扩张赚钱的酒店逻辑正在失效。在这部长篇连载里，我们不谈虚无缥缈的未来概念，而是直面 AI 重构、消费代际更替与资产周期的挤压，拆解未来十年真正能活下来、赚到钱、值得长期持有的酒店究竟长什么样——写给每一位不想被周期淘汰的酒店业主与经营者。'
-    : 'The old hotel playbook—winning on location, hardware, and sheer scale—is running out of road. In this serialized column, we skip sci-fi hype to examine how AI, generational shifts, and capital cycles are rewriting hospitality, uncovering what kinds of hotels will actually survive, compound value, and stay worth owning over the next decade.'
+    ? '超越一间房的边界，探索未来酒店的商业趋势、空间重塑与无限想象。'
+    : 'Beyond four walls and a bed: exploring the trends, reinvention, and possibilities shaping future hotels.'
 
   const jsonLd = {
     '@context': 'https://schema.org',
