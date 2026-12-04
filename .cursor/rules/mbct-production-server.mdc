@@ -13,7 +13,7 @@ alwaysApply: true
 
 ## 部署
 
-`./deploy/deploy-vps.sh ubuntu@119.28.189.36`。脚本先备份到 `/var/www/mbct/backup-<时间戳>`，再 `rsync --delete` 到 `/var/www/mbct/out`，然后 `chown www-data`、`nginx -t`、`reload`。`npm run build` 只生成 `.next`，不生成 `out/`。`out/` 不存在、文件少于 20 个或缺少首页 HTML 时，脚本在连接服务器前退出。
+`./deploy/deploy-vps.sh ubuntu@119.28.189.36`。脚本先备份到 `/var/www/mbct/backup-<时间戳>`，再 `rsync --delete` 到 `/var/www/mbct/out`，然后 `chown www-data`、`nginx -t`、`reload`。可上传目录用 `npm run build:out` 生成（`MBCT_STATIC_EXPORT=1`）。`npm run build` 只生成 `.next`。`out/` 不存在、文件少于 20 个或缺少首页 HTML 时，脚本在连接服务器前退出。
 
 ## 上线判据
 

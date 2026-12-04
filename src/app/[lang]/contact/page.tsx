@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
 import Link from 'next/link'
-import { ContactForm } from '@/components/ContactForm'
+import { ContactForm, ContactLeanNote } from '@/components/ContactForm'
 import { getDict } from '@/lib/dicts'
 import { ogImages } from '@/lib/seo'
 
@@ -23,11 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   }
 }
 
-export default async function ContactPage({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ type?: string | string[]; article?: string | string[] }> }) {
+export default async function ContactPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
-  const query = await searchParams
-  const contactType = typeof query.type === 'string' ? query.type.slice(0, 80) : 'general'
-  const article = typeof query.article === 'string' ? query.article.slice(0, 250) : ''
   const zh = lang === 'zh'
   const dict = getDict(lang)
   return (
@@ -36,11 +33,11 @@ export default async function ContactPage({ params, searchParams }: { params: Pr
       <header className="mb-8 max-w-3xl">
         <p className="text-sm font-semibold text-primary">{zh ? '迈创兄弟C&T · 专业交流' : 'MarvelBros C&T · Talk with us'}</p>
         <h1 className="mt-3 text-3xl font-bold sm:text-4xl">{zh ? '您的酒店，现在最想解决什么问题？' : 'What would you most like to resolve at your hotel?'}</h1>
-        {article === 'lean-question' && <p className="mt-4 text-base font-medium leading-7">{zh ? '这不是留言板，是诊断入口：写下你的酒店现状，我们按阶段回你一份判断。' : 'This is a diagnosis entry, not a message board. Write down the hotel’s current situation, and we will answer with a stage judgment.'}</p>}
+        <ContactLeanNote lang={lang} />
         <p className="mt-4 text-base leading-7 text-muted-foreground">{zh ? '从项目阶段和一个具体问题开始。我们结合实际背景交流判断，再确定是否需要进一步分析。' : 'Start with your project stage and one concrete question. We will discuss the context before deciding whether further analysis is useful.'}</p>
       </header>
       <div className="grid items-start gap-8 lg:grid-cols-[1.3fr_1fr]">
-        <ContactForm dict={dict} lang={lang} contactType={contactType} article={article} />
+        <ContactForm dict={dict} lang={lang} />
         <aside className="space-y-6">
           <section className="rounded-2xl border border-border bg-card p-6">
             <h2 className="text-xl font-bold">{zh ? '也可以直接联系' : 'You can also contact us directly'}</h2>
