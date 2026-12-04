@@ -14,6 +14,11 @@ import { ogImages } from '@/lib/seo'
 
 const siteUrl = 'https://www.marvelbros.com'
 
+function publicSlugs(episodeSlug: string): string[] {
+  const short = episodeSlug.replace(/^\d{3}-/, '')
+  return short !== episodeSlug ? [episodeSlug, short] : [episodeSlug]
+}
+
 export function generateStaticParams() {
   const episodes = getAllFutureHotelEpisodes()
   if (episodes.length === 0) {
@@ -22,10 +27,12 @@ export function generateStaticParams() {
       { lang: 'en', slug: '_coming-soon' },
     ]
   }
-  return episodes.flatMap((ep) => [
-    { lang: 'zh', slug: ep.slug },
-    { lang: 'en', slug: ep.slug },
-  ])
+  return episodes.flatMap((ep) =>
+    publicSlugs(ep.slug).flatMap((slug) => [
+      { lang: 'zh', slug },
+      { lang: 'en', slug },
+    ])
+  )
 }
 
 export async function generateMetadata({
@@ -49,7 +56,8 @@ export async function generateMetadata({
   const epLabel = isZh
     ? `第 ${formatEpisodeNumber(episode.episode)} 期`
     : `Ep. ${formatEpisodeNumber(episode.episode)}`
-  const canonical = `${siteUrl}/${lang}/topics/future-hotel/${slug}`
+  const canonicalSlug = episode.slug
+  const canonical = `${siteUrl}/${lang}/topics/future-hotel/${canonicalSlug}`
 
   return {
     title: `${localized.title} | ${seriesName} ${epLabel}`,
@@ -58,9 +66,9 @@ export async function generateMetadata({
     alternates: {
       canonical,
       languages: {
-        'zh-CN': `${siteUrl}/zh/topics/future-hotel/${slug}`,
-        'en-US': `${siteUrl}/en/topics/future-hotel/${slug}`,
-        'x-default': `${siteUrl}/zh/topics/future-hotel/${slug}`,
+        'zh-CN': `${siteUrl}/zh/topics/future-hotel/${canonicalSlug}`,
+        'en-US': `${siteUrl}/en/topics/future-hotel/${canonicalSlug}`,
+        'x-default': `${siteUrl}/zh/topics/future-hotel/${canonicalSlug}`,
       },
     },
     openGraph: {
@@ -123,7 +131,7 @@ export default async function FutureHotelEpisodePage({
     ? `第 ${formatEpisodeNumber(episode.episode)} 期`
     : `Episode ${formatEpisodeNumber(episode.episode)}`
   const author = episode.author || (isZh ? '迈创兄弟C&T' : 'MarvelBros C&T')
-  const url = `${siteUrl}/${lang}/topics/future-hotel/${slug}`
+  const url = `${siteUrl}/${lang}/topics/future-hotel/${episode.slug}`
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -256,9 +264,7 @@ export default async function FutureHotelEpisodePage({
                   className="group rounded-2xl border border-[#e4ded4] p-4 text-right transition-colors hover:border-[#b08d57] dark:border-white/10 dark:hover:border-[#c9a66b]"
                 >
                   <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                    {isZh
-                      ? `下一期 · 第 ${formatEpisodeNumber(next.episode)} 期`
-                      : `Next · Ep. ${formatEpisodeNumber(next.episode)}`}
+                    {isZh ? '下一篇' : 'Read next'}
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                   <p className="mt-1.5 line-clamp-2 text-sm font-semibold text-[#0f172a] group-hover:text-[#b08d57] dark:text-white dark:group-hover:text-[#c9a66b]">
@@ -266,7 +272,18 @@ export default async function FutureHotelEpisodePage({
                   </p>
                 </Link>
               ) : (
-                <div />
+                <Link
+                  href={`/${lang}/topics/future-hotel`}
+                  className="group rounded-2xl border border-[#e4ded4] p-4 text-right transition-colors hover:border-[#b08d57] dark:border-white/10 dark:hover:border-[#c9a66b]"
+                >
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {isZh ? '下一篇' : 'Read next'}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                  <p className="mt-1.5 line-clamp-2 text-sm font-semibold text-[#0f172a] group-hover:text-[#b08d57] dark:text-white dark:group-hover:text-[#c9a66b]">
+                    {isZh ? '返回《未来酒店》栏目' : 'Back to Future Hotels'}
+                  </p>
+                </Link>
               )}
             </div>
 

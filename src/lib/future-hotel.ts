@@ -55,8 +55,14 @@ export function getAllFutureHotelEpisodes(): FutureHotelEpisode[] {
   return episodes.sort((a, b) => a.episode - b.episode)
 }
 
+function matchesFutureHotelSlug(episodeSlug: string, requested: string): boolean {
+  if (episodeSlug === requested) return true
+  const short = episodeSlug.replace(/^\d{3}-/, '')
+  return short !== episodeSlug && short === requested
+}
+
 export function getFutureHotelEpisodeBySlug(slug: string): FutureHotelEpisode | undefined {
-  return getAllFutureHotelEpisodes().find((ep) => ep.slug === slug)
+  return getAllFutureHotelEpisodes().find((ep) => matchesFutureHotelSlug(ep.slug, slug))
 }
 
 export function getFutureHotelNeighbors(slug: string): {
@@ -64,7 +70,7 @@ export function getFutureHotelNeighbors(slug: string): {
   next: FutureHotelEpisode | undefined
 } {
   const episodes = getAllFutureHotelEpisodes()
-  const index = episodes.findIndex((ep) => ep.slug === slug)
+  const index = episodes.findIndex((ep) => matchesFutureHotelSlug(ep.slug, slug))
   if (index < 0) {
     return { prev: undefined, next: undefined }
   }
