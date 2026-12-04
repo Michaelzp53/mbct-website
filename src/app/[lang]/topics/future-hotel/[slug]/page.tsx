@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Calendar, Clock, User } from 'lucide-react'
 import {
   formatEpisodeNumber,
   getAllFutureHotelEpisodes,
+  getEpisodeReadMinutes,
   getFutureHotelEpisodeBySlug,
   getFutureHotelNeighbors,
 } from '@/lib/future-hotel'
@@ -214,7 +215,7 @@ export default async function FutureHotelEpisodePage({
               </span>
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" />
-                {episode.readTimeMinutes} {isZh ? '分钟' : 'min read'}
+                {getEpisodeReadMinutes(episode, lang)} {isZh ? '分钟' : 'min read'}
               </span>
               <span className="inline-flex items-center gap-1">
                 <User className="h-3.5 w-3.5" />

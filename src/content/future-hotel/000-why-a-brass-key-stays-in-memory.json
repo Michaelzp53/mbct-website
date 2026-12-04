@@ -4,6 +4,11 @@
   "order": 0,
   "slug": "000-why-a-brass-key-stays-in-memory",
   "date": "2026-12-04",
+  "readTimeMinutes": 4,
+  "readTimeMinutesByLang": {
+    "zh": 4,
+    "en": 5
+  },
   "status": "published",
   "sourceFile": "00-序-一把铜钥匙为什么让人记了三十年-待审-2026-12-04.md",
   "series": {

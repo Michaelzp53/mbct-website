@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowRight, BookOpen, Calendar, Clock, Sparkles } from 'lucide-react'
 import SiteBreadcrumb from '@/components/SiteBreadcrumb'
-import { formatEpisodeNumber, getAllFutureHotelEpisodes } from '@/lib/future-hotel'
+import { formatEpisodeNumber, getAllFutureHotelEpisodes, getEpisodeReadMinutes } from '@/lib/future-hotel'
 import { ogImages } from '@/lib/seo'
 
 const siteUrl = 'https://www.marvelbros.com'
@@ -216,7 +216,7 @@ export default async function FutureHotelTopicPage({
                         </span>
                         <span className="inline-flex items-center gap-1">
                           <Clock className="h-3.5 w-3.5" />
-                          {ep.readTimeMinutes} {isZh ? '分钟阅读' : 'min read'}
+                          {getEpisodeReadMinutes(ep, lang)} {isZh ? '分钟阅读' : 'min read'}
                         </span>
                       </div>
 

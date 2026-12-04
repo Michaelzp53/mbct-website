@@ -15,6 +15,7 @@ export interface FutureHotelEpisode {
   wechatDate?: string
   author?: string
   readTimeMinutes: number
+  readTimeMinutesByLang?: { zh?: number; en?: number }
   tags?: string[]
   zh: FutureHotelLocaleContent
   en: FutureHotelLocaleContent
@@ -82,4 +83,11 @@ export function getFutureHotelNeighbors(slug: string): {
 
 export function formatEpisodeNumber(episode: number): string {
   return String(episode).padStart(2, '0')
+}
+
+export function getEpisodeReadMinutes(episode: FutureHotelEpisode, lang: string): number {
+  const byLang = episode.readTimeMinutesByLang
+  if (lang === 'en' && typeof byLang?.en === 'number') return byLang.en
+  if (lang !== 'en' && typeof byLang?.zh === 'number') return byLang.zh
+  return episode.readTimeMinutes
 }
