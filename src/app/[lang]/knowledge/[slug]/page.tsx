@@ -1,3 +1,5 @@
+import articles20261205 from './articles-2026-12-05.json'
+import articles20261130 from './articles-2026-11-30.json'
 import articles20261127 from './articles-2026-11-27.json'
 import articles20261126 from './articles-2026-11-26.json'
 import articles20261118 from './articles-2026-11-18.json'
@@ -78,6 +80,8 @@ export const articlesData: Record<string, {
   descriptionEn?: string
   seoDescription?: string
   seoDescriptionEn?: string
+  documentTitle?: string
+  documentTitleEn?: string
   keywords?: string[]
   keywordsEn?: string[]
   author: string
@@ -87,6 +91,8 @@ export const articlesData: Record<string, {
   content: string[]
   contentEn?: string[]
 }> = {
+  ...articles20261205,
+  ...articles20261130,
   ...articles20261127,
   ...articles20261126,
   ...articles20261118,
@@ -10798,13 +10804,15 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   }
 
   const title = (isEnglish && article.titleEn ? article.titleEn : article.title)?.trim() || decodedSlug
+  const brandedTitle = `${title} | ${isEnglish ? 'MarvelBros C&T' : '迈创兄弟C&T'}`
+  const absoluteTitle = (isEnglish ? article.documentTitleEn : article.documentTitle)?.trim()
   const content = isEnglish && article.contentEn ? article.contentEn : article.content
   const summary = (isEnglish ? article.descriptionEn : article.description) || getPlainDescription(content, title)
   const description = (isEnglish ? article.seoDescriptionEn : article.seoDescription) || summary
   const canonical = `https://www.marvelbros.com/${lang}/knowledge/${encodeURIComponent(decodedSlug)}`
 
   return {
-    title: `${title} | ${isEnglish ? 'MarvelBros C&T' : '迈创兄弟C&T'}`,
+    title: absoluteTitle ? { absolute: absoluteTitle } : brandedTitle,
     description,
     keywords: getKeywords(article, isEnglish),
     alternates: {
@@ -10843,6 +10851,16 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
 interface ArticlePageProps {
   params: Promise<{ lang: string; slug: string }>
+}
+
+function renderFloorPriceContent(slug: string, paragraphs: string[]) {
+  if (slug !== 'hotel-acquisition-floor-price-2026-12-05') return paragraphs
+  return paragraphs.map((paragraph) => {
+    const line = paragraph.trim()
+    if (/^\/(?:zh|en)\/\S+$/u.test(line)) return `[${line}](${line})`
+    if (/^Part [IVX]+: \S/u.test(line) && line.length < 180) return `## ${line}`
+    return paragraph
+  })
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
@@ -10926,7 +10944,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       },
     ],
   }
-  const faqIndex = articleContent.findIndex((paragraph) => /^(常见问题(解答)?|FAQ|Frequently Asked Questions)$/i.test(paragraph.trim()))
+  const faqIndex = articleContent.findIndex((paragraph) => {
+    const line = paragraph.trim()
+    return /^(?:第[一二三四五六七八九十]+、)?(?:常见问题(?:解答)?|FAQ|Frequently Asked Questions)$/iu.test(line)
+      || /^Part [IVX]+: Frequently Asked Questions$/iu.test(line)
+  })
   const faqJsonLd = faqIndex >= 0
     ? {
         '@context': 'https://schema.org',
@@ -11065,7 +11087,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               .replace('迈创兄弟酒店资产全周期顾问服务', `[迈创兄弟酒店资产全周期顾问服务](${origin}/services)`)
               .replace('《从亏损到溢价：一家区域酒店的体验重塑之路》', `[《从亏损到溢价：一家区域酒店的体验重塑之路》](${origin}/knowledge/hotel-turnaround-case)`)
               .replace('酒店退出专题', `[酒店退出专题](${origin}/hotel-exit)`)
-          }) : articleContent} articleTitle={articleTitle} lang={lang} formatSourceBlocks={decodedSlug === 'asset-light-hotel-contract-capital-allocation' || decodedSlug === 'hotel-acquisition-veto-signals-2026-11-26'} />
+          }) : renderFloorPriceContent(decodedSlug, articleContent)} articleTitle={articleTitle} lang={lang} formatSourceBlocks={decodedSlug === 'asset-light-hotel-contract-capital-allocation' || decodedSlug === 'hotel-acquisition-veto-signals-2026-11-26' || decodedSlug === 'hotel-acquisition-floor-price-2026-12-05'} />
             {slug === 'hotel-sale-data-room-document-index-2026-10-22' && <a href="/downloads/hotel-sale-document-index-2026-10-22.csv" download className="block my-6 underline">{!isEnglish ? '下载卖方资料目录与缺件台账（CSV）' : 'Download the seller document index and missing-document register (CSV)'}</a>}
           {slug === 'hotel-acquisition-sustainable-earnings-review-2026-11-02' && <a href={`/downloads/hotel-acquisition-earnings-review-2026-11-02-${isEnglish ? 'en' : 'zh'}.csv`} download className="block my-6 underline">{isEnglish ? 'Download the Hotel Acquisition Earnings Review and Adjustment Worksheet (CSV)' : '下载酒店收购利润核对与调整表（CSV）'}</a>}
           <ArticleEngagementTracker articleSlug={decodedSlug} />

@@ -52,13 +52,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function KnowledgePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ lang: string }>
-  searchParams: Promise<{ topic?: string; page?: string }>
 }) {
   const { lang } = await params
-  const { topic: requestedTopic, page: requestedPage } = await searchParams
+  const requestedPage = ''
   const isZh = lang === 'zh'
 
   // 页面UI翻译
@@ -3384,9 +3382,7 @@ export default async function KnowledgePage({
     return new Date(article.date) > new Date(latest.date) ? article : latest
   }, allArticles[0])
 
-  const selectedTopic = topicOrder.includes(requestedTopic as PrimaryTopic)
-    ? requestedTopic as PrimaryTopic
-    : null
+  const selectedTopic = null
   const selectedSlugs = new Set(selectedTopic ? selectTopicArticles(allArticles, selectedTopic).map(article => article.slug) : [])
   const selectedTopicArticles = selectedTopic
     ? allArticles.filter((article) => getPrimaryTopic(article) === selectedTopic || selectedSlugs.has(article.slug))

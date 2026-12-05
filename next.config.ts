@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  ...(process.env.MBCT_STATIC_EXPORT === '1' ? { output: 'export' as const } : {}),
   turbopack: {
     root: __dirname,
   },

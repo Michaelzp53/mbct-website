@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:out": "bash scripts/build-out.sh",
     "start": "next start",
     "lint": "eslint"
   },
