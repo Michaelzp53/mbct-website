@@ -41,3 +41,14 @@ yarn-error.log*
 next-env.d.ts
 
 /src/generated/prisma
+
+# local backups, sensitive exports & archived drafts (never commit)
+/db-backup/
+/archived-backend/
+/out.prev*/
+/MIGRATION_CHECKLIST.md
+/deploy/edgeone.json
+/public/edgeone.json
+/deploy/mbct-conf.b64
+/deploy/patch301.b64
+/deploy/patch301.py
