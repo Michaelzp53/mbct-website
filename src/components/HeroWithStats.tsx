@@ -44,7 +44,7 @@ export default function HeroWithStats({ lang }: HeroWithStatsProps) {
               {isZh ? (
                 <>
                   <span className="block">投、建、筹、管、改、退</span>
-                  <span className="block">从当前这一步开始做对</span>
+                  <span className="block">从当前这一步开始……</span>
                 </>
               ) : (
                 <>
