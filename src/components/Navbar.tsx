@@ -32,7 +32,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
   const knowledgeLinks = [
     { href: `/${lang}/knowledge`, label: isZh ? "决策文库" : "Decision Library" },
     { href: `/${lang}/lean`, label: isZh ? "管享精道" : "Operational Excellence" },
-    { href: `/${lang}/topics`, label: isZh ? "专题" : "Topics" },
+    { href: `/${lang}/topics`, label: isZh ? "专题连载" : "Series & Topics" },
   ];
   const stageLinks = lifecycleNavLinks(lang);
   const leafLinks = [
@@ -87,7 +87,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
                   aria-controls="nav-knowledge"
                   className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[14.5px] font-medium text-slate-700 transition-colors hover:text-[#b08d57] dark:text-slate-300 dark:hover:text-[#c9a66b]"
                 >
-                  <span>{isZh ? "知识库" : "Insights"}</span>
+                  <span>{isZh ? "知识中心" : "Knowledge Center"}</span>
                   <ChevronDown className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:rotate-180" />
                 </button>
                 <div id="nav-knowledge" className="invisible absolute left-0 top-full z-30 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
@@ -224,7 +224,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
             aria-label={isZh ? "手机导航" : "Mobile navigation"}
           >
             <Link href={`/${lang}/`} className="border-b border-[#e4ded4] px-1 py-3 text-[16px] font-semibold text-[#0f172a] hover:text-[#b08d57] dark:border-white/10 dark:text-slate-100">{nav.home}</Link>
-            <span className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-widest text-[#b08d57] dark:text-[#c9a66b]">{isZh ? "知识库" : "Insights"}</span>
+            <span className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-widest text-[#b08d57] dark:text-[#c9a66b]">{isZh ? "知识中心" : "Knowledge Center"}</span>
             {knowledgeLinks.map((item) => (
               <Link key={item.href} href={item.href} className="flex min-h-10 items-center border-b border-[#e4ded4]/70 px-1 text-sm font-medium text-slate-700 hover:text-[#b08d57] dark:border-white/10 dark:text-slate-300">{item.label}</Link>
             ))}

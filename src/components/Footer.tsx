@@ -17,7 +17,7 @@ export function Footer({ lang, dict }: FooterProps) {
   const knowledgeLinks = [
     { label: isZh ? '决策文库' : 'Decision Library', href: `/${lang}/knowledge` },
     { label: isZh ? '管享精道' : 'Operational Excellence', href: `/${lang}/lean` },
-    { label: isZh ? '专题' : 'Topics', href: `/${lang}/topics` },
+    { label: isZh ? '专题连载' : 'Series & Topics', href: `/${lang}/topics` },
     { label: isZh ? '实践案例' : 'Case Studies', href: `/${lang}/cases` },
   ]
 
@@ -52,7 +52,7 @@ export function Footer({ lang, dict }: FooterProps) {
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8c6b39] dark:text-[#c9a66b]">
-              {isZh ? '知识与洞察' : 'Insights'}
+              {isZh ? '知识中心' : 'Knowledge Center'}
             </h2>
             <ul className="mt-5 space-y-3">
               {knowledgeLinks.map((link) => (

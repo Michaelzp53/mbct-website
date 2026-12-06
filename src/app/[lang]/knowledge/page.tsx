@@ -15,10 +15,10 @@ import { articleCatalog } from '@/lib/article-catalog'
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
   const isZh = lang === 'zh'
-  const title = isZh ? '酒店全周期十二个核心问题' : 'Twelve core questions across the hotel lifecycle'
+  const title = isZh ? '决策文库' : 'Decision Library'
   const description = isZh
-    ? '覆盖投、建、筹、管、改、退的十二个核心问题，每条都能点进对应的方法。'
-    : 'Twelve core questions across investment, development, pre-opening, operations, renovation, and exit. Each one links to a method.'
+    ? '决策文库：酒店投、建、筹、管、改、退的经营判断文章，含十二个核心问题入口与全部文章列表。'
+    : 'Decision Library: articles on hotel investment, development, pre-opening, operations, renovation, and exit decisions, with twelve core questions and the full article list.'
 
   return {
     title,
@@ -61,13 +61,13 @@ export default async function KnowledgePage({
 
   // 页面UI翻译
   const ui = {
-    pageTitle: isZh ? '酒店全周期十二个核心问题' : 'Twelve core questions across the hotel lifecycle',
+    pageTitle: isZh ? '决策文库' : 'Decision Library',
     pageSubtitle: isZh
       ? '每条对应一个会碰到的问题。其余文章仍在下方。'
       : 'Each line is one question an owner actually meets. Earlier articles remain below.',
     heroSubtitle: isZh
-      ? '每条对应一个会碰到的问题。其余文章仍在下方。'
-      : 'Each line is one question an owner actually meets. Earlier articles remain below.',
+      ? '酒店投、建、筹、管、改、退的经营判断文章。'
+      : 'Articles on the decisions owners make across hotel investment, development, pre-opening, operations, renovation, and exit.',
     leanBannerTitle: isZh ? '管享精道 · 专题栏目' : 'Lean Insights · Special Column',
     leanBannerDesc: isZh
       ? '专为酒店管理者打造的精益管理知识体系 —— 从投资决策到运营升级，8大模块系统赋能。独立入口，直达实战精华。'
@@ -3438,10 +3438,10 @@ export default async function KnowledgePage({
       <div className="relative bg-cover bg-center" style={{ backgroundImage: "url('/images/home-named/solutions-lounge.jpeg')" }}>
         <div className="pointer-events-none absolute inset-0 bg-[#163044]/75 dark:bg-[#0e1c2c]/80" />
         <div className="relative">
-      <SiteBreadcrumb lang={lang} path="/knowledge" label={isZh ? '决策文库' : 'Decisions'} />
+      <SiteBreadcrumb lang={lang} path="/knowledge" label={isZh ? '决策文库' : 'Decision Library'} />
       <div className="mx-auto max-w-[1440px] px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 xl:px-16">
         <header className="max-w-3xl text-white">
-          <p className="text-sm font-semibold tracking-wide text-amber-200">{isZh ? '迈创兄弟C&T · 决策文库' : 'MarvelBros C&T · Decisions'}</p>
+          <p className="text-sm font-semibold tracking-wide text-amber-200">{isZh ? '迈创兄弟C&T · 知识中心' : 'MarvelBros C&T · Knowledge Center'}</p>
           <h1 className="mt-3 text-3xl font-semibold leading-snug sm:text-4xl">{ui.pageTitle}</h1>
           <p className="mt-3 text-base font-medium leading-7">{ui.heroSubtitle}</p>
         </header>
@@ -3450,7 +3450,8 @@ export default async function KnowledgePage({
       </div>
 
       <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 lg:px-12 xl:px-16">
-        <section id="decisions" className="scroll-mt-24">
+        <section id="decisions" className="scroll-mt-24" aria-labelledby="decisions-heading">
+          <h2 id="decisions-heading" className="mb-4 text-2xl font-semibold leading-snug">{isZh ? '十二个核心问题' : 'Twelve core questions'}</h2>
           <ol className="border-t border-slate-300 dark:border-slate-700">
             {ownerDecisions.map((decision, index) => {
               const href = ownerDecisionHref(lang, decision)

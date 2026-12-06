@@ -20,7 +20,7 @@ export function ArticleMarkdown({ content }: ArticleMarkdownProps) {
   const pageLang = pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'zh'
   const originalChinese = pathname.startsWith('/en/') && containsChineseBody(content)
   return (
-    <div className="prose prose-lg dark:prose-invert max-w-none">
+    <div className="prose prose-lg dark:prose-invert mx-auto max-w-[44rem]">
       {originalChinese && <aside className="mb-6 rounded-lg border border-border bg-muted p-4 text-sm leading-7"><strong>Original Chinese article</strong><p>The full English translation of this archived article is not yet available. The original text is provided below; navigation and enquiry options are available in English.</p></aside>}
       <div lang={originalChinese ? 'zh-CN' : undefined}>
       <ReactMarkdown
@@ -28,12 +28,12 @@ export function ArticleMarkdown({ content }: ArticleMarkdownProps) {
         components={{
           h1: ({ children }) => <h2 className="mt-8 mb-4 text-2xl font-bold text-foreground">{children}</h2>,
           h2: ({ children }) => (
-            <h2 className="text-2xl font-bold text-foreground mt-10 mb-4">
+            <h2 className="mt-12 mb-5 border-l-[3px] border-[#b08d57] pl-4 font-serif text-[24px] font-semibold leading-snug text-foreground">
               {cleanText(children)}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-xl font-bold text-foreground mt-8 mb-3">
+            <h3 className="mt-9 mb-3 font-serif text-xl font-semibold leading-snug text-foreground">
               {cleanText(children)}
             </h3>
           ),
@@ -43,7 +43,7 @@ export function ArticleMarkdown({ content }: ArticleMarkdownProps) {
             </h4>
           ),
           p: ({ children }) => (
-            <p className="text-[17px] text-foreground/85 leading-8 mb-5">
+            <p className="mb-6 text-[17px] leading-[1.9] text-foreground/85">
               {cleanText(children)}
             </p>
           ),
@@ -68,7 +68,7 @@ export function ArticleMarkdown({ content }: ArticleMarkdownProps) {
             </li>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground my-4">
+            <blockquote className="my-6 rounded-r-lg border-l-4 border-[#b08d57] bg-[#f8f6f2] py-3 pl-5 pr-4 not-italic text-foreground/80 dark:bg-white/[0.04]">
               {children}
             </blockquote>
           ),

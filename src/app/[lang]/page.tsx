@@ -7,6 +7,20 @@ import HeroWithStats from '@/components/HeroWithStats'
 import LightInquiryForm from '@/components/LightInquiryForm'
 import LifecycleDecisionMatrix from '@/components/home/LifecycleDecisionMatrix'
 import { ogImages } from '@/lib/seo'
+import { getLatestArticles } from '@/lib/latest-articles'
+import { articleCatalog } from '@/lib/article-catalog'
+import { LIFECYCLE_STAGES } from '@/lib/lifecycle-stages'
+import { topicQuestions } from '@/lib/topic-questions'
+import { getAllFutureHotelEpisodes } from '@/lib/future-hotel'
+
+const stagePain: Record<string, [string, string]> = {
+  'hotel-investment': ['先核真实需求、物业硬条件与回报边界，再决定进不进场。', 'Stress-test demand fundamentals, physical constraints, and IRR boundaries before committing capital.'],
+  'hotel-development': ['开发阶段决定的不是图纸，是这家酒店未来十年的运营成本结构。', 'What development decides is not a drawing set. It is the hotel’s operating cost structure for the next decade.'],
+  'hotel-opening': ['开业日前系统核查人员、IT 系统与现场运营能否同步运转。', 'Audit staffing readiness, PMS/distribution systems, and on-site execution ahead of opening day.'],
+  'hotel-operation-improvement': ['订单变多而利润不涨时，优先穿透净价（Net ADR）与客源结构。', 'When volume grows while profit stalls, audit net realized ADR and segment contribution first.'],
+  'hotel-renovation': ['先判断该不该改、改多少与回收周期，再谈停不停业。', 'Determine scope and CapEx payback first before deciding between phased refurbishment or closure.'],
+  'hotel-exit': ['出售或停止经营前，先建立买方可核验的资产底账与估值依据。', 'Divestment or closure starts with audited operating books and a defensible valuation baseline.'],
+}
 
 const FACT_ZH = '迈创兄弟C&T 提供酒店投、建、筹、管、改、退六阶段的价值提升咨询，30+ 年酒店行业实战经验，已帮助开发商避免超 3,000 万元潜在损失。'
 const FACT_EN = 'MarvelBros C&T advises hotel owners across investment, development, pre-opening, operations, renovation, and exit, backed by 30+ years of practice and over RMB 30 million in verified CapEx savings.'
@@ -69,10 +83,27 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   const isZh = lang !== 'en'
   const dict = getDict(lang)
   const cases = [dict.cases.items[0], dict.cases.items[5], dict.cases.items[1]]
-  const picks = [
-    { lib: isZh ? '决策文库' : 'Decision Library', title: ownerDecisions[0][isZh ? 'zh' : 'en'], href: ownerDecisionHref(lang, ownerDecisions[0]) },
-    { lib: isZh ? '决策文库' : 'Decision Library', title: ownerDecisions[2][isZh ? 'zh' : 'en'], href: ownerDecisionHref(lang, ownerDecisions[2]) },
-    { lib: isZh ? '管享精道' : 'Operational Excellence', title: ownerDecisions[3][isZh ? 'zh' : 'en'], href: ownerDecisionHref(lang, ownerDecisions[3]) },
+
+  const latest = getLatestArticles(lang, 6)
+  const catalog = articleCatalog()
+  const knowledgeCount = catalog.filter((item) => item.system === 'knowledge').length
+  const leanCount = catalog.filter((item) => item.system === 'lean' || item.system === 'qa').length
+  const topicsCount = Object.keys(topicQuestions).length + getAllFutureHotelEpisodes().length
+  const latestJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: isZh ? '迈创兄弟C&T 最新发布' : 'MarvelBros C&T Latest Articles',
+    itemListElement: latest.map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `https://www.marvelbros.com${article.href}`,
+      name: article.title,
+    })),
+  }
+  const hubs = [
+    { href: `/${lang}/knowledge`, name: isZh ? '决策文库' : 'Decision Library', count: knowledgeCount, desc: isZh ? '投、建、筹、管、改、退各阶段的经营判断文章，含十二个核心问题入口。' : 'Decision articles across investment, development, pre-opening, operations, renovation, and exit.' },
+    { href: `/${lang}/lean`, name: isZh ? '管享精道' : 'Operational Excellence', count: leanCount, desc: isZh ? '面向酒店管理者的精益经营问答与方法，按八个模块归类。' : 'Lean operating Q&A and methods for hotel managers, organized into eight modules.' },
+    { href: `/${lang}/topics`, name: isZh ? '专题连载' : 'Series & Topics', count: topicsCount, desc: isZh ? '《未来酒店》连载与酒店 AI 搜索获客等专题。' : 'The Future Hotels series and topic hubs such as hotel AI search growth.' },
   ]
 
   const decisionItems = ownerDecisions.map((decision, index) => {
@@ -118,7 +149,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               },
             ] as const).map((item) => (
               <div key={item.value} className="border-l-2 border-[#b08d57] pl-4 dark:border-[#c9a66b]">
-                <dt className="font-serif text-2xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f8f6f2] sm:text-3xl">
+                <dt className="font-serif text-2xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f8f6f2] sm:text-[26px] xl:text-[30px]">
                   {item.value}
                 </dt>
                 <dd className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm">
@@ -133,8 +164,84 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         </div>
       </section>
 
+      {/* Latest Articles: freshness entry for search engines and AI crawlers */}
+      <section data-screen="latest" className="border-b border-[#e4ded4] bg-[#f8f6f2] py-16 dark:border-white/10 dark:bg-[#0b0f17] lg:py-20">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(latestJsonLd).replace(/</g, '\\u003c') }} />
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8c6b39] dark:text-[#c9a66b]">
+                {isZh ? '知识中心 · 最新发布' : 'KNOWLEDGE CENTER · LATEST'}
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-[#0f172a] dark:text-white sm:text-4xl">
+                {isZh ? '最新发布' : 'Latest Articles'}
+              </h2>
+            </div>
+            <Link href={`/${lang}/knowledge`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0f172a] transition-colors hover:text-[#b08d57] dark:text-slate-200 dark:hover:text-[#c9a66b]">
+              <span>{isZh ? '查看全部文章' : 'View All Articles'}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {latest.map((article, index) => (
+              <article key={article.href} className={`group ${index >= 4 ? 'hidden md:flex' : 'flex'} flex-col rounded-xl border border-[#e4ded4] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-0.5 hover:border-[#b08d57] hover:shadow-[0_12px_28px_rgba(15,23,42,0.07)] dark:border-white/10 dark:bg-[#131924] dark:hover:border-[#c9a66b]`}>
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span className="rounded-full bg-[#f1ede6] px-2.5 py-0.5 font-medium text-[#6b532e] dark:bg-[#c9a66b]/15 dark:text-[#e5c994]">{article.section}</span>
+                  <time dateTime={article.date} className="font-medium tabular-nums text-slate-500 dark:text-slate-400">{article.date}</time>
+                </div>
+                <h3 className="mt-4 font-serif text-lg font-semibold leading-snug text-[#0f172a] transition-colors group-hover:text-[#8c6b39] dark:text-white dark:group-hover:text-[#dfbf86]">
+                  <Link href={article.href}>{article.title}</Link>
+                </h3>
+                {article.summary ? (
+                  <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{article.summary}</p>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Lifecycle Solutions: align owner pain points with service entries */}
+      <section data-screen="stages" className="border-b border-[#e4ded4] bg-[#f1ede6] py-16 dark:border-white/10 dark:bg-[#101622] lg:py-20">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8c6b39] dark:text-[#c9a66b]">
+                {isZh ? '全周期方案' : 'LIFECYCLE SOLUTIONS'}
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-[#0f172a] dark:text-white sm:text-4xl">
+                {isZh ? '您的项目在哪个阶段，就从哪里进入' : 'Start From the Stage Your Hotel Is In'}
+              </h2>
+            </div>
+            <Link href={`/${lang}/services`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0f172a] transition-colors hover:text-[#b08d57] dark:text-slate-200 dark:hover:text-[#c9a66b]">
+              <span>{isZh ? '查看服务清单' : 'View Services'}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {LIFECYCLE_STAGES.map((stage) => (
+              <Link key={stage.slug} href={`/${lang}/${stage.slug}`} className="group flex flex-col justify-between rounded-xl border border-[#e4ded4] bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-[#b08d57] hover:shadow-[0_12px_28px_rgba(15,23,42,0.07)] dark:border-white/10 dark:bg-[#131924] dark:hover:border-[#c9a66b]">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0f172a] font-serif text-lg font-semibold text-[#dfbf86] dark:bg-[#c9a66b] dark:text-[#0b0f17]">
+                      {isZh ? stage.shortZh : stage.shortEn.slice(0, 1)}
+                    </span>
+                    <h3 className="font-serif text-xl font-semibold text-[#0f172a] dark:text-white">{isZh ? stage.navZh : stage.navEn}</h3>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{stagePain[stage.slug]?.[isZh ? 0 : 1]}</p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 border-t border-[#efeae2] pt-4 text-sm font-medium text-[#0f172a] group-hover:text-[#8c6b39] dark:border-white/10 dark:text-slate-200 dark:group-hover:text-[#dfbf86]">
+                  {isZh ? '进入方案' : 'Open Solution'}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Screen 3: Interactive 6-Stage Decision Matrix (100% SSR Crawlable) */}
-      <section data-screen="3" className="border-b border-[#e4ded4] py-16 dark:border-white/10 lg:py-20">
+      <section data-screen="3" className="border-b border-[#e4ded4] bg-white py-16 dark:border-white/10 dark:bg-[#0b0f17] lg:py-20">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
@@ -147,7 +254,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             </div>
             <p className="max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {isZh
-                ? '按项目阶段即时筛选您当前最紧迫的决策命题，点击卡片直达深度诊断文章。'
+                ? '按项目阶段筛选业主最常遇到的十二个判断，每一条都链接到对应的诊断文章。'
                 : 'Filter by lifecycle stage to inspect real-world inflection points faced by hotel owners and asset managers.'}
             </p>
           </div>
@@ -157,20 +264,20 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       </section>
 
       {/* Screen 4: Four-Step Multidisciplinary Collaboration */}
-      <section data-screen="4" className="border-b border-[#e4ded4] bg-[#f1ede6] py-16 dark:border-white/10 dark:bg-[#101622] lg:py-20">
+      <section data-screen="4" className="bg-[#0f172a] py-16 text-[#f8f6f2] dark:bg-[#101622] lg:py-20">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8c6b39] dark:text-[#c9a66b]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#dfbf86]">
                 {isZh ? 'MBCT 协作机制' : 'ADVISORY METHODOLOGY'}
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-[#0f172a] dark:text-white sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">
                 {isZh ? '跨专业四步协作方法' : 'Four-Step Multidisciplinary Collaboration'}
               </h2>
             </div>
             <Link
               href={`/${lang}/about`}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0f172a] transition-colors hover:text-[#b08d57] dark:text-slate-200 dark:hover:text-[#c9a66b]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-200 transition-colors hover:text-[#dfbf86]"
             >
               <span>{isZh ? '了解团队如何协作' : 'Meet the Advisory Team'}</span>
               <ArrowRight className="h-4 w-4" />
@@ -181,15 +288,15 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             {steps.map(([zh, zhBody, en, enBody], index) => (
               <li
                 key={zh}
-                className="rounded-xl border border-[#e4ded4] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] dark:border-white/10 dark:bg-[#131924]"
+                className="rounded-xl border border-white/10 bg-white/[0.04] p-6"
               >
-                <p className="font-serif text-3xl font-semibold leading-none text-[#b08d57] dark:text-[#c9a66b]">
+                <p className="font-serif text-3xl font-semibold leading-none text-[#dfbf86]">
                   0{index + 1}
                 </p>
-                <h3 className="mt-4 font-serif text-xl font-semibold text-[#0f172a] dark:text-white">
+                <h3 className="mt-4 font-serif text-xl font-semibold text-white">
                   {isZh ? zh : en}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
                   {isZh ? zhBody : enBody}
                 </p>
               </li>
@@ -244,60 +351,32 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         </div>
       </section>
 
-      {/* Screen 6: Knowledge Library & Lean Insights */}
+      {/* Screen 6: Knowledge Center Hubs */}
       <section data-screen="6" className="border-b border-[#e4ded4] bg-[#f1ede6] py-16 dark:border-white/10 dark:bg-[#101622] lg:py-20">
-        <div className="mx-auto grid max-w-[1360px] gap-6 px-5 sm:px-8 lg:grid-cols-[1.6fr_1fr] lg:px-12 xl:px-16">
-          <div className="grid gap-4">
-            {picks.map((item) => (
-              <article
-                key={item.href}
-                className="group flex items-center justify-between gap-4 rounded-xl border border-[#e4ded4] bg-white px-6 py-5 transition-all hover:border-[#b08d57] dark:border-white/10 dark:bg-[#131924] dark:hover:border-[#c9a66b]"
-              >
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 xl:px-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8c6b39] dark:text-[#c9a66b]">
+            {isZh ? '知识中心' : 'KNOWLEDGE CENTER'}
+          </p>
+          <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-[#0f172a] dark:text-white sm:text-4xl">
+            {isZh ? '三个栏目，查到下一步该怎么判断' : 'Three Libraries for the Next Decision'}
+          </h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {hubs.map((hub, index) => (
+              <Link key={hub.href} href={hub.href} className={`group flex flex-col justify-between rounded-2xl border p-7 transition-all hover:-translate-y-0.5 ${index === 0 ? 'border-[#0f172a] bg-[#0f172a] text-[#f8f6f2] dark:border-[#c9a66b]/30 dark:bg-[#131924]' : 'border-[#e4ded4] bg-white hover:border-[#b08d57] dark:border-white/10 dark:bg-[#131924] dark:hover:border-[#c9a66b]'}`}>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8c6b39] dark:text-[#c9a66b]">
-                    {item.lib}
-                  </p>
-                  {item.href && (
-                    <h3 className="mt-1.5 font-serif text-lg font-semibold text-[#0f172a] transition-colors group-hover:text-[#b08d57] dark:text-white dark:group-hover:text-[#c9a66b]">
-                      <Link href={item.href}>{item.title}</Link>
-                    </h3>
-                  )}
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className={`font-serif text-2xl font-semibold ${index === 0 ? 'text-white' : 'text-[#0f172a] dark:text-white'}`}>{hub.name}</h3>
+                    <span className={`font-serif text-lg font-semibold tabular-nums ${index === 0 ? 'text-[#dfbf86]' : 'text-[#b08d57] dark:text-[#c9a66b]'}`}>{hub.count}{isZh ? ' 篇' : ''}</span>
+                  </div>
+                  <p className={`mt-3 text-sm leading-relaxed ${index === 0 ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'}`}>{hub.desc}</p>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#b08d57] dark:group-hover:text-[#c9a66b]" />
-              </article>
+                <span className={`mt-6 inline-flex items-center gap-1.5 text-sm font-medium ${index === 0 ? 'text-[#dfbf86]' : 'text-[#0f172a] group-hover:text-[#8c6b39] dark:text-slate-200'}`}>
+                  {isZh ? '进入栏目' : 'Open Library'}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
             ))}
           </div>
-
-          <aside className="flex flex-col justify-between rounded-2xl border border-[#e4ded4] bg-[#0f172a] p-7 text-[#f8f6f2] dark:border-[#c9a66b]/25 dark:bg-[#131924]">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c9a66b]">
-                {isZh ? '专业知识资产库' : 'INSTITUTIONAL KNOWLEDGE'}
-              </p>
-              <h2 className="mt-3 font-serif text-2xl font-semibold leading-snug">
-                {isZh ? '进入知识库全量索引' : 'Explore the Full Knowledge Index'}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                {isZh
-                  ? '系统查阅酒店投资测算、筹开排期、收益治理、改造决策与资产退出的全量专业文章。'
-                  : 'Browse our complete archive of hotel investment, pre-opening, revenue, renovation, and exit briefings.'}
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-3 pt-4 border-t border-white/10">
-              <Link
-                href={`/${lang}/knowledge`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#c9a66b] px-5 py-2.5 text-sm font-medium text-[#0b0f17] transition-colors hover:bg-[#dfbf86]"
-              >
-                <span>{isZh ? '决策文库' : 'Decision Library'}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href={`/${lang}/lean`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-[#c9a66b] hover:text-[#c9a66b]"
-              >
-                <span>{isZh ? '管享精道' : 'Operational Excellence'}</span>
-              </Link>
-            </div>
-          </aside>
         </div>
       </section>
 

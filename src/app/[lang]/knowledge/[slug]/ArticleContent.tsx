@@ -53,7 +53,7 @@ export default function ArticleContent({ content, articleTitle, formatSourceBloc
     .map(paragraph => {
       const stripped = paragraph.replace(/^(?:\*\*)?副标?题(?:\*\*)?[：:]\s*/u, '')
       const clean = formatSourceBlocks ? tabBlockToMarkdownTable(stripped) : stripped
-      const isChineseHeading = /^[一二三四五六七八九十]+、/u.test(clean) && clean.length < 100
+      const isChineseHeading = (/^[一二三四五六七八九十]+、/u.test(clean) && clean.length < 100) || (/^第[一二三四五六七八九十]+、/u.test(clean) && clean.length < 60 && !clean.includes('\n'))
       const isRomanHeading = formatSourceBlocks && /^(?:VI|IV|V|III|II|I)\. \S/u.test(clean) && clean.length < 140 && !clean.includes('\n')
       return isChineseHeading || isRomanHeading ? `## ${clean}` : clean
     })

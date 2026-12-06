@@ -10925,7 +10925,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: isEnglish ? 'Knowledge base' : '知识库',
+        name: isEnglish ? 'Decision Library' : '决策文库',
         item: `https://www.marvelbros.com/${lang}/knowledge`,
       },
       {
@@ -11015,7 +11015,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <nav aria-label={isEnglish ? 'Breadcrumb' : '面包屑'} className="mb-6 text-sm text-muted-foreground">
           <Link href={`/${lang}`}>{isEnglish ? 'Home' : '首页'}</Link>
           <span className="mx-2">/</span>
-          <Link href={`/${lang}/knowledge`}>{isEnglish ? 'Knowledge base' : '知识库'}</Link>
+          <Link href={`/${lang}/knowledge`}>{isEnglish ? 'Decision Library' : '决策文库'}</Link>
           <span className="mx-2">/</span>
           <Link href={`/${lang}/knowledge/category/${categorySlug}`} className="hover:text-primary hover:underline">
             {isEnglish ? knowledgeCategory.en : knowledgeCategory.zh}
@@ -11024,7 +11024,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <span className="hidden max-w-[18rem] truncate align-bottom sm:inline-block">{breadcrumbTitle}</span>
         </nav>
 
-        <article className="bg-card rounded-2xl border border-border p-5 sm:p-8 md:p-10">
+        <article className="rounded-2xl border border-border bg-card p-5 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-8 md:p-12">
           <div className="mb-6">
             <Link
               href={`/${lang}/knowledge/category/${knowledgeCategory.slug}`}
@@ -11037,7 +11037,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-4xl font-bold text-card-foreground mb-6">
+          <h1 className="mb-6 font-serif text-[30px] font-semibold leading-[1.3] tracking-tight text-card-foreground md:text-[40px]">
             {lang === 'en' && article.titleEn ? article.titleEn : article.title}
           </h1>
 
@@ -11092,6 +11092,30 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           {slug === 'hotel-acquisition-sustainable-earnings-review-2026-11-02' && <a href={`/downloads/hotel-acquisition-earnings-review-2026-11-02-${isEnglish ? 'en' : 'zh'}.csv`} download className="block my-6 underline">{isEnglish ? 'Download the Hotel Acquisition Earnings Review and Adjustment Worksheet (CSV)' : '下载酒店收购利润核对与调整表（CSV）'}</a>}
           <ArticleEngagementTracker articleSlug={decodedSlug} />
 
+          {(() => {
+            const [stageSlug, stageZh, stageEn] = articleStage(`${article.title} ${decodedSlug}`)
+            return (
+              <aside className="my-10 grid gap-4 rounded-2xl border border-[#e4ded4] bg-[#f8f6f2] p-6 dark:border-white/10 dark:bg-white/[0.04] sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8c6b39] dark:text-[#c9a66b]">
+                    {isEnglish ? 'Related Solution' : '相关方案入口'}
+                  </p>
+                  <p className="mt-2 font-serif text-xl font-semibold text-[#0f172a] dark:text-white">
+                    {isEnglish ? `Facing this in your hotel? See our ${stageEn} approach.` : `您的酒店也遇到这个问题？查看「${stageZh}」方案。`}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Link href={`/${lang}/${stageSlug}`} className="inline-flex min-h-11 items-center rounded-full border border-[#d5cdc0] bg-white px-5 text-sm font-medium text-[#0f172a] hover:border-[#b08d57] hover:text-[#8c6b39] dark:border-white/15 dark:bg-[#131924] dark:text-slate-100">
+                    {isEnglish ? 'View Solution' : '查看方案'}
+                  </Link>
+                  <Link href={`/${lang}/contact?type=diagnosis&article=${encodeURIComponent(decodedSlug)}`} className="inline-flex min-h-11 items-center rounded-full bg-[#0f172a] px-5 text-sm font-medium text-[#f8f6f2] hover:bg-[#b08d57] dark:bg-[#c9a66b] dark:text-[#0b0f17]">
+                    {isEnglish ? 'Book a Diagnostic' : '预约初步诊断'}
+                  </Link>
+                </div>
+              </aside>
+            )
+          })()}
+
           <ContentPathway
             lang={lang}
             articleSlug={decodedSlug}
@@ -11120,6 +11144,21 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       </div>
     </div>
   )
+}
+
+
+const ARTICLE_STAGE_RULES: Array<[string, string, string, RegExp]> = [
+  ['hotel-exit', '资产退出', 'Exit', /退出|出售|转让|停止经营|尽调|估值|exit|valuation/i],
+  ['hotel-renovation', '改造升级', 'Renovation', /改造|翻新|焕新|装修|renovat|refurbish/i],
+  ['hotel-development', '酒店建设', 'Development', /建设|开发|施工|设计任务书|development|construction/i],
+  ['hotel-opening', '酒店筹开', 'Pre-Opening', /筹开|开业|筹备|试营业|pre-opening|opening/i],
+  ['hotel-investment', '酒店投资', 'Investment', /投资|收购|可行性|invest|acquisition/i],
+  ['hotel-operation-improvement', '经营改善', 'Operations', /经营|运营|收益|成本|定价|渠道|人力|餐饮|operation|revenue|cost/i],
+]
+
+function articleStage(text: string) {
+  const hit = ARTICLE_STAGE_RULES.find(([, , , rule]) => rule.test(text))
+  return hit ?? ARTICLE_STAGE_RULES[5]
 }
 
 // 生成静态路径

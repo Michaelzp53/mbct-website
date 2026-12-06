@@ -10,7 +10,7 @@ export function getLatestArticles(lang: string, limit = 4) {
       title: zh ? article.title : article.titleEn || article.title,
       summary: zh ? article.description || '' : article.descriptionEn || '',
       date: article.date,
-      section: zh ? '专业洞察' : 'Insights',
+      section: zh ? '决策文库' : 'Decision Library',
     })),
     ...lean.map(article => ({
       href: `/${lang}/lean/article/${article.slug}`,
