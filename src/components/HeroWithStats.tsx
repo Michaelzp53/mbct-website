@@ -23,10 +23,10 @@ export default function HeroWithStats({ lang }: HeroWithStatsProps) {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[62%_42%]"
+          className="object-cover object-[52%_38%] lg:object-[62%_42%]"
         />
-        {/* Layered editorial scrim: lighter & brighter in day mode (-22~25%), deeper twilight in night mode */}
-        <div className="absolute inset-0 bg-[#0b1324]/42 dark:bg-[#090e1a]/62 lg:bg-transparent" />
+        {/* Layered editorial scrim: lighter & brighter in day mode, deeper twilight in night mode */}
+        <div className="absolute inset-0 bg-[#0b1324]/30 dark:bg-[#090e1a]/58 lg:bg-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a1224]/70 via-[#0d172c]/48 to-[#0d172c]/5 dark:from-[#080d18]/92 dark:via-[#0b1324]/72 dark:to-[#0b1324]/18" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a1224]/56 via-transparent to-[#0a1224]/20 dark:from-[#080d18]/80 dark:via-transparent dark:to-[#080d18]/35" />
       </div>
@@ -43,7 +43,7 @@ export default function HeroWithStats({ lang }: HeroWithStatsProps) {
             <h1 className="mt-5 font-serif text-[27px] font-semibold leading-[1.22] tracking-tight text-[#ffffff] drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] sm:text-5xl lg:text-[52px]">
               {isZh ? (
                 <>
-                  <span className="block">投、建、筹、管、改、退，</span>
+                  <span className="block">投、建、筹、管、改、退</span>
                   <span className="block">从当前这一步开始做对</span>
                 </>
               ) : (

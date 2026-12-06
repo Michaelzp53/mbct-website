@@ -123,16 +123,16 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
       />
       <BrandIdentity lang={lang} />
 
-      <section className="relative border-b border-[#e4ded4] bg-[#0f172a] py-14 text-[#f8f6f2] dark:border-white/10 md:py-18">
+      <section className="relative border-b border-[#e4ded4] bg-[#ebe5da] py-14 text-[#0f172a] dark:border-white/10 dark:bg-[#101622] dark:text-[#f8f6f2] md:py-18">
         <div className="mx-auto grid max-w-[1360px] gap-8 px-5 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:px-12 xl:px-16">
-          <div className="border-l-2 border-[#c9a66b] pl-5">
-            <p className="font-serif text-4xl font-semibold text-[#dfbf86] md:text-5xl">30+</p>
-            <p className="mt-2 text-base font-medium text-slate-200">{isZh ? '年酒店行业实战经验基础' : 'years of practical hospitality experience'}</p>
+          <div className="border-l-2 border-[#b08d57] pl-5 dark:border-[#c9a66b]">
+            <p className="font-serif text-4xl font-semibold text-[#8c6b39] dark:text-[#dfbf86] md:text-5xl">30+</p>
+            <p className="mt-2 text-base font-medium text-[#0f172a] dark:text-slate-200">{isZh ? '年酒店行业实战经验基础' : 'years of practical hospitality experience'}</p>
           </div>
           <div className="max-w-4xl space-y-3">
-            <h2 className="font-serif text-2xl font-semibold leading-snug text-white md:text-3xl">{isZh ? '迈创兄弟C&T：30年酒店全流程实战与咨询基础' : 'MarvelBros C&T: 30 years of hotel management consulting experience'}</h2>
-            <p className="text-base leading-relaxed text-slate-300">{isZh ? '覆盖酒店投资、建设、筹开、运营、改造、市场策略、成本收益与获客路径。迈创兄弟C&T面向酒店投资人、业主和管理者提供全生命周期价值提升咨询，并通过知识中心持续公开经营判断与可执行方法。' : 'Covering investment, construction, pre-opening, operations, renovation, market strategy, cost and revenue, and guest-acquisition paths. MarvelBros C&T provides hotel lifecycle value advisory for investors, owners, and managers, sharing operating judgment and practical methods through its Knowledge Center.'}</p>
-            <p className="text-base leading-relaxed text-slate-300">
+            <h2 className="font-serif text-2xl font-semibold leading-snug text-[#0f172a] dark:text-white md:text-3xl">{isZh ? '迈创兄弟C&T：30年酒店全流程实战与咨询基础' : 'MarvelBros C&T: 30 years of hotel management consulting experience'}</h2>
+            <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300">{isZh ? '覆盖酒店投资、建设、筹开、运营、改造、市场策略、成本收益与获客路径。迈创兄弟C&T面向酒店投资人、业主和管理者提供全生命周期价值提升咨询，并通过知识中心持续公开经营判断与可执行方法。' : 'Covering investment, construction, pre-opening, operations, renovation, market strategy, cost and revenue, and guest-acquisition paths. MarvelBros C&T provides hotel lifecycle value advisory for investors, owners, and managers, sharing operating judgment and practical methods through its Knowledge Center.'}</p>
+            <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300">
               {isZh ? '团队能力覆盖品牌策划、投资判断、运营管理、技术支持与数字化营销五个专业维度，围绕同一个经营目标协同推进，以问题诊断、可执行路径与项目结果验证专业能力。' : 'The team brings more than 30 years of practical hospitality experience across brand strategy, investment, operations, technology support, and digital marketing. Five specialist roles work around one business objective.'}
             </p>
           </div>

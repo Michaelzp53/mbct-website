@@ -264,20 +264,20 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       </section>
 
       {/* Screen 4: Four-Step Multidisciplinary Collaboration */}
-      <section data-screen="4" className="bg-[#0f172a] py-16 text-[#f8f6f2] dark:bg-[#101622] lg:py-20">
+      <section data-screen="4" className="border-b border-[#e4ded4] bg-[#ebe5da] py-16 text-[#0f172a] dark:border-white/10 dark:bg-[#101622] dark:text-[#f8f6f2] lg:py-20">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#dfbf86]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8c6b39] dark:text-[#dfbf86]">
                 {isZh ? 'MBCT 协作机制' : 'ADVISORY METHODOLOGY'}
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-[#0f172a] dark:text-white sm:text-4xl">
                 {isZh ? '跨专业四步协作方法' : 'Four-Step Multidisciplinary Collaboration'}
               </h2>
             </div>
             <Link
               href={`/${lang}/about`}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-200 transition-colors hover:text-[#dfbf86]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0f172a] transition-colors hover:text-[#8c6b39] dark:text-slate-200 dark:hover:text-[#dfbf86]"
             >
               <span>{isZh ? '了解团队如何协作' : 'Meet the Advisory Team'}</span>
               <ArrowRight className="h-4 w-4" />
@@ -288,15 +288,15 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             {steps.map(([zh, zhBody, en, enBody], index) => (
               <li
                 key={zh}
-                className="rounded-xl border border-white/10 bg-white/[0.04] p-6"
+                className="rounded-xl border border-[#dfd8cc] border-t-[3px] border-t-[#b08d57] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-white/10 dark:border-t-[#c9a66b] dark:bg-white/[0.04]"
               >
-                <p className="font-serif text-3xl font-semibold leading-none text-[#dfbf86]">
+                <p className="font-serif text-3xl font-semibold leading-none text-[#b08d57] dark:text-[#dfbf86]">
                   0{index + 1}
                 </p>
-                <h3 className="mt-4 font-serif text-xl font-semibold text-white">
+                <h3 className="mt-4 font-serif text-xl font-semibold text-[#0f172a] dark:text-white">
                   {isZh ? zh : en}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {isZh ? zhBody : enBody}
                 </p>
               </li>
@@ -361,16 +361,20 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             {isZh ? '三个栏目，查到下一步该怎么判断' : 'Three Libraries for the Next Decision'}
           </h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {hubs.map((hub, index) => (
-              <Link key={hub.href} href={hub.href} className={`group flex flex-col justify-between rounded-2xl border p-7 transition-all hover:-translate-y-0.5 ${index === 0 ? 'border-[#0f172a] bg-[#0f172a] text-[#f8f6f2] dark:border-[#c9a66b]/30 dark:bg-[#131924]' : 'border-[#e4ded4] bg-white hover:border-[#b08d57] dark:border-white/10 dark:bg-[#131924] dark:hover:border-[#c9a66b]'}`}>
+            {hubs.map((hub) => (
+              <Link
+                key={hub.href}
+                href={hub.href}
+                className="group flex flex-col justify-between rounded-2xl border border-[#e4ded4] border-t-[3px] border-t-[#b08d57] bg-white p-7 shadow-[0_2px_12px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-0.5 hover:border-[#b08d57] hover:shadow-[0_12px_28px_rgba(15,23,42,0.07)] dark:border-white/10 dark:border-t-[#c9a66b] dark:bg-[#131924] dark:hover:border-[#c9a66b]"
+              >
                 <div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <h3 className={`font-serif text-2xl font-semibold ${index === 0 ? 'text-white' : 'text-[#0f172a] dark:text-white'}`}>{hub.name}</h3>
-                    <span className={`font-serif text-lg font-semibold tabular-nums ${index === 0 ? 'text-[#dfbf86]' : 'text-[#b08d57] dark:text-[#c9a66b]'}`}>{hub.count}{isZh ? ' 篇' : ''}</span>
+                    <h3 className="font-serif text-2xl font-semibold text-[#0f172a] dark:text-white">{hub.name}</h3>
+                    <span className="font-serif text-lg font-semibold tabular-nums text-[#b08d57] dark:text-[#c9a66b]">{hub.count}{isZh ? ' 篇' : ''}</span>
                   </div>
-                  <p className={`mt-3 text-sm leading-relaxed ${index === 0 ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'}`}>{hub.desc}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{hub.desc}</p>
                 </div>
-                <span className={`mt-6 inline-flex items-center gap-1.5 text-sm font-medium ${index === 0 ? 'text-[#dfbf86]' : 'text-[#0f172a] group-hover:text-[#8c6b39] dark:text-slate-200'}`}>
+                <span className="mt-6 inline-flex items-center gap-1.5 border-t border-[#efeae2] pt-4 text-sm font-medium text-[#0f172a] group-hover:text-[#8c6b39] dark:border-white/10 dark:text-slate-200 dark:group-hover:text-[#dfbf86]">
                   {isZh ? '进入栏目' : 'Open Library'}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
