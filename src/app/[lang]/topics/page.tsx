@@ -24,10 +24,10 @@ const aiHub = {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
   const isZh = lang === 'zh'
-  const title = isZh ? '专题｜连载与酒店问题索引' : 'Topics | Serials & Hotel Question Index'
+  const title = isZh ? '专题连载｜连载专栏与酒店核心问题索引' : 'Series & Topics | Serials & Hotel Question Index'
   const description = isZh
-    ? '迈创兄弟C&T专题索引：包含《未来酒店》连载专栏，以及酒店 AI 搜索、官网直订与 OTA 依赖等核心问题专题。'
-    : 'MarvelBros C&T topic index featuring the Future Hotels serialized column alongside hotel AI search, direct booking, and OTA dependence.'
+    ? '迈创兄弟C&T专题连载：包含《未来酒店》连载专栏，以及酒店 AI 搜索、官网直订与 OTA 依赖等核心问题专题。'
+    : 'MarvelBros C&T series and topics featuring the Future Hotels serialized column alongside hotel AI search, direct booking, and OTA dependence.'
   return {
     title,
     description,
@@ -134,35 +134,38 @@ export default async function TopicsIndexPage({
   }
 
   return (
-    <main className="min-h-screen bg-white text-slate-950 dark:bg-slate-950 dark:text-white">
+    <main className="min-h-screen bg-[#f8f6f2] text-[#0f172a] dark:bg-[#0b0f17] dark:text-[#f1f5f9]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <SiteBreadcrumb lang={lang} path="/topics" label={isZh ? '专题' : 'Topics'} />
-      <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-semibold leading-snug sm:text-4xl">{isZh ? '专题' : 'Topics'}</h1>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-[#5f5142] dark:text-slate-300">
+      <SiteBreadcrumb lang={lang} path="/topics" label={isZh ? '专题连载' : 'Series & Topics'} />
+      <section className="mx-auto max-w-4xl px-5 py-12 sm:px-6 lg:px-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8c6b39] dark:text-[#c9a66b]">
+          {isZh ? '知识中心 · 专题连载' : 'KNOWLEDGE CENTER · SERIES & TOPICS'}
+        </p>
+        <h1 className="mt-2 font-serif text-3xl font-semibold leading-snug text-[#0f172a] dark:text-white sm:text-4xl">{isZh ? '专题连载' : 'Series & Topics'}</h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
           {isZh
-            ? '按系列连载或核心问题进入专题。每条给出标题、摘要与最新篇目。'
+            ? '按系列连载或核心经营专题进入。每条提供导语与最新篇目。'
             : 'Explore serialized columns and core hotel topics, each with a summary and latest articles.'}
         </p>
         <ul className="mt-10 space-y-4">
           {items.map((item) => (
             <li key={item.href}>
-              <div className="rounded-2xl border border-[#92400e]/15 bg-white p-6 dark:border-white/10 dark:bg-white/[0.04]">
+              <div className="rounded-2xl border border-[#e4ded4] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] transition-all hover:border-[#b08d57] dark:border-white/10 dark:bg-[#131924] dark:hover:border-[#c9a66b]">
                 {item.badge && (
-                  <p className="mb-2 inline-flex rounded-full bg-[#b08d57]/12 px-3 py-1 text-xs font-semibold text-[#8c6b39] dark:bg-[#c9a66b]/15 dark:text-[#c9a66b]">
+                  <p className="mb-2 inline-flex rounded-full bg-[#f1ede6] px-3 py-1 text-xs font-semibold text-[#8c6b39] dark:bg-[#c9a66b]/15 dark:text-[#dfbf86]">
                     {item.badge}
                   </p>
                 )}
-                <h2 className="text-xl font-semibold leading-7"><Link href={item.href} className="hover:underline">{item.title}</Link></h2>
-                <p className="mt-2 text-base leading-7 text-[#5f5142] dark:text-slate-300">{item.description}</p>
-                <p className="mt-3 text-sm font-medium text-[#92400e] dark:text-amber-300">
+                <h2 className="font-serif text-xl font-semibold leading-7 text-[#0f172a] dark:text-white"><Link href={item.href} className="hover:text-[#8c6b39] dark:hover:text-[#dfbf86]">{item.title}</Link></h2>
+                <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">{item.description}</p>
+                <p className="mt-3 text-sm font-medium text-[#8c6b39] dark:text-[#c9a66b]">
                   {item.countLabel}
                 </p>
                 {item.samples.length > 0 && (
-                  <ul className="mt-4 space-y-1 border-t border-slate-200 pt-3 dark:border-slate-700">
+                  <ul className="mt-4 space-y-1.5 border-t border-[#efeae2] pt-3 dark:border-white/10">
                     {item.samples.map((sample) => (
                       <li key={sample.path}>
-                        <Link href={`/${lang}${sample.path}`} className="text-sm leading-6 hover:underline">
+                        <Link href={`/${lang}${sample.path}`} className="text-sm leading-6 text-slate-700 hover:text-[#8c6b39] hover:underline dark:text-slate-300 dark:hover:text-[#dfbf86]">
                           {sample.label}
                         </Link>
                       </li>

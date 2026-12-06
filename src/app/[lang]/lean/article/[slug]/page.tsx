@@ -489,66 +489,88 @@ ${heading}
         />
       ) : null}
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#f59e0b]/10 via-background to-background border-b border-border">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="border-b border-[#e4ded4] bg-[#f1ede6] dark:border-white/10 dark:bg-[#101622]">
+        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
           <Link
             href={`/${lang}/lean`}
-            className="inline-flex items-center text-sm text-muted-foreground hover:text-[#f59e0b] transition-colors mb-6"
+            className="mb-6 inline-flex items-center text-sm font-medium text-slate-600 transition-colors hover:text-[#8c6b39] dark:text-slate-300 dark:hover:text-[#dfbf86]"
           >
-            <ArrowLeft className="w-4 h-4 mr-1" />
+            <ArrowLeft className="mr-1.5 h-4 w-4" />
             {ui.backToList}
           </Link>
 
           {/* Category & Tags */}
-          <div className="flex flex-wrap items-center gap-2 mb-4">
+          <div className="mb-4 flex flex-wrap items-center gap-2">
             {category && (
               <Badge
-                className="text-white border-0"
+                className="border-0 text-white"
                 style={{ backgroundColor: category.color }}
               >
                 {isZh ? category.zh : category.en}
               </Badge>
             )}
-            <Badge variant="outline" className="border-[#f59e0b]/50 text-[#f59e0b]">
+            <Badge variant="outline" className="border-[#b08d57]/50 text-[#8c6b39] dark:border-[#c9a66b]/50 dark:text-[#dfbf86]">
               {ui.official}
             </Badge>
             {visibleTags.map((tag, i) => (
               <Badge key={i} variant="secondary" className="text-xs">
-                <Tag className="w-3 h-3 mr-1" />
+                <Tag className="mr-1 h-3 w-3" />
                 {tag}
               </Badge>
             ))}
           </div>
 
           {/* Title */}
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h1 className="mb-4 font-serif text-[28px] font-semibold leading-[1.3] tracking-tight text-[#0f172a] dark:text-white md:text-[38px]">
             {articleTitle}
           </h1>
 
           {/* Meta */}
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <User className="w-3.5 h-3.5" />
+          <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
+            <span className="flex items-center gap-1.5">
+              <User className="h-3.5 w-3.5 text-[#b08d57]" />
               {(slug === 'hotel-winter-fire-inspection-rectification-evidence-2026-11-15' || slug === cashGuestsSlug) && !isZh ? 'MarvelBros C&T' : articleData.author}
             </span>
-            <span className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
+            <time dateTime={articleData.date} className="flex items-center gap-1.5 tabular-nums">
+              <Clock className="h-3.5 w-3.5 text-[#b08d57]" />
               {articleData.date}
-            </span>
+            </time>
             <span className="ml-auto">
-              {articleData.readTime} {isZh ? '分钟' : 'min'}
+              {articleData.readTime} {isZh ? '分钟阅读' : 'min read'}
             </span>
           </div>
         </div>
       </div>
 
       {/* Article Content */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div data-article-body className="min-w-0 [overflow-wrap:anywhere]"><ArticleMarkdown content={displayContent} /></div>
-        <ArticleEngagementTracker articleSlug={slug} articleType="lean" />
-        <ArticleComments slug={`lean/${slug}`} lang={lang} />
-        <ArticleNeighbors lang={lang} path={`/lean/article/${slug}`} system="lean" />
-        <NewsletterSubscribe lang={lang} />
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+        <article className="rounded-2xl border border-[#e4ded4] bg-card p-5 shadow-[0_4px_24px_rgba(15,23,42,0.04)] dark:border-white/10 sm:p-8 md:p-12">
+          <div data-article-body className="min-w-0 [overflow-wrap:anywhere]"><ArticleMarkdown content={displayContent} /></div>
+          <ArticleEngagementTracker articleSlug={slug} articleType="lean" />
+
+          <aside className="my-10 grid gap-4 rounded-2xl border border-[#e4ded4] bg-[#f8f6f2] p-6 dark:border-white/10 dark:bg-white/[0.04] sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8c6b39] dark:text-[#c9a66b]">
+                {isZh ? '结合您的酒店交流' : 'Related Advisory'}
+              </p>
+              <p className="mt-2 font-serif text-xl font-semibold text-[#0f172a] dark:text-white">
+                {isZh ? '您的酒店也遇到同类经营难题？先做一次初步诊断。' : 'Facing a similar operating issue? Start with an initial diagnostic.'}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href={`/${lang}/services`} className="inline-flex min-h-11 items-center rounded-full border border-[#d5cdc0] bg-white px-5 text-sm font-medium text-[#0f172a] hover:border-[#b08d57] hover:text-[#8c6b39] dark:border-white/15 dark:bg-[#131924] dark:text-slate-100">
+                {isZh ? '查看服务清单' : 'View Services'}
+              </Link>
+              <Link href={`/${lang}/contact?type=diagnosis&article=${encodeURIComponent(slug)}`} className="inline-flex min-h-11 items-center rounded-full bg-[#0f172a] px-5 text-sm font-medium text-[#f8f6f2] hover:bg-[#b08d57] dark:bg-[#c9a66b] dark:text-[#0b0f17]">
+                {isZh ? '预约初步诊断' : 'Book a Diagnostic'}
+              </Link>
+            </div>
+          </aside>
+
+          <ArticleComments slug={`lean/${slug}`} lang={lang} />
+          <ArticleNeighbors lang={lang} path={`/lean/article/${slug}`} system="lean" />
+          <NewsletterSubscribe lang={lang} />
+        </article>
       </div>
     </div>
   )

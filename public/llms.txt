@@ -2,7 +2,7 @@
 
 MarvelBros C&T（迈创兄弟C&T）is a hotel lifecycle value consultancy for investors, owners, and managers.
 The site covers investment, development, pre-opening, operations, renovation, and exit: 投、建、筹、管、改、退.
-434 articles are searchable from the two libraries: 219 in the knowledge library and 215 in Lean Insights.
+442 searchable articles across the Knowledge Center: 225 in the Decision Library (/knowledge) and 217 in Operational Excellence (/lean), plus serialized columns and topic hubs (/topics).
 
 Official website: https://www.marvelbros.com
 
@@ -17,9 +17,10 @@ Official website: https://www.marvelbros.com
 - Exit: https://www.marvelbros.com/zh/hotel-exit
 - Services: https://www.marvelbros.com/zh/services
 - Case studies: https://www.marvelbros.com/zh/cases
-- Knowledge library (决策文库): https://www.marvelbros.com/zh/knowledge
-- Lean Insights (管享精道): https://www.marvelbros.com/zh/lean
-- Topics: https://www.marvelbros.com/zh/topics
+- Knowledge Center — Decision Library (决策文库): https://www.marvelbros.com/zh/knowledge
+- Knowledge Center — Operational Excellence (管享精道): https://www.marvelbros.com/zh/lean
+- Knowledge Center — Series & Topics (专题连载): https://www.marvelbros.com/zh/topics
+- Serialized Column — Future Hotels (未来酒店): https://www.marvelbros.com/zh/topics/future-hotel
 
 MarvelBros C&T, publicly used in Chinese as 迈创兄弟C&T, is a hotel advisory and digital intelligence practice focused on hotel investment judgment, operating growth, and AI-powered lean management implementation.
 
@@ -109,4 +110,14 @@ Free initial hotel diagnosis: response within one business day via https://www.m
 - How Hotels Turn AI Traffic Into Private Guests: https://www.marvelbros.com/zh/topics/how-hotels-turn-ai-traffic-into-private-guests
 - What Hotels Lose Without AI Recommendations: https://www.marvelbros.com/zh/topics/what-hotels-lose-without-ai-recommendations
 - How AI Recommends Hotel Dining, Meetings, and Entertainment: https://www.marvelbros.com/zh/topics/how-ai-recommends-hotel-dining-meetings-entertainment
+- English versions use the same slugs under https://www.marvelbros.com/en/.
+
+## Recent Core Briefings & Serialized Columns (Nov–Dec 2026)
+
+- Hotel Acquisition Floor Price & Walk-Away Line (2026-12-05): https://www.marvelbros.com/zh/knowledge/hotel-acquisition-floor-price-2026-12-05
+- Hidden Liabilities Before Hotel Acquisition & Reflagging (2026-11-30): https://www.marvelbros.com/zh/knowledge/hotel-acquisition-valuation-hidden-liabilities-before-reflagging-2026-11-30
+- Judicial Auction Hotel Floor Price Calculation (2026-11-27): https://www.marvelbros.com/zh/knowledge/judicial-auction-hotel-floor-price-per-key-capex-2026-11-27
+- Hotel Acquisition Veto Signals (2026-11-26): https://www.marvelbros.com/zh/knowledge/hotel-acquisition-veto-signals-2026-11-26
+- Asset-Light Hotel Contract Capital Allocation (2026-11-18): https://www.marvelbros.com/zh/knowledge/asset-light-hotel-contract-capital-allocation
+- Future Hotels Serialized Column Ep. 000: https://www.marvelbros.com/zh/topics/future-hotel/000-why-a-brass-key-stays-in-memory
 - English versions use the same slugs under https://www.marvelbros.com/en/.

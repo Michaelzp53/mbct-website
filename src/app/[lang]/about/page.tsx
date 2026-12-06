@@ -112,49 +112,49 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-950 dark:bg-slate-950 dark:text-white">
+    <div className="min-h-screen bg-[#f8f6f2] text-[#0f172a] dark:bg-[#0b0f17] dark:text-[#f1f5f9]">
       <SiteBreadcrumb lang={lang} path="/about" label={isZh ? '关于我们' : 'About Us'} />
       <script id="about-json-ld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }} />
       <PageHero
-        title={isZh ? '迈创兄弟C&T，看透问题，讲清逻辑，落实到位！' : 'MarvelBros C&T sees the issue clearly, explains the logic, and follows through.'}
+        title={isZh ? '把酒店经营问题看清、讲透、落到结果' : 'MarvelBros C&T sees the issue clearly, explains the logic, and follows through.'}
         titleSize="text-3xl md:text-4xl"
         subtitle={isZh ? brand.zh.description : brand.en.description}
         bgImage="/images/home-named/solutions-lounge.jpeg"
       />
       <BrandIdentity lang={lang} />
 
-      <section className="relative border-b border-slate-200 bg-cover bg-center py-12 dark:border-slate-800 md:py-16" style={{ backgroundImage: "url('/images/photography/team-advisory.jpg')" }}>
-        <div className="pointer-events-none absolute inset-0 bg-[#163044]/75 dark:bg-[#0e1c2c]/80" />
-        <div className="relative mx-auto grid max-w-[1440px] gap-8 px-5 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:px-12 xl:px-16">
-          <div className="text-white">
-            <p className="text-4xl font-semibold text-amber-200 md:text-5xl">30+</p>
-            <p className="mt-2 text-base font-semibold">{isZh ? '年酒店行业实战经验基础' : 'years of practical hospitality experience'}</p>
+      <section className="relative border-b border-[#e4ded4] bg-[#0f172a] py-14 text-[#f8f6f2] dark:border-white/10 md:py-18">
+        <div className="mx-auto grid max-w-[1360px] gap-8 px-5 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:px-12 xl:px-16">
+          <div className="border-l-2 border-[#c9a66b] pl-5">
+            <p className="font-serif text-4xl font-semibold text-[#dfbf86] md:text-5xl">30+</p>
+            <p className="mt-2 text-base font-medium text-slate-200">{isZh ? '年酒店行业实战经验基础' : 'years of practical hospitality experience'}</p>
           </div>
-          <div className="max-w-4xl text-white lg:col-span-2">
-            <h2 className="text-2xl font-semibold leading-snug md:text-3xl">{isZh ? '迈创兄弟C&T：30年酒店管理咨询服务经验' : 'MarvelBros C&T: 30 years of hotel management consulting experience'}</h2>
-            <p className="mt-3 text-base font-medium leading-7">{isZh ? '我们拥有30年酒店全流程咨询服务经验。关注酒店投资、建设、运营、改造、市场策略、成本收益与获客路径。迈创兄弟C&T面向酒店投资人、业主和管理者，提供酒店全生命周期价值提升咨询；网站通过专业洞察、经营判断和可执行的方法，分享酒店经营知识。' : 'We have 30 years of consulting experience across the full hotel process, covering investment, construction, operations, renovation, market strategy, cost and revenue, and guest-acquisition paths. MarvelBros C&T provides hotel lifecycle value advisory for investors, owners, and managers. Its website shares hospitality knowledge through industry insights, operating judgment, and practical methods.'}</p>
+          <div className="max-w-4xl space-y-3">
+            <h2 className="font-serif text-2xl font-semibold leading-snug text-white md:text-3xl">{isZh ? '迈创兄弟C&T：30年酒店全流程实战与咨询基础' : 'MarvelBros C&T: 30 years of hotel management consulting experience'}</h2>
+            <p className="text-base leading-relaxed text-slate-300">{isZh ? '覆盖酒店投资、建设、筹开、运营、改造、市场策略、成本收益与获客路径。迈创兄弟C&T面向酒店投资人、业主和管理者提供全生命周期价值提升咨询，并通过知识中心持续公开经营判断与可执行方法。' : 'Covering investment, construction, pre-opening, operations, renovation, market strategy, cost and revenue, and guest-acquisition paths. MarvelBros C&T provides hotel lifecycle value advisory for investors, owners, and managers, sharing operating judgment and practical methods through its Knowledge Center.'}</p>
+            <p className="text-base leading-relaxed text-slate-300">
+              {isZh ? '团队能力覆盖品牌策划、投资判断、运营管理、技术支持与数字化营销五个专业维度，围绕同一个经营目标协同推进，以问题诊断、可执行路径与项目结果验证专业能力。' : 'The team brings more than 30 years of practical hospitality experience across brand strategy, investment, operations, technology support, and digital marketing. Five specialist roles work around one business objective.'}
+            </p>
           </div>
-          <p className="max-w-4xl text-base font-medium leading-7 text-white">
-            {isZh ? '团队拥有30多年酒店行业实战经验，专业能力覆盖品牌、投资、运营、技术支持与数字化营销。五位专家围绕同一个经营目标协同判断，以清晰的问题诊断、可执行的改善路径和项目成果验证专业实力。' : 'The team brings more than 30 years of practical hospitality experience across brand strategy, investment, operations, technology support, and digital marketing. Five specialists work around one business objective, demonstrating expertise through clear diagnosis, actionable improvement paths, and project results.'}
-          </p>
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="max-w-4xl">
-            <h2 className="text-4xl font-semibold leading-tight md:text-5xl">{isZh ? '从五个维度，围绕同一个经营结果推进' : 'Five dimensions advancing one shared business result'}</h2>
-            <p className="mt-5 text-lg leading-8 text-slate-600 dark:text-slate-300">{isZh ? '从品牌定位、投资判断到运营改善、技术支持和数字化增长，每一项专业判断都服务于酒店投资回报和长期经营结果。' : 'From brand positioning and investment decisions to operational improvement, technology support, and digital growth, every specialist judgment serves investment returns and durable operating outcomes.'}</p>
+      <section className="border-b border-[#e4ded4] bg-white py-16 dark:border-white/10 dark:bg-[#0b0f17] md:py-22">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8c6b39] dark:text-[#c9a66b]">{isZh ? '五维专业分工' : 'FIVE SPECIALIST DISCIPLINES'}</p>
+            <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-[#0f172a] dark:text-white sm:text-4xl">{isZh ? '从五个维度，围绕同一个经营结果推进' : 'Five dimensions advancing one shared business result'}</h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">{isZh ? '从品牌定位、投资判断到运营改善、技术支持和数字化增长，每一项专业判断都服务于酒店投资回报和长期经营结果。' : 'From brand positioning and investment decisions to operational improvement, technology support, and digital growth, every specialist judgment serves investment returns and durable operating outcomes.'}</p>
           </div>
-          <div className="mt-12 grid border-t border-amber-200 dark:border-slate-700 lg:grid-cols-2">
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
             {disciplines.map(({ icon: Icon, title, scope, strength }, index) => (
-              <article key={title} className={`border-b border-amber-200 py-8 dark:border-slate-700 lg:px-8 ${index === disciplines.length - 1 ? 'lg:col-span-2 lg:px-0' : index % 2 === 0 ? 'lg:border-r lg:pl-0' : 'lg:pr-0'}`}>
+              <article key={title} className={`rounded-2xl border border-[#e4ded4] bg-[#f8f6f2] p-7 dark:border-white/10 dark:bg-[#131924] ${index === disciplines.length - 1 ? 'lg:col-span-2' : ''}`}>
                 <div className="flex items-start gap-5">
-                  <div className="flex size-12 shrink-0 items-center justify-center bg-[#e7f5ef] text-[#24745c] dark:bg-emerald-950 dark:text-emerald-300"><Icon className="size-6" /></div>
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#0f172a] text-[#dfbf86] dark:bg-[#c9a66b]/20 dark:text-[#dfbf86]"><Icon className="size-5" /></div>
                   <div>
-                    <h3 className="text-2xl font-semibold">{title}</h3>
-                    <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">{scope}</p>
-                    <p className="mt-3 leading-7 font-medium">{strength}</p>
+                    <h3 className="font-serif text-xl font-semibold text-[#0f172a] dark:text-white">{title}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{scope}</p>
+                    <p className="mt-2.5 text-sm font-medium leading-relaxed text-[#0f172a] dark:text-slate-200">{strength}</p>
                   </div>
                 </div>
               </article>
@@ -163,39 +163,41 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         </div>
       </section>
 
-      <section className="bg-[#f1f7f3] py-20 dark:bg-slate-900 md:py-28">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-          <h2 className="max-w-4xl text-4xl font-semibold leading-tight md:text-5xl">{isZh ? '现在最值得先解决的三个酒店问题是什么？' : 'Which three hotel questions should be solved first?'}</h2>
-          <div className="mt-12 grid gap-8 lg:grid-cols-3">
+      <section className="border-b border-[#e4ded4] bg-[#f1ede6] py-16 dark:border-white/10 dark:bg-[#101622] md:py-22">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 xl:px-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8c6b39] dark:text-[#c9a66b]">{isZh ? '核心优先级' : 'CORE PRIORITIES'}</p>
+          <h2 className="mt-2 max-w-4xl font-serif text-3xl font-semibold leading-tight text-[#0f172a] dark:text-white sm:text-4xl">{isZh ? '先看清哪三个问题，再决定怎么投入？' : 'Which three hotel questions should be solved first?'}</h2>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {priorities.map((item) => (
-              <article key={item.number} className="border-t-4 border-[#d98b28] bg-white p-7 shadow-sm dark:bg-slate-950">
-                <p className="text-sm font-bold text-[#b86d13]">{item.number}</p>
-                <h3 className="mt-5 text-2xl font-semibold leading-snug">{item.title}</h3>
-                <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">{item.copy}</p>
+              <article key={item.number} className="rounded-2xl border border-[#e4ded4] border-t-4 border-t-[#b08d57] bg-white p-7 shadow-[0_2px_12px_rgba(15,23,42,0.03)] dark:border-white/10 dark:border-t-[#c9a66b] dark:bg-[#131924]">
+                <p className="font-serif text-2xl font-semibold text-[#b08d57] dark:text-[#c9a66b]">{item.number}</p>
+                <h3 className="mt-4 font-serif text-xl font-semibold leading-snug text-[#0f172a] dark:text-white">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.copy}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:px-12 xl:px-16">
-          <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+      <section className="py-16 md:py-22">
+        <div className="mx-auto grid max-w-[1360px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:px-12 xl:px-16">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#e4ded4] bg-[#0f172a] shadow-sm dark:border-white/10">
             <Image src="/images/photography/team-advisory.jpg" alt={isZh ? '专业顾问团队围绕酒店项目开展讨论' : 'Professional advisers discussing a hotel project'} fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-center" />
           </div>
           <div>
-            <h2 className="text-4xl font-semibold leading-tight md:text-5xl">{isZh ? '团队协作，避免“各说各话”？' : 'How does team collaboration prevent disconnected advice?'}</h2>
-            <div className="mt-8 border-t border-amber-200 dark:border-slate-700">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8c6b39] dark:text-[#c9a66b]">{isZh ? '协作方式' : 'HOW WE WORK'}</p>
+            <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-[#0f172a] dark:text-white sm:text-4xl">{isZh ? '跨专业协作，如何避免各说各话？' : 'How does team collaboration prevent disconnected advice?'}</h2>
+            <div className="mt-8 border-t border-[#e4ded4] dark:border-white/10">
               {workflow.map(([Icon, title, copy], index) => (
-                <div key={title} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-amber-200 py-5 dark:border-slate-700">
-                  <Icon className="mt-1 size-6 text-[#24745c]" />
-                  <div><p className="font-semibold"><span className="mr-3 text-[#b86d13]">0{index + 1}</span>{title}</p><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{copy}</p></div>
+                <div key={title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-[#e4ded4] py-5 dark:border-white/10">
+                  <Icon className="mt-1 size-5 text-[#b08d57] dark:text-[#c9a66b]" />
+                  <div><p className="font-semibold text-[#0f172a] dark:text-white"><span className="mr-3 font-serif text-[#b08d57] dark:text-[#c9a66b]">0{index + 1}</span>{title}</p><p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{copy}</p></div>
                 </div>
               ))}
             </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href={`/${lang}/cases`} className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#d98b28] px-6 py-3 font-semibold text-slate-950 hover:bg-amber-400">{isZh ? '查看实践案例' : 'Review case studies'}<ArrowRight className="size-5" /></Link>
-              <Link href={`/${lang}/contact?type=diagnosis`} className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#d98b28] px-6 py-3 font-semibold text-[#b86d13] hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-white/10">{isZh ? '预约项目诊断' : 'Book a Diagnosis'}<ArrowRight className="size-5" /></Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={`/${lang}/cases`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0f172a] px-7 py-3 text-sm font-medium text-[#f8f6f2] transition-colors hover:bg-[#b08d57] dark:bg-[#c9a66b] dark:text-[#0b0f17]">{isZh ? '查看实践案例' : 'Review Case Studies'}<ArrowRight className="size-4" /></Link>
+              <Link href={`/${lang}/contact?type=diagnosis`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#d5cdc0] bg-white px-7 py-3 text-sm font-medium text-[#0f172a] transition-colors hover:border-[#b08d57] hover:text-[#8c6b39] dark:border-white/15 dark:bg-[#131924] dark:text-slate-100">{isZh ? '预约项目初步诊断' : 'Book a Project Diagnostic'}<ArrowRight className="size-4" /></Link>
             </div>
           </div>
         </div>

@@ -40,7 +40,7 @@ export default function HeroWithStats({ lang }: HeroWithStatsProps) {
               <span>{isZh ? '酒店全生命周期价值提升咨询' : 'Hotel Lifecycle Asset Advisory'}</span>
             </div>
 
-            <h1 className="mt-5 font-serif text-[32px] font-semibold leading-[1.2] tracking-tight text-[#ffffff] drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] sm:text-5xl lg:text-[52px]">
+            <h1 className="mt-5 font-serif text-[27px] font-semibold leading-[1.22] tracking-tight text-[#ffffff] drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] sm:text-5xl lg:text-[52px]">
               {isZh ? (
                 <>
                   <span className="block">投、建、筹、管、改、退，</span>
