@@ -365,6 +365,52 @@ ${heading}
           ? text.replace(reference, `[${label}](${url})`)
           : text.replace(label, `[${label}](${url})`)
       }
+      if (isZh) {
+        for (const heading of [
+          '冬季消防检查会查什么？',
+          '为什么先查后场这四处？',
+          '当场能改和限期整改怎么分？',
+          '为什么说整改留证比自查更难？',
+          '一条隐患的证据要留到什么程度？',
+          '委托管理、特许加盟和业主自营，谁来签？',
+          '怎样先试一轮，什么时候算做到了？',
+          '这套方法管不到什么？',
+          '延伸阅读',
+        ]) {
+          text = text.replace(`\n\n${heading}\n\n`, `\n\n## ${heading}\n\n`)
+        }
+      }
+      return text
+    }
+    if (slug === cashGuestsSlug && isZh) {
+      let text = articleContent.startsWith(`${articleTitle}\n\n`)
+        ? articleContent.slice(articleTitle.length + 2)
+        : articleContent
+      for (const heading of [
+        '自助办理入住，为什么还要单独安排现金收付？',
+        '现金接待这件事，酒店该把责任和权限交给谁？',
+        '房费和按约收取的押金，怎样留下能核对的收付记录？',
+        '款项已经确认，什么时候可以继续交付入住凭证？',
+        '支付、核验或设备出故障，原安排要改哪一步？',
+        '上线或减员前，业主怎样验收，什么情况下应先停下来？',
+        '哪些情况不能直接照搬这套安排？',
+      ]) {
+        text = text.replace(`\n\n${heading}\n\n`, `\n\n## ${heading}\n\n`)
+      }
+      return text
+    }
+    if (slug === 'hotel-stored-value-card-refund-rules-2026-11-07' && isZh) {
+      let text = articleContent.startsWith(`${articleTitle}\n\n`)
+        ? articleContent.slice(articleTitle.length + 2)
+        : articleContent
+      for (const heading of [
+        '酒店储值卡退款，先确认为什么退',
+        '同一笔消费，退款原因会改变扣减',
+        '赠送服务和利息，不能塞进余额一起算',
+        '让另一人凭记录复算，而不是再问一次前台',
+      ]) {
+        text = text.replace(`\n\n${heading}\n\n`, `\n\n## ${heading}\n\n`)
+      }
       return text
     }
     const energyArticle = slug === 'hotel-energy-management-after-golden-week-2026-10-07'
