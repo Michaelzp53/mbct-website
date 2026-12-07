@@ -212,7 +212,7 @@ K型复苏指的是：不同板块、不同城市、不同酒店类型之间的�
             </div>
           </div>
           <div className="p-8">
-            <ArticleMarkdown content={article.content} />
+            <ArticleMarkdown content={article.content} lang={lang} />
           </div>
           <ArticleNeighbors lang={lang} path={`/knowledge/str-q1-2026`} system="knowledge" />
         </article>

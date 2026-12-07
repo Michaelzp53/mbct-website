@@ -252,7 +252,7 @@ Does your hotel have a moat? If so, how long can it be maintained? Is it the irr
 
         {/* Article Content */}
         <div className="prose prose-lg max-w-none">
-          <ArticleMarkdown content={article.content} />
+          <ArticleMarkdown content={article.content} lang={lang} />
         </div>
 
         {/* Article Footer */}

@@ -62,7 +62,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
 
         {/* Content */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-12">
-          <ArticleMarkdown content={article.content} />
+          <ArticleMarkdown content={article.content} lang={lang} />
         </div>
 
         <ArticleNeighbors lang={lang} path={`/knowledge/revpar-recovery-three-tracks-2026-05-20`} system="knowledge" />

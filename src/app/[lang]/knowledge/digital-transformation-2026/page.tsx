@@ -134,7 +134,7 @@ AI系统不仅能够呈现数据，更能够基于数据进行分析、预测、
           </div>
 
           <div className="p-8">
-            <ArticleMarkdown content={article.content} />
+            <ArticleMarkdown content={article.content} lang={lang} />
           </div>
           <ArticleNeighbors lang={lang} path={`/knowledge/digital-transformation-2026`} system="knowledge" />
         </article>

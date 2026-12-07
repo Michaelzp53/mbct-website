@@ -4,9 +4,60 @@ import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { trackEvent } from '@/lib/analytics'
 
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-DWV89MEG50'
+const GA_DISABLED = process.env.NEXT_PUBLIC_DISABLE_GA === '1'
+
+type GaWindow = Window & {
+  dataLayer?: unknown[]
+  __mbctGaScheduled?: boolean
+}
+
+/** Loads GA4 only after the page is idle so blocked GTM never delays load in mainland China. */
+function scheduleDeferredGa() {
+  const win = window as GaWindow
+  if (GA_DISABLED || !GA_ID || win.__mbctGaScheduled) return
+  win.__mbctGaScheduled = true
+
+  const loadGa = () => {
+    win.dataLayer = win.dataLayer || []
+    const pushArgs = (...args: unknown[]) => {
+      win.dataLayer?.push(args)
+    }
+    ;(win as unknown as { gtag: (...args: unknown[]) => void }).gtag = pushArgs
+    pushArgs('js', new Date())
+    pushArgs('config', GA_ID, {
+      send_page_view: false,
+      cookie_flags: 'SameSite=None;Secure',
+      transport_type: 'beacon',
+    })
+    const script = document.createElement('script')
+    script.async = true
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`
+    document.head.appendChild(script)
+  }
+
+  const runWhenIdle = () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadGa, { timeout: 4000 })
+    } else {
+      setTimeout(loadGa, 2500)
+    }
+  }
+
+  if (document.readyState === 'complete') {
+    runWhenIdle()
+  } else {
+    window.addEventListener('load', runWhenIdle, { once: true })
+  }
+}
+
 /** Sends one GA4 page_view for each real App Router navigation. */
 export default function PageViewTracker() {
   const pathname = usePathname()
+
+  useEffect(() => {
+    scheduleDeferredGa()
+  }, [])
 
   useEffect(() => {
     trackEvent('page_view', {

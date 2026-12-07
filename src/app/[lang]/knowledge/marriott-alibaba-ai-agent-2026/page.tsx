@@ -192,7 +192,7 @@ AI在酒店运营的深度应用，依赖三大数据基础：
           </div>
 
           <div className="p-8">
-            <ArticleMarkdown content={article.content} />
+            <ArticleMarkdown content={article.content} lang={lang} />
           </div>
           <ArticleNeighbors lang={lang} path={`/knowledge/marriott-alibaba-ai-agent-2026`} system="knowledge" />
         </article>

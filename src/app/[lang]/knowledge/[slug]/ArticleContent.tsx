@@ -1,5 +1,3 @@
-'use client'
-
 import { ArticleMarkdown } from '@/components/article-markdown'
 
 export function isMarkdownTableRow(paragraph: string) {
@@ -47,7 +45,7 @@ export function joinArticleParagraphs(paragraphs: string[]) {
   return blocks.join('\n\n')
 }
 
-export default function ArticleContent({ content, articleTitle, formatSourceBlocks = false }: { content: string[]; articleTitle: string; lang?: string; formatSourceBlocks?: boolean }) {
+export default function ArticleContent({ content, articleTitle, lang, formatSourceBlocks = false }: { content: string[]; articleTitle: string; lang?: string; formatSourceBlocks?: boolean }) {
   const paragraphs = content
     .filter(paragraph => paragraph.trim() !== articleTitle.trim())
     .map(paragraph => {
@@ -62,5 +60,5 @@ export default function ArticleContent({ content, articleTitle, formatSourceBloc
       }
       return isChineseHeading || isRomanHeading ? `## ${clean}` : clean
     })
-  return <div data-article-body className="[overflow-wrap:anywhere]"><ArticleMarkdown content={joinArticleParagraphs(paragraphs)} /></div>
+  return <div data-article-body className="[overflow-wrap:anywhere]"><ArticleMarkdown content={joinArticleParagraphs(paragraphs)} lang={lang} /></div>
 }

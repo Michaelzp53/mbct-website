@@ -170,7 +170,7 @@ MarvelBros C&T will continue to monitor the integration of AI and the hotel indu
 
  {/* Content */}
  <div className="prose prose-lg dark:prose-invert max-w-none mb-12">
- <ArticleMarkdown content={article.content} />
+ <ArticleMarkdown content={article.content} lang={lang} />
         <ArticleNeighbors lang={lang} path={`/knowledge/marriott-hilton-ai-ota-threat-2026`} system="knowledge" />
  </div>
 

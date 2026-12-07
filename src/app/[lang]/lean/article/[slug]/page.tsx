@@ -591,7 +591,7 @@ ${heading}
       {/* Article Content */}
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
         <article className="rounded-2xl border border-[#e4ded4] bg-card p-5 shadow-[0_4px_24px_rgba(15,23,42,0.04)] dark:border-white/10 sm:p-8 md:p-12">
-          <div data-article-body className="min-w-0 [overflow-wrap:anywhere]"><ArticleMarkdown content={displayContent} /></div>
+          <div data-article-body className="min-w-0 [overflow-wrap:anywhere]"><ArticleMarkdown content={displayContent} lang={lang} /></div>
           <ArticleEngagementTracker articleSlug={slug} articleType="lean" />
 
           <aside className="my-10 grid gap-4 rounded-2xl border border-[#e4ded4] bg-[#f8f6f2] p-6 dark:border-white/10 dark:bg-white/[0.04] sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">

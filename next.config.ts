@@ -9,6 +9,23 @@ const nextConfig: NextConfig = {
     // Existing local images are resized/compressed ahead of deployment.
     unoptimized: true,
   },
+  webpack(config, { isServer }) {
+    if (!isServer && config.optimization?.splitChunks) {
+      const sc = config.optimization.splitChunks;
+      sc.maxInitialRequests = 4;
+      sc.minSize = 50000;
+      if (sc.cacheGroups && typeof sc.cacheGroups === 'object') {
+        const groups = sc.cacheGroups as Record<string, unknown>;
+        if (groups.lib && typeof groups.lib === 'object') {
+          (groups.lib as Record<string, unknown>).minSize = 60000;
+        }
+        if (groups.commons && typeof groups.commons === 'object') {
+          (groups.commons as Record<string, unknown>).minSize = 50000;
+        }
+      }
+    }
+    return config;
+  },
   async redirects() {
     const httpsUpgrade = {
       has: [{ type: 'header' as const, key: 'x-forwarded-proto', value: 'http' }],

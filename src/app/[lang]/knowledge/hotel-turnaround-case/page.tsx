@@ -100,7 +100,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
           </div>
 
           <div className="p-8">
-            <ArticleMarkdown content={article.content} />
+            <ArticleMarkdown content={article.content} lang={lang} />
           </div>
           <ArticleNeighbors lang={lang} path={`/knowledge/hotel-turnaround-case`} system="knowledge" />
         </article>

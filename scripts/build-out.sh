@@ -24,4 +24,4 @@ if [ -d "src/app/(site)/admin" ]; then
 fi
 export MBCT_STATIC_EXPORT=1
 export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=8192}"
-npx next build
+npx next build --webpack

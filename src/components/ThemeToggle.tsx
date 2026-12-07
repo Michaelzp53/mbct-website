@@ -1,6 +1,6 @@
 'use client'
 
-import { Sun, Moon } from 'lucide-react'
+import { IconSun, IconMoon } from './icons'
 import { useTheme } from './ThemeProvider'
 
 interface ThemeToggleProps {
@@ -27,7 +27,7 @@ export function ThemeToggle({ lang = 'zh', className = '' }: ThemeToggleProps) {
         }`}
         title={isZh ? '白天模式' : 'Light mode'}
       >
-        <Sun className="h-3.5 w-3.5" />
+        <IconSun className="h-3.5 w-3.5" />
         <span>{isZh ? '昼' : 'Light'}</span>
       </button>
 
@@ -42,7 +42,7 @@ export function ThemeToggle({ lang = 'zh', className = '' }: ThemeToggleProps) {
         }`}
         title={isZh ? '夜间模式' : 'Dark mode'}
       >
-        <Moon className="h-3.5 w-3.5" />
+        <IconMoon className="h-3.5 w-3.5" />
         <span>{isZh ? '夜' : 'Dark'}</span>
       </button>
 

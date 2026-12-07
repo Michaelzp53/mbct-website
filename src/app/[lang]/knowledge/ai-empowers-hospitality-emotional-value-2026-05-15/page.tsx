@@ -68,7 +68,7 @@ Integrate emotional satisfaction into business metrics for quantifiable manageme
           <span>{article.readTime}</span>
           <span>{article.tag}</span>
         </div>
-        <ArticleMarkdown content={article.content} />
+        <ArticleMarkdown content={article.content} lang={lang} />
         <ArticleNeighbors lang={lang} path={`/knowledge/ai-empowers-hospitality-emotional-value-2026-05-15`} system="knowledge" />
       </div>
     </div>

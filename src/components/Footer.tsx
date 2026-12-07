@@ -1,8 +1,7 @@
 import { brand } from '@/lib/brand'
 import { LIFECYCLE_STAGES, lifecycleNavLinks } from '@/lib/lifecycle-stages'
 import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowUpRight, Mail, Phone } from 'lucide-react'
+import { IconArrowUpRight, IconMail, IconPhone } from './icons'
 import type { Dict } from '@/lib/dicts'
 
 interface FooterProps {
@@ -34,7 +33,7 @@ export function Footer({ lang, dict }: FooterProps) {
         <div className="grid gap-12 border-b border-[#ddd6ca] pb-14 dark:border-white/10 lg:grid-cols-[1.3fr_0.65fr_0.75fr_0.9fr] lg:gap-10">
           <div className="max-w-md">
             <div className="flex items-center gap-3.5">
-              <Image src="/logo-new.png" alt={isZh ? '迈创兄弟C&T 标志' : 'MarvelBros C&T Logo'} width={44} height={44} className="object-contain" />
+              <img src="/logo-new.png" alt={isZh ? '迈创兄弟C&T 标志' : 'MarvelBros C&T Logo'} width={44} height={44} className="object-contain" />
               <div>
                 <p className="font-serif text-lg font-semibold tracking-wide">MarvelBros C&amp;T</p>
                 <p className="mt-0.5 text-xs font-medium text-[#8c6b39] dark:text-[#c9a66b]">
@@ -57,7 +56,7 @@ export function Footer({ lang, dict }: FooterProps) {
             <ul className="mt-5 space-y-3">
               {knowledgeLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-slate-700 transition-colors hover:text-[#b08d57] dark:text-slate-300 dark:hover:text-[#c9a66b]">
+                  <Link href={link.href} className="foot-link">
                     {link.label}
                   </Link>
                 </li>
@@ -72,7 +71,7 @@ export function Footer({ lang, dict }: FooterProps) {
             <ul className="mt-5 space-y-3">
               {stageLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-slate-700 transition-colors hover:text-[#b08d57] dark:text-slate-300 dark:hover:text-[#c9a66b]">
+                  <Link href={link.href} className="foot-link">
                     {link.label}
                   </Link>
                 </li>
@@ -81,7 +80,7 @@ export function Footer({ lang, dict }: FooterProps) {
             <ul className="mt-5 space-y-3 border-t border-[#ddd6ca] pt-5 dark:border-white/10">
               {companyLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-slate-700 transition-colors hover:text-[#b08d57] dark:text-slate-300 dark:hover:text-[#c9a66b]">
+                  <Link href={link.href} className="foot-link">
                     {link.label}
                   </Link>
                 </li>
@@ -95,15 +94,15 @@ export function Footer({ lang, dict }: FooterProps) {
             </h2>
             <div className="mt-5 space-y-3.5">
               <a href="tel:+8618941579333" className="flex items-center gap-3 text-sm font-medium text-slate-800 transition-colors hover:text-[#b08d57] dark:text-slate-200 dark:hover:text-[#c9a66b]">
-                <Phone className="h-4 w-4 text-[#b08d57] dark:text-[#c9a66b]" />
+                <IconPhone className="h-4 w-4 text-[#b08d57] dark:text-[#c9a66b]" />
                 +86 189 4157 9333
               </a>
               <a href="mailto:info@marvelbros.com" className="flex items-center gap-3 text-sm text-slate-700 transition-colors hover:text-[#b08d57] dark:text-slate-300 dark:hover:text-[#c9a66b]">
-                <Mail className="h-4 w-4 text-[#b08d57] dark:text-[#c9a66b]" />
+                <IconMail className="h-4 w-4 text-[#b08d57] dark:text-[#c9a66b]" />
                 info@marvelbros.com
               </a>
               <a href="mailto:contactme@marvelbros.com" className="flex items-center gap-3 break-all text-sm text-slate-600 transition-colors hover:text-[#b08d57] dark:text-slate-400 dark:hover:text-[#c9a66b]">
-                <Mail className="h-4 w-4 shrink-0 text-[#b08d57]/75 dark:text-[#c9a66b]/75" />
+                <IconMail className="h-4 w-4 shrink-0 text-[#b08d57]/75 dark:text-[#c9a66b]/75" />
                 contactme@marvelbros.com
               </a>
               <Link
@@ -111,7 +110,7 @@ export function Footer({ lang, dict }: FooterProps) {
                 className="mt-4 inline-flex items-center gap-1.5 border-b border-[#b08d57] pb-1 text-sm font-medium text-[#0f172a] transition-colors hover:text-[#b08d57] dark:border-[#c9a66b] dark:text-white dark:hover:text-[#c9a66b]"
               >
                 {isZh ? '预约项目诊断' : 'Book a Project Diagnostic'}
-                <ArrowUpRight className="h-4 w-4" />
+                <IconArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -123,7 +122,7 @@ export function Footer({ lang, dict }: FooterProps) {
             <span key={stage.slug}>
               <Link
                 href={`/${lang}/${stage.slug}`}
-                className="font-medium text-slate-700 transition-colors hover:text-[#b08d57] dark:text-slate-300 dark:hover:text-[#c9a66b]"
+                className="foot-stage"
               >
                 {isZh ? `${stage.shortZh}（${stage.fullZh}）` : `${stage.shortEn} (${stage.fullEn})`}
               </Link>

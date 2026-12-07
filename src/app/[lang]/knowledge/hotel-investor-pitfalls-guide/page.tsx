@@ -157,7 +157,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
           </header>
 
           {/* Article Content */}
-          <ArticleMarkdown content={article.content} />
+          <ArticleMarkdown content={article.content} lang={lang} />
 
           {/* CTA */}
           <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-primary/10 to-secondary border border-primary/20">

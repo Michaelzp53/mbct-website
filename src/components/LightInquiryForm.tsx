@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Check, Copy, ArrowRight, Mail } from 'lucide-react'
+import { IconCheck, IconCopy, IconArrowRight, IconMail } from './icons'
 import { LIFECYCLE_STAGES } from '@/lib/lifecycle-stages'
 import { brandEmails } from '@/lib/brand'
 
@@ -100,7 +100,7 @@ export default function LightInquiryForm({ lang }: { lang: string }) {
           onClick={copyPhone}
           className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#dfd8cc] bg-[#f8f6f2] px-4 text-xs font-medium text-[#0f172a] transition-colors hover:border-[#b08d57] hover:text-[#b08d57] dark:border-white/15 dark:bg-[#0b0f17] dark:text-slate-200 dark:hover:border-[#c9a66b]"
         >
-          {copied ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? <IconCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> : <IconCopy className="h-3.5 w-3.5" />}
           <span>{copied ? (isZh ? '已复制号码' : 'Copied') : (isZh ? '复制微信/手机号' : 'Copy Phone / WeChat')}</span>
         </button>
       </div>
@@ -132,11 +132,7 @@ export default function LightInquiryForm({ lang }: { lang: string }) {
               return (
                 <label
                   key={item.id}
-                  className={`inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border px-4 py-1.5 text-sm font-medium transition-all ${
-                    active
-                      ? 'border-[#0f172a] bg-[#0f172a] text-[#f8f6f2] dark:border-[#c9a66b] dark:bg-[#c9a66b] dark:text-[#0b0f17]'
-                      : 'border-[#dfd8cc] bg-[#f8f6f2] text-slate-700 hover:border-[#b08d57] dark:border-white/15 dark:bg-[#0b0f17] dark:text-slate-300'
-                  }`}
+                  className={active ? 'form-stage-on' : 'form-stage-off'}
                 >
                   <input
                     type="radio"
@@ -161,7 +157,7 @@ export default function LightInquiryForm({ lang }: { lang: string }) {
             required
             maxLength={100}
             placeholder={isZh ? '例如：张先生 · 138xxxx8888' : 'e.g., Alex Chen · +86 138xxxx8888'}
-            className="min-h-11 rounded-lg border border-[#dfd8cc] bg-[#f8f6f2] px-3.5 text-sm font-normal text-[#0f172a] outline-none transition-colors focus:border-[#b08d57] dark:border-white/15 dark:bg-[#0b0f17] dark:text-slate-100 dark:focus:border-[#c9a66b]"
+            className="min-h-11 form-input"
           />
         </label>
 
@@ -173,7 +169,7 @@ export default function LightInquiryForm({ lang }: { lang: string }) {
             maxLength={1000}
             rows={3}
             placeholder={isZh ? '例如：存量酒店出租率稳定但 GOP 持续承压，评估经营改善或换牌改造...' : 'e.g., Stable occupancy but declining GOP over two quarters; assessing turnaround vs. rebranding...'}
-            className="rounded-lg border border-[#dfd8cc] bg-[#f8f6f2] px-3.5 py-2.5 text-sm font-normal text-[#0f172a] outline-none transition-colors focus:border-[#b08d57] dark:border-white/15 dark:bg-[#0b0f17] dark:text-slate-100 dark:focus:border-[#c9a66b]"
+            className="py-2.5 form-input"
           />
         </label>
 
@@ -191,7 +187,7 @@ export default function LightInquiryForm({ lang }: { lang: string }) {
                 ? (isZh ? '提交中...' : 'Sending...')
                 : (!FORM_ENDPOINT ? (isZh ? '生成诊断邮件草稿' : 'Prepare Diagnostic Email') : (isZh ? '提交初步诊断需求' : 'Request Diagnostic'))}
             </span>
-            <ArrowRight className="h-4 w-4" />
+            <IconArrowRight className="h-4 w-4" />
           </button>
         </div>
 
@@ -212,7 +208,7 @@ export default function LightInquiryForm({ lang }: { lang: string }) {
                 href={draftMailto}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#0f172a] px-3.5 py-1.5 font-medium text-white hover:bg-[#b08d57] dark:bg-[#c9a66b] dark:text-[#0b0f17]"
               >
-                <Mail className="h-3.5 w-3.5" />
+                <IconMail className="h-3.5 w-3.5" />
                 <span>{isZh ? '打开邮件客户端发送' : 'Open Mail App'}</span>
               </a>
               <button
@@ -220,7 +216,7 @@ export default function LightInquiryForm({ lang }: { lang: string }) {
                 onClick={copyDraft}
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-amber-600/40 bg-white px-3.5 py-1.5 font-medium text-amber-950 hover:bg-amber-100/60 dark:bg-transparent dark:text-amber-100"
               >
-                {copiedDraft ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedDraft ? <IconCheck className="h-3.5 w-3.5 text-emerald-600" /> : <IconCopy className="h-3.5 w-3.5" />}
                 <span>{copiedDraft ? (isZh ? '已复制内容' : 'Copied') : (isZh ? '一键复制内容' : 'Copy Text')}</span>
               </button>
             </div>

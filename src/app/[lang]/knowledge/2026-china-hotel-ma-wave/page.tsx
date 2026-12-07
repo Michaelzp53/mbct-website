@@ -358,7 +358,7 @@ There is no absolutely right answer — only the path best suited to your curren
           <span className="flex items-center"><Clock className="mr-1 size-4" />{article.readTime}</span>
           <span>{article.tag}</span>
         </div>
-        <ArticleMarkdown content={article.content} />
+        <ArticleMarkdown content={article.content} lang={lang} />
         <ArticleNeighbors lang={lang} path={`/knowledge/2026-china-hotel-ma-wave`} system="knowledge" />
       </div>
     </div>

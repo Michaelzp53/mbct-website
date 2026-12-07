@@ -1,8 +1,5 @@
-'use client'
-
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { usePathname } from 'next/navigation'
 import { containsChineseBody } from '@/lib/article-labels'
 import { Children, type ReactNode } from 'react'
 import { normalizeInternalArticleHref } from '@/lib/article-links'
@@ -13,12 +10,12 @@ function cleanText(children: ReactNode) {
 
 interface ArticleMarkdownProps {
   content: string
+  lang?: string
 }
 
-export function ArticleMarkdown({ content }: ArticleMarkdownProps) {
-  const pathname = usePathname()
-  const pageLang = pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'zh'
-  const originalChinese = pathname.startsWith('/en/') && containsChineseBody(content)
+export function ArticleMarkdown({ content, lang }: ArticleMarkdownProps) {
+  const pageLang = lang === 'en' ? 'en' : 'zh'
+  const originalChinese = pageLang === 'en' && containsChineseBody(content)
   return (
     <div className="prose prose-lg dark:prose-invert mx-auto max-w-[44rem]">
       {originalChinese && <aside className="mb-6 rounded-lg border border-border bg-muted p-4 text-sm leading-7"><strong>Original Chinese article</strong><p>The full English translation of this archived article is not yet available. The original text is provided below; navigation and enquiry options are available in English.</p></aside>}
