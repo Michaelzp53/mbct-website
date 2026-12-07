@@ -86,7 +86,7 @@ export const zh = {
       {
         client: '三亚某高端度假酒店',
         category: '高端度假酒店',
-        image: '/images/cases/case1.png',
+        image: '/images/cases/case1.jpg',
         description: '通过迈创兄弟品牌战略升级与服务流程优化，打造沉浸式度假体验，时尚健康理念深度融入服务细节。',
         projectType: '高端度假酒店品牌焕新与复购增长项目',
         coreProblem: '旺季表现良好，但复购偏弱，品牌记忆点不足，度假体验缺少可传播的差异化。',
@@ -97,7 +97,7 @@ export const zh = {
       {
         client: '北京某奢华酒店',
         category: '奢华城市酒店',
-        image: '/images/cases/case2.png',
+        image: '/images/cases/case2.jpg',
         description: '通过迈创兄弟品牌战略升级与服务流程优化，结合智能定价策略与时尚健康服务理念，运营成本结构明显改善，利润空间有效提升。',
         projectType: '奢华城市酒店收益与品牌双提升项目',
         coreProblem: '品牌老化导致高价值客群吸引力下降，收益管理动作分散，利润空间承压。',
@@ -108,7 +108,7 @@ export const zh = {
       {
         client: '华东某大型会展酒店',
         category: '大型会展酒店',
-        image: '/images/cases/case3.png',
+        image: '/images/cases/case3.jpg',
         description: '通过迈创兄弟全链条运营优化，建立完善的淡旺季应对预案与员工培训体系，线上线下销售策略协同发力，运营效率与服务水平双提升。',
         projectType: '大型会展酒店淡旺季运营优化项目',
         coreProblem: '会展客流峰谷分明，团队协同与销售节奏脱节，淡季承接能力不足。',
@@ -119,7 +119,7 @@ export const zh = {
       {
         client: '西南某精品度假民宿',
         category: '精品度假民宿',
-        image: '/images/cases/case4.png',
+        image: '/images/cases/case4.jpg',
         description: '通过迈创兄弟自媒体营销策略与私域流量运营，打造网红打卡目的地，更新迭代情绪价值产品，灵活价格调控结合自媒体销售平台，宾客口碑与情绪价值双提升。',
         projectType: '精品民宿内容传播与私域增长项目',
         coreProblem: '同质化严重，公域获客成本高，缺乏持续转介绍和复购机制。',
@@ -130,7 +130,7 @@ export const zh = {
       {
         client: '西北某国企迎宾馆',
         category: '国企迎宾馆',
-        image: '/images/cases/case5.png',
+        image: '/images/cases/case5.jpg',
         description: '通过迈创兄弟市场化运营改革与产品优化，保留历史年代感特色服务，激活银发经济客群，优化服务品质和出品策略，体现传统和流行结合，结合人事管理制度改革与成本控制双优化，焕新中国式国宾馆新活力。',
         projectType: '国企迎宾馆市场化焕新与客群重构项目',
         coreProblem: '传统接待模式难以支撑市场化增长，客群结构老化，成本与制度效率偏低。',
@@ -141,7 +141,7 @@ export const zh = {
       {
         client: '青岛某经济型酒店',
         category: '经济型酒店',
-        image: '/images/cases/case6.png',
+        image: '/images/cases/case6.jpg',
         description: '通过引入自动化工具和完善服务标准，灵活价格调控机制结合时尚快捷服务，提升服务稳定性与客房清洁质量，运营成本有效降低。',
         projectType: '经济型酒店降本增效与标准化项目',
         coreProblem: '成本压力持续上升，价格策略粗放，服务稳定性难以兼顾。',

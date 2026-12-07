@@ -16,13 +16,16 @@ export default function HeroWithStats({ lang }: HeroWithStatsProps) {
     >
       {/* Full-bleed twilight architectural skyline background */}
       <div className="pointer-events-none absolute inset-0">
-        <img
-          src="/images/home-named/hero-skyline-twilight.jpg"
-          alt={isZh ? '城市地标与高端酒店天际线暮色全景' : 'Twilight urban landmark and hospitality skyline panorama'}
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[52%_38%] lg:object-[62%_42%]"
-        />
+        <picture>
+          <source srcSet="/images/home-named/hero-skyline-twilight.webp" type="image/webp" />
+          <img
+            src="/images/home-named/hero-skyline-twilight.jpg"
+            alt={isZh ? '城市地标与高端酒店天际线暮色全景' : 'Twilight urban landmark and hospitality skyline panorama'}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-[52%_38%] lg:object-[62%_42%]"
+          />
+        </picture>
         {/* Layered editorial scrim: lighter & brighter in day mode, deeper twilight in night mode */}
         <div className="absolute inset-0 bg-[#0b1324]/30 dark:bg-[#090e1a]/58 lg:bg-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a1224]/70 via-[#0d172c]/48 to-[#0d172c]/5 dark:from-[#080d18]/92 dark:via-[#0b1324]/72 dark:to-[#0b1324]/18" />

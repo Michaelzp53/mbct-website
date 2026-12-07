@@ -86,7 +86,7 @@ export const en = {
       {
         client: 'A Luxury Resort, Sanya',
         category: 'Luxury Resort',
-        image: '/images/cases/case1.png',
+        image: '/images/cases/case1.jpg',
         description: 'Rebuilt brand strategy and service workflows into an immersive wellness-led resort experience.',
         projectType: 'Luxury Resort Brand Refresh & Repeat-Guest Growth',
         coreProblem: 'Peak occupancy was solid, but repeat business, brand recall and differentiation were weak.',
@@ -97,7 +97,7 @@ export const en = {
       {
         client: 'A Luxury Hotel, Beijing',
         category: 'Luxury City Hotel',
-        image: '/images/cases/case2.png',
+        image: '/images/cases/case2.jpg',
         description: 'Brand refresh plus dynamic pricing and service standards, improving cost structure and margin.',
         projectType: 'Luxury City Hotel Revenue & Brand Upgrade',
         coreProblem: 'Brand aging, fragmented revenue management and margin pressure in high-yield segments.',
@@ -108,7 +108,7 @@ export const en = {
       {
         client: 'A Large-Scale MICE Hotel, East China',
         category: 'Large-Scale MICE Hotel',
-        image: '/images/cases/case3.png',
+        image: '/images/cases/case3.jpg',
         description: 'Peak and off-peak protocols, staff training and coordinated online-offline sales lifted efficiency.',
         projectType: 'Large-Scale MICE Hotel Seasonal Operations Optimization',
         coreProblem: 'Seasonal swings, misaligned sales pacing and weak off-peak group conversion.',
@@ -119,7 +119,7 @@ export const en = {
       {
         client: 'A Boutique Resort Guesthouse, Southwest China',
         category: 'Boutique Resort Guesthouse',
-        image: '/images/cases/case4.png',
+        image: '/images/cases/case4.jpg',
         description: 'Social content and owned-channel operations built a destination profile and cut acquisition cost.',
         projectType: 'Boutique Guesthouse Content & Owned-Channel Growth',
         coreProblem: 'Commoditized product, high third-party acquisition cost, no referral or repeat mechanism.',
@@ -130,7 +130,7 @@ export const en = {
       {
         client: 'A State-Owned Guesthouse, Northwest China',
         category: 'State-Owned Guesthouse',
-        image: '/images/cases/case5.png',
+        image: '/images/cases/case5.jpg',
         description: 'Market-oriented reforms that kept the heritage character while activating senior-traveler demand.',
         projectType: 'State-Owned Guesthouse Market Repositioning & Guest Mix Restructuring',
         coreProblem: 'Protocol-driven operations, aging guest mix, inefficient HR and cost structures.',
@@ -141,7 +141,7 @@ export const en = {
       {
         client: 'An Economy Hotel, Qingdao',
         category: 'Economy Hotel',
-        image: '/images/cases/case6.png',
+        image: '/images/cases/case6.jpg',
         description: 'Automation, SOPs and dynamic pricing improved consistency while cutting operating cost.',
         projectType: 'Economy Hotel Cost Reduction & Standardization',
         coreProblem: 'Cost pressure, imprecise pricing and inconsistent service delivery squeezed margin.',

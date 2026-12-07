@@ -13,7 +13,7 @@ export function CTASection({ dict, lang }: CTASectionProps) {
   void dict
 
   return (
-    <section className="relative overflow-hidden bg-cover bg-center py-16" style={{ backgroundImage: "url('/images/home-modern/advisory-conversation.png')" }}>
+    <section className="relative overflow-hidden bg-cover bg-center py-16" style={{ backgroundImage: "url('/images/home-modern/advisory-conversation.jpg')" }}>
       <div className="pointer-events-none absolute inset-0 bg-[#163044]/75 dark:bg-[#0e1c2c]/80" />
       {/* Dot grid - dark theme */}
       <div className="absolute inset-0 hidden opacity-[0.06] dark:block">

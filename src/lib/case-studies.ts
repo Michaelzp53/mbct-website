@@ -54,7 +54,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'sanya-luxury-resort',
     stage: 'renovation',
     property: 'resort',
-    image: '/images/cases/case1.png',
+    image: '/images/cases/case1.jpg',
     zh: {
       client: '三亚某高端度假酒店',
       cityScale: '三亚 · 体量未公开',
@@ -82,7 +82,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'northwest-state-guesthouse',
     stage: 'operation',
     property: 'state-reception',
-    image: '/images/cases/case5.png',
+    image: '/images/cases/case5.jpg',
     zh: {
       client: '西北某国企迎宾馆',
       cityScale: '西北 · 体量未公开',
@@ -110,7 +110,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'qingdao-economy-hotel',
     stage: 'operation',
     property: 'economy',
-    image: '/images/cases/case6.png',
+    image: '/images/cases/case6.jpg',
     zh: {
       client: '青岛某经济型酒店',
       cityScale: '青岛 · 体量未公开',
