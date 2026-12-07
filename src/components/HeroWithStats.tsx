@@ -60,14 +60,14 @@ export default function HeroWithStats({ lang }: HeroWithStatsProps) {
 
             {/* Primary & Secondary CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link
+              <Link prefetch={false}
                 href={`/${lang}/contact?type=diagnosis`}
                 className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#c9a66b] px-7 py-3 text-sm font-semibold text-[#0b0f17] shadow-[0_10px_28px_rgba(0,0,0,0.32)] transition-all hover:bg-[#e0c28c]"
               >
                 <span>{isZh ? '预约项目初步诊断' : 'Book a Project Diagnostic'}</span>
                 <IconArrowRight className="h-4 w-4" />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href={`/${lang}/knowledge`}
                 className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-[#0b1222]/32 px-7 py-3 text-sm font-medium text-[#ffffff] backdrop-blur-sm transition-all hover:border-[#e0c28c] hover:bg-[#0b1222]/52 hover:text-[#f3d9a8] dark:border-white/30 dark:bg-white/10"
               >
@@ -82,7 +82,7 @@ export default function HeroWithStats({ lang }: HeroWithStatsProps) {
               </p>
               <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {LIFECYCLE_STAGES.map((stage) => (
-                  <Link
+                  <Link prefetch={false}
                     key={stage.slug}
                     href={`/${lang}/${stage.slug}`}
                     className="group hero-stage-link"

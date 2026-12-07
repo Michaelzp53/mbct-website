@@ -42,7 +42,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
       <header className="sticky top-0 z-50 w-full border-b border-[#e4ded4] bg-[#f8f6f2]/92 backdrop-blur-md transition-colors dark:border-white/10 dark:bg-[#0b0f17]/92">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="flex min-h-[76px] items-center justify-between gap-4 py-2">
-            <Link
+            <Link prefetch={false}
               href={`/${lang}/`}
               className="flex min-w-0 flex-shrink-0 items-center gap-3.5"
             >
@@ -69,7 +69,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
               aria-label={isZh ? "主导航" : "Main navigation"}
               className="hidden flex-shrink-0 items-stretch gap-1 self-stretch min-[1280px]:flex 2xl:gap-2"
             >
-              <Link href={`/${lang}/`} className="nav-top-link">
+              <Link prefetch={false} href={`/${lang}/`} className="nav-top-link">
                 {nav.home}
               </Link>
               <div className="group relative flex items-center">
@@ -85,7 +85,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
                 <div id="nav-knowledge" className="nav-dropdown-wrap">
                   <div className="nav-dropdown-panel min-w-52">
                     {knowledgeLinks.map((item) => (
-                      <Link key={item.href} href={item.href} className="nav-drop-link">
+                      <Link prefetch={false} key={item.href} href={item.href} className="nav-drop-link">
                         {item.label}
                       </Link>
                     ))}
@@ -105,7 +105,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
                 <div id="nav-lifecycle" className="nav-dropdown-wrap">
                   <div className="nav-dropdown-panel min-w-64">
                     {stageLinks.map((item) => (
-                      <Link key={item.href} href={item.href} className="nav-drop-link">
+                      <Link prefetch={false} key={item.href} href={item.href} className="nav-drop-link">
                         {item.label}
                       </Link>
                     ))}
@@ -113,7 +113,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
                 </div>
               </div>
               {leafLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="nav-top-link">
+                <Link prefetch={false} key={link.href} href={link.href} className="nav-top-link">
                   {link.label}
                 </Link>
               ))}
@@ -128,7 +128,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
                 <span>{lang === "zh" ? "EN" : "中文"}</span>
               </LanguageSwitchLink>
               <ThemeToggle lang={lang} />
-              <Link
+              <Link prefetch={false}
                 href={primaryCta.href}
                 className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0f172a] px-5 text-sm font-medium text-[#f8f6f2] shadow-xs transition-all hover:bg-[#b08d57] hover:text-white dark:bg-[#c9a66b] dark:text-[#0b0f17] dark:hover:bg-[#dfbf86]"
               >
@@ -196,14 +196,14 @@ export function Navbar({ lang, dict }: NavbarProps) {
             className="flex flex-col px-5 py-3"
             aria-label={isZh ? "手机导航" : "Mobile navigation"}
           >
-            <Link href={`/${lang}/`} className="nav-mob-top">
+            <Link prefetch={false} href={`/${lang}/`} className="nav-mob-top">
               {nav.home}
             </Link>
             <span className="nav-mob-group">
               {isZh ? "知识中心" : "Knowledge Center"}
             </span>
             {knowledgeLinks.map((item) => (
-              <Link key={item.href} href={item.href} className="nav-mob-link">
+              <Link prefetch={false} key={item.href} href={item.href} className="nav-mob-link">
                 {item.label}
               </Link>
             ))}
@@ -211,19 +211,19 @@ export function Navbar({ lang, dict }: NavbarProps) {
               {isZh ? "全周期方案" : "Lifecycle Advisory"}
             </span>
             {stageLinks.map((item) => (
-              <Link key={item.href} href={item.href} className="nav-mob-link">
+              <Link prefetch={false} key={item.href} href={item.href} className="nav-mob-link">
                 {item.label}
               </Link>
             ))}
             {leafLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="nav-mob-top">
+              <Link prefetch={false} key={link.href} href={link.href} className="nav-mob-top">
                 {link.label}
               </Link>
             ))}
           </nav>
 
           <div className="mt-auto space-y-4 border-t border-[#e4ded4] p-5 dark:border-white/10">
-            <Link
+            <Link prefetch={false}
               href={primaryCta.href}
               className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#0f172a] px-4 py-2 text-sm font-medium text-[#f8f6f2] hover:bg-[#b08d57] dark:bg-[#c9a66b] dark:text-[#0b0f17]"
             >
