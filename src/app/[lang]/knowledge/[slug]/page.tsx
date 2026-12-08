@@ -1,3 +1,4 @@
+import articles20261208 from './articles-2026-12-08.json'
 import articles20261205 from './articles-2026-12-05.json'
 import articles20261130 from './articles-2026-11-30.json'
 import articles20261127 from './articles-2026-11-27.json'
@@ -91,6 +92,7 @@ export const articlesData: Record<string, {
   content: string[]
   contentEn?: string[]
 }> = {
+  ...articles20261208,
   ...articles20261205,
   ...articles20261130,
   ...articles20261127,
@@ -10853,14 +10855,74 @@ interface ArticlePageProps {
   params: Promise<{ lang: string; slug: string }>
 }
 
-function renderFloorPriceContent(slug: string, paragraphs: string[]) {
-  if (slug !== 'hotel-acquisition-floor-price-2026-12-05') return paragraphs
-  return paragraphs.map((paragraph) => {
+function renderFloorPriceContent(slug: string, paragraphs: string[], isEnglish: boolean) {
+  if (slug === 'hotel-acquisition-floor-price-2026-12-05') {
+    return paragraphs.map((paragraph) => {
+      const line = paragraph.trim()
+      if (/^\/(?:zh|en)\/\S+$/u.test(line)) return `[${line}](${line})`
+      if (/^Part [IVX]+: \S/u.test(line) && line.length < 180) return `## ${line}`
+      return paragraph
+    })
+  }
+  if (slug !== 'post-acquisition-hotel-governance-2026-12-08') return paragraphs
+
+  const headingSet = new Set(
+    isEnglish
+      ? [
+          'First Authority to Control: Annual Budget Approval and Monthly Account Reconciliation',
+          'Second Authority to Control: Major Capital Expenditure and Large Procurement Sign-Off',
+          'Third Authority to Control: Key Personnel Review and Performance Test Triggers',
+          'Takeaway Tool: Four-Column Post-Acquisition Hotel Governance Self-Check Matrix',
+          'When Not to Apply This Three-Authority Governance Framework',
+          'Frequently Asked Questions',
+          'Next Step',
+        ]
+      : [
+          '第一项要管住的权力：年度预算审批与月度科目核账权',
+          '第二项要管住的权力：重大资本开支与大额采购签核权',
+          '第三项要管住的权力：核心人事审核权与业绩触发条款',
+          '可带走工具：酒店投后治理三项核心权力自测表',
+          '什么条件下不该套用这套三权治理机制',
+          '常见问题解答',
+          '下一步动作',
+        ]
+  )
+
+  const tableRows: string[] = []
+  const output: string[] = []
+  const flushTable = () => {
+    if (!tableRows.length) return
+    const header = isEnglish
+      ? 'Scope\tData and Verification Source\tTrigger Mechanism\tBreach Action'
+      : '口径\t取值与核对来源\t触发临界机制\t越线处置动作'
+    output.push([header, ...tableRows].join('\n'))
+    tableRows.length = 0
+  }
+
+  for (const paragraph of paragraphs) {
     const line = paragraph.trim()
-    if (/^\/(?:zh|en)\/\S+$/u.test(line)) return `[${line}](${line})`
-    if (/^Part [IVX]+: \S/u.test(line) && line.length < 180) return `## ${line}`
-    return paragraph
-  })
+    if (!isEnglish) {
+      const m = line.match(/^第[一二三四]行，口径为(.+?)。取值与核对来源为(.+?)。触发临界机制为(.+?)。越线处置动作为(.+?)。?$/u)
+      if (m) {
+        tableRows.push(`${m[1]}\t${m[2]}\t${m[3]}\t${m[4]}`)
+        continue
+      }
+    } else {
+      const m = line.match(/^Row \d+, Scope: (.+?)\. Data and Verification Source: (.+?)\. Trigger Mechanism: (.+?)\. Breach Action: (.+?)\.?$/u)
+      if (m) {
+        tableRows.push(`${m[1]}\t${m[2]}\t${m[3]}\t${m[4]}`)
+        continue
+      }
+    }
+    flushTable()
+    if (headingSet.has(line)) {
+      output.push(`## ${line}`)
+    } else {
+      output.push(paragraph)
+    }
+  }
+  flushTable()
+  return output
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
@@ -10956,16 +11018,29 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         mainEntity: articleContent
           .slice(faqIndex + 1)
           .reduce<Array<{ '@type': 'Question'; name: string; acceptedAnswer: { '@type': 'Answer'; text: string } }>>((items, paragraph, index, source) => {
+            const line = (paragraph || '').trim()
             const next = source[index + 1]
-            if (paragraph?.endsWith('？') || paragraph?.endsWith('?')) {
+            if (line.endsWith('？') || line.endsWith('?')) {
               items.push({
                 '@type': 'Question',
-                name: paragraph,
+                name: line,
                 acceptedAnswer: {
                   '@type': 'Answer',
                   text: next || '',
                 },
               })
+            } else if (/^(?:第[一二三四五六七八九十]+问[，,：:]|Q\d+[：:])/iu.test(line)) {
+              const splitMatch = line.match(/^(.+?[？?])\s*(.+)$/u)
+              if (splitMatch) {
+                items.push({
+                  '@type': 'Question',
+                  name: splitMatch[1].trim(),
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: splitMatch[2].trim(),
+                  },
+                })
+              }
             }
             return items
           }, [])
@@ -11087,7 +11162,36 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               .replace('迈创兄弟酒店资产全周期顾问服务', `[迈创兄弟酒店资产全周期顾问服务](${origin}/services)`)
               .replace('《从亏损到溢价：一家区域酒店的体验重塑之路》', `[《从亏损到溢价：一家区域酒店的体验重塑之路》](${origin}/knowledge/hotel-turnaround-case)`)
               .replace('酒店退出专题', `[酒店退出专题](${origin}/hotel-exit)`)
-          }) : renderFloorPriceContent(decodedSlug, articleContent)} articleTitle={articleTitle} lang={lang} formatSourceBlocks={decodedSlug === 'asset-light-hotel-contract-capital-allocation' || decodedSlug === 'hotel-acquisition-veto-signals-2026-11-26' || decodedSlug === 'hotel-acquisition-floor-price-2026-12-05'} />
+          }) : renderFloorPriceContent(decodedSlug, articleContent, isEnglish)} articleTitle={articleTitle} lang={lang} formatSourceBlocks={decodedSlug === 'asset-light-hotel-contract-capital-allocation' || decodedSlug === 'hotel-acquisition-veto-signals-2026-11-26' || decodedSlug === 'hotel-acquisition-floor-price-2026-12-05' || decodedSlug === 'post-acquisition-hotel-governance-2026-12-08'} />
+          {decodedSlug === 'post-acquisition-hotel-governance-2026-12-08' && (
+            <section className="my-8 rounded-xl border border-border bg-muted/30 p-5 sm:p-6">
+              <h2 className="text-lg font-semibold text-card-foreground">
+                {isEnglish ? 'Further Reading & Governance Links' : '延伸阅读与治理入口'}
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm leading-6">
+                <li>
+                  <Link href={`/${lang}/knowledge/asset-light-hotel-contract-capital-allocation`} className="text-primary underline-offset-4 hover:underline">
+                    {isEnglish ? 'As Asset-Light Hotel Groups Expand, Where Should They Allocate Funds to Win Contracts?' : '轻资产酒店集团扩张，争取合同的资金该投向哪里？'}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={`/${lang}/lean/article/hotel-purchasing-receiving-payment-duties-limited-staff-2026-10-31`} className="text-primary underline-offset-4 hover:underline">
+                    {isEnglish ? 'Separating Purchasing, Receiving, and Payment Duties Under Limited Staffing (Lean Insights)' : '人手有限时如何分开采购、验收与付款职责（管享精道）'}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={`/${lang}/hotel-operation-improvement`} className="text-primary underline-offset-4 hover:underline">
+                    {isEnglish ? 'Operational Improvement & Post-Acquisition Governance Stage' : '酒店经营改善与投后治理阶段页'}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={`/${lang}/services`} className="text-primary underline-offset-4 hover:underline">
+                    {isEnglish ? 'Hotel Operating Governance Advisory Services' : '酒店经营治理顾问服务清单'}
+                  </Link>
+                </li>
+              </ul>
+            </section>
+          )}
             {slug === 'hotel-sale-data-room-document-index-2026-10-22' && <a href="/downloads/hotel-sale-document-index-2026-10-22.csv" download className="block my-6 underline">{!isEnglish ? '下载卖方资料目录与缺件台账（CSV）' : 'Download the seller document index and missing-document register (CSV)'}</a>}
           {slug === 'hotel-acquisition-sustainable-earnings-review-2026-11-02' && <a href={`/downloads/hotel-acquisition-earnings-review-2026-11-02-${isEnglish ? 'en' : 'zh'}.csv`} download className="block my-6 underline">{isEnglish ? 'Download the Hotel Acquisition Earnings Review and Adjustment Worksheet (CSV)' : '下载酒店收购利润核对与调整表（CSV）'}</a>}
           <ArticleEngagementTracker articleSlug={decodedSlug} />
