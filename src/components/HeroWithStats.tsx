@@ -27,9 +27,9 @@ export default function HeroWithStats({ lang }: HeroWithStatsProps) {
           />
         </picture>
         {/* Layered editorial scrim: lighter & brighter in day mode, deeper twilight in night mode */}
-        <div className="absolute inset-0 bg-[#0b1324]/30 dark:bg-[#090e1a]/58 lg:bg-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1224]/70 via-[#0d172c]/48 to-[#0d172c]/5 dark:from-[#080d18]/92 dark:via-[#0b1324]/72 dark:to-[#0b1324]/18" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1224]/56 via-transparent to-[#0a1224]/20 dark:from-[#080d18]/80 dark:via-transparent dark:to-[#080d18]/35" />
+        <div className="absolute inset-0 bg-[#0b1324]/25 dark:bg-[#090e1a]/48 lg:bg-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1224]/65 via-[#0d172c]/43 to-[#0d172c]/0 dark:from-[#080d18]/82 dark:via-[#0b1324]/62 dark:to-[#0b1324]/8" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1224]/51 via-transparent to-[#0a1224]/15 dark:from-[#080d18]/70 dark:via-transparent dark:to-[#080d18]/25" />
       </div>
 
       <div className="relative mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20 xl:px-16">
