@@ -17,9 +17,9 @@ export default function HeroWithStats({ lang }: HeroWithStatsProps) {
       {/* Full-bleed twilight architectural skyline background */}
       <div className="pointer-events-none absolute inset-0">
         <picture>
-          <source srcSet="/images/home-named/hero-skyline-twilight.webp" type="image/webp" />
+          <source srcSet="/images/home-named/hero-skyline-twilight-20261210.webp" type="image/webp" />
           <img
-            src="/images/home-named/hero-skyline-twilight.jpg"
+            src="/images/home-named/hero-skyline-twilight-20261210.jpg"
             alt={isZh ? '城市地标与高端酒店天际线暮色全景' : 'Twilight urban landmark and hospitality skyline panorama'}
             fetchPriority="high"
             decoding="async"
