@@ -72,6 +72,7 @@ export function getPrimaryTopic(article: KnowledgeLike): PrimaryTopic {
   if (title === "酒店收购一票否决信号：尽调出现哪四类硬伤必须立即放弃交易") return 'investment'
   if (title === "酒店收购估值：翻牌改造前必须核清的五项隐性负债") return 'investment'
   if (title === "酒店投后治理怎么落地：交割后业主先管住哪三项权力？") return 'governance'
+  if (title === "从 RevPAR 到 GOPPAR：酒店精益经营管理的三张利润流失体检表") return 'operations'
   if (title === "酒店收购底价怎么定：从验真现金流倒推买方最高出价与撤退线") return 'investment'
   if (title === "酒店餐饮，该自营还是外包") return 'operations'
   if (title === "酒店早餐含在房价里，账应该怎么拆") return 'operations'

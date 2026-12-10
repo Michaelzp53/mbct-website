@@ -1,4 +1,5 @@
 import articles20261208 from './articles-2026-12-08.json'
+import articles20261210 from './articles-2026-12-10.json'
 import articles20261205 from './articles-2026-12-05.json'
 import articles20261130 from './articles-2026-11-30.json'
 import articles20261127 from './articles-2026-11-27.json'
@@ -92,6 +93,7 @@ export const articlesData: Record<string, {
   content: string[]
   contentEn?: string[]
 }> = {
+  ...articles20261210,
   ...articles20261208,
   ...articles20261205,
   ...articles20261130,
@@ -10864,6 +10866,14 @@ function renderFloorPriceContent(slug: string, paragraphs: string[], isEnglish: 
       return paragraph
     })
   }
+  if (slug === 'hotel-gop-par-diagnostic-sheets-2026-12-10') {
+    if (!isEnglish) return paragraphs
+    return paragraphs.map((paragraph) => {
+      const line = paragraph.trim()
+      if (/^Part (One|Two|Three|Four|Five|Six): /u.test(line) && line.length < 200) return `## ${line}`
+      return paragraph
+    })
+  }
   if (slug !== 'post-acquisition-hotel-governance-2026-12-08') return paragraphs
 
   const headingSet = new Set(
@@ -11162,7 +11172,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               .replace('迈创兄弟酒店资产全周期顾问服务', `[迈创兄弟酒店资产全周期顾问服务](${origin}/services)`)
               .replace('《从亏损到溢价：一家区域酒店的体验重塑之路》', `[《从亏损到溢价：一家区域酒店的体验重塑之路》](${origin}/knowledge/hotel-turnaround-case)`)
               .replace('酒店退出专题', `[酒店退出专题](${origin}/hotel-exit)`)
-          }) : renderFloorPriceContent(decodedSlug, articleContent, isEnglish)} articleTitle={articleTitle} lang={lang} formatSourceBlocks={decodedSlug === 'asset-light-hotel-contract-capital-allocation' || decodedSlug === 'hotel-acquisition-veto-signals-2026-11-26' || decodedSlug === 'hotel-acquisition-floor-price-2026-12-05' || decodedSlug === 'post-acquisition-hotel-governance-2026-12-08'} />
+          }) : renderFloorPriceContent(decodedSlug, articleContent, isEnglish)} articleTitle={articleTitle} lang={lang} formatSourceBlocks={decodedSlug === 'asset-light-hotel-contract-capital-allocation' || decodedSlug === 'hotel-acquisition-veto-signals-2026-11-26' || decodedSlug === 'hotel-acquisition-floor-price-2026-12-05' || decodedSlug === 'post-acquisition-hotel-governance-2026-12-08' || decodedSlug === 'hotel-gop-par-diagnostic-sheets-2026-12-10'} />
           {decodedSlug === 'post-acquisition-hotel-governance-2026-12-08' && (
             <section className="my-8 rounded-xl border border-border bg-muted/30 p-5 sm:p-6">
               <h2 className="text-lg font-semibold text-card-foreground">
