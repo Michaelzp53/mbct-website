@@ -1,34 +1,63 @@
 export type CaseStage = 'investment' | 'development' | 'opening' | 'operation' | 'renovation' | 'exit'
 export type PropertyType = 'city-business' | 'resort' | 'economy' | 'state-reception' | 'county'
 
+export type CaseContentBlock =
+  | { type: 'heading'; text: string }
+  | { type: 'paragraph'; text: string }
+  | { type: 'table'; headers: string[]; rows: string[][] }
+
+export type CaseFaqItem = {
+  question: string
+  answer: string
+}
+
+export type CaseSourceItem = {
+  title: string
+  date: string
+  url: string
+}
+
+export type CaseInternalLink = {
+  href: string
+  label: string
+  category?: string
+}
+
+export type CaseLocaleContent = {
+  client: string
+  cityScale: string
+  projectType: string
+  coreProblem: string
+  actions: string[]
+  result: string
+  cycle: string
+  authorization: string
+  relatedArticle: { href: string; title: string }
+  title?: string
+  summary?: string
+  tags?: string[]
+  seoKeywords?: string[]
+  blocks?: CaseContentBlock[]
+  faq?: CaseFaqItem[]
+  internalLinks?: CaseInternalLink[]
+}
+
 export type CaseStudy = {
   slug: string
   stage: CaseStage
   property: PropertyType
-  image: string
-  zh: {
-    client: string
-    cityScale: string
-    projectType: string
-    coreProblem: string
-    actions: string[]
-    result: string
-    cycle: string
-    authorization: string
-    relatedArticle: { href: string; title: string }
-  }
-  en: {
-    client: string
-    cityScale: string
-    projectType: string
-    coreProblem: string
-    actions: string[]
-    result: string
-    cycle: string
-    authorization: string
-    relatedArticle: { href: string; title: string }
-  }
+  image?: string
+  date?: string
+  cluster?: string
+  sector?: string
+  primaryKeyword?: string
+  whyMoreThanFour?: string
+  sources?: CaseSourceItem[]
+  zh: CaseLocaleContent
+  en: CaseLocaleContent
 }
+
+import { retailToApartmentHotelCase } from './cases/retail-to-apartment-hotel-2026-12-12'
 
 export const STAGE_FILTERS: Array<{ id: CaseStage | ''; zh: string; en: string }> = [
   { id: '', zh: '全部阶段', en: 'All stages' },
@@ -134,6 +163,7 @@ export const caseStudies: CaseStudy[] = [
       relatedArticle: { href: '/knowledge/hotel-cost-optimization-dangers-2026-05-22', title: 'How hotel labor cost should be optimized' },
     },
   },
+  retailToApartmentHotelCase,
 ]
 
 export const publishedCases = caseStudies.filter((item) => item.zh.result.trim().length > 0)

@@ -4,6 +4,7 @@ import { allArticlesData as leanArticlesData } from './[lang]/lean/article/[slug
 import { knowledgeCategories, leanCategories } from '@/lib/knowledge-taxonomy'
 import { legacyArticleSeo } from '@/lib/legacy-article-seo'
 import { getAllFutureHotelEpisodes } from '@/lib/future-hotel'
+import { publishedCases } from '@/lib/case-studies'
 
 // Keep the root XML route independent of request-time locale handling.
 export const dynamic = 'force-static'
@@ -60,9 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized('/hotel-development', 0.95, 'weekly'),
     ...localized('/hotel-exit', 0.95, 'weekly'),
     ...localized('/hotel-renovation', 0.95, 'weekly'),
-    ...localized('/cases/sanya-luxury-resort', 0.7, 'monthly'),
-    ...localized('/cases/northwest-state-guesthouse', 0.7, 'monthly'),
-    ...localized('/cases/qingdao-economy-hotel', 0.7, 'monthly'),
+    ...publishedCases.flatMap((item) => localized(`/cases/${item.slug}`, 0.7, 'monthly', toDate(item.date))),
     ...localized('/cases/property/city-business', 0.6, 'monthly'),
     ...localized('/cases/property/resort', 0.6, 'monthly'),
     ...localized('/cases/property/economy', 0.6, 'monthly'),
