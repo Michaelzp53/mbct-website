@@ -18,13 +18,20 @@ type AnalyticsParameters = Record<string, string | number | boolean | undefined>
 
 declare global {
   interface Window {
-    gtag?: (command: 'event', eventName: string, parameters?: AnalyticsParameters) => void
+    dataLayer?: unknown[]
+    gtag?: (...args: unknown[]) => void
   }
 }
 
-/** Records only an action a visitor actually takes. */
+/** Records only an action a visitor actually takes, queuing into dataLayer if gtag is not yet ready. */
 export function trackEvent(eventName: AnalyticsEventName, parameters: AnalyticsParameters = {}) {
-  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-    window.gtag('event', eventName, parameters)
+  if (typeof window === 'undefined') return
+  if (typeof window.gtag !== 'function') {
+    window.dataLayer = window.dataLayer || []
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments)
+    }
   }
+  window.gtag('event', eventName, parameters)
 }

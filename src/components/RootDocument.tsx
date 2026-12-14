@@ -32,6 +32,13 @@ export const siteMetadata: Metadata = {
   },
 }
 
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-DWV89MEG50'
+const GA_DISABLED = process.env.NEXT_PUBLIC_DISABLE_GA === '1'
+const gaInlineBootstrap =
+  !GA_DISABLED && GA_ID
+    ? `window.__mbctGaInline=!0;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.__mbctGaScheduled=!0;gtag("js",new Date());gtag("config",${JSON.stringify(GA_ID)},{send_page_view:!1,cookie_flags:"SameSite=None;Secure",transport_type:"beacon"});(function(){var s=document.createElement("script");s.async=!0;s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(${JSON.stringify(GA_ID)});document.head.appendChild(s)})();`
+    : ''
+
 export default function RootDocument({ children, lang = 'zh-CN' }: { children: React.ReactNode; lang?: string }) {
   const organizationJsonLd = {
     '@context': 'https://schema.org',
@@ -92,6 +99,14 @@ export default function RootDocument({ children, lang = 'zh-CN' }: { children: R
 
   return (
     <html lang={lang} suppressHydrationWarning data-scroll-behavior="smooth">
+      <head>
+        {gaInlineBootstrap ? (
+          <script
+            data-mbct-ga="inline-bootstrap"
+            dangerouslySetInnerHTML={{ __html: gaInlineBootstrap }}
+          />
+        ) : null}
+      </head>
       <body className="font-sans antialiased">
         <script
           id="organization-json-ld"

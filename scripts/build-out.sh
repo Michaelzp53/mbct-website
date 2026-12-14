@@ -5,6 +5,7 @@
 # moves that directory aside and puts it back even if the build fails.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python3 scripts/verify-website-publish-gate.py --repo-changed
 hold="$(mktemp -d)"
 restore_held() {
   if [ -d "$hold/api" ] && [ ! -d src/app/api ]; then
