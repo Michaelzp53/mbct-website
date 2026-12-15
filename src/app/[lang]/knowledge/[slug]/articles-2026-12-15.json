@@ -1,0 +1,226 @@
+{
+  "hotel-operating-diagnosis-service-scope-2026-12-15": {
+    "id": 2026121501,
+    "h1": "存量酒店经营诊断服务清单：大盘回暖时如何排查经营落差？",
+    "title": "存量酒店经营诊断服务清单：大盘回暖时如何排查经营落差？",
+    "titleEn": "Existing Hotel Operating Diagnosis Service Scope: How to Investigate a Performance Gap as the Market Recovers?",
+    "description": "存量酒店经营诊断服务清单，说明适用对象、经营诊断七问、初筛边界与资料核验方式。",
+    "descriptionEn": "A scope guide for operating hotel diagnosis, covering suitable properties, seven review questions, screening boundaries and evidence checks.",
+    "seoDescription": "存量酒店经营诊断服务清单：拆解适用对象、经营诊断七问、初筛边界与资料核验方式，帮助业主有序排查单店经营落差。",
+    "seoDescriptionEn": "Operating hotel diagnosis service scope covering suitable properties, seven review questions, screening boundaries and evidence verification steps.",
+    "documentTitle": "存量酒店经营诊断服务清单：大盘回暖时如何排查经营落差？｜迈创兄弟 C&T",
+    "documentTitleEn": "Existing Hotel Operating Diagnosis Service Scope: How to Investigate a Performance Gap as the Market Recovers?",
+    "keywords": [
+      "酒店经营诊断",
+      "存量酒店",
+      "经营诊断七问"
+    ],
+    "keywordsEn": [
+      "hotel operating diagnosis",
+      "existing hotel",
+      "operating diagnosis seven questions"
+    ],
+    "author": "MBCT（MarvelBros C&T）",
+    "date": "2026-12-15",
+    "readTime": "12分钟",
+    "tag": "服务清单",
+    "primaryKeyword": "酒店经营诊断",
+    "primaryKeywordEn": "Hotel operating diagnosis",
+    "sector": "hotel-diagnosis",
+    "cluster": "operating-diagnosis",
+    "budget": 2553,
+    "answer": "面向存量在营酒店，按客源、产品、渠道、营收、成本、执行与预算七问整理经营资料和待核重点。",
+    "answerEn": "For operating hotels, the seven questions organize records and open checks across guests, product, channels, revenue, costs, execution and budget.",
+    "faq": [
+      {
+        "question": "存量酒店经营诊断初筛包含哪些内容？",
+        "answer": "围绕经营诊断七问梳理业主提供的经营资料、识别证据缺口并列出可行的下一步核验方向，不含审计或业绩结果承诺。",
+        "questionEn": "What does an initial operating diagnosis cover?",
+        "answerEn": "It organizes the seven review questions, records provided by the owner, evidence gaps and possible next checks. It is not an audit or a promise of results."
+      },
+      {
+        "question": "哪些存量酒店适合先做经营诊断初筛？",
+        "answer": "已经营业、具备近期可比经营资料，且业主或管理者能明确待核问题并配合核实记录的存量酒店。",
+        "questionEn": "Which hotels are suitable for an initial review?",
+        "answerEn": "Operating hotels with comparable recent records and an owner or manager able to clarify the issue and verify the information."
+      },
+      {
+        "question": "免费经营诊断七问初筛是否包含现场查勘或财务审计？",
+        "answer": "不包含。现场查勘、财务审计、估值、法律意见及实施落地均须另行界定工作范围并取得书面授权。",
+        "questionEn": "Does the free screening include a site inspection or financial audit?",
+        "answerEn": "No. Site inspection, audit, valuation, legal advice and implementation require separately defined scope and authorization."
+      }
+    ],
+    "toolTable": {
+      "columns": [
+        "诊断问题",
+        "建议核对的资料",
+        "初筛边界",
+        "下一步核验动作"
+      ],
+      "rows": [
+        [
+          "市场与客源",
+          "分渠道预订、客源地、入住目的与取消记录",
+          "先确认分类规则和统计期间一致",
+          "按统一口径复核主要客源构成与取消波动"
+        ],
+        [
+          "产品与定价",
+          "房型、可售房量、成交价、折扣与预订节奏",
+          "不以短期样本断言长期愿付价格",
+          "拆分标价、成交价、权益与促销增量成本"
+        ],
+        [
+          "渠道与获客",
+          "结算收入、佣金、营销与支付费用",
+          "说明渠道归属并单列未归因部分",
+          "统一预订、入住、取消与结算周期核算净贡献"
+        ],
+        [
+          "营收结构",
+          "各业务收入、直接成本和分摊方法",
+          "区分新增需求与业务迁移",
+          "核对部门分摊稳定性并剔除一次性与内部结算项"
+        ],
+        [
+          "人工与运营成本",
+          "排班、工时、外包、服务量和异常背景",
+          "不以人数变化直接归因为经营问题",
+          "将工时与服务量放同一时间轴比对并标注淡旺季背景"
+        ],
+        [
+          "服务与执行",
+          "投诉、返工、响应时间及流程记录",
+          "明确样本范围，不以个案代表整体",
+          "梳理跨部门交接节点并核查责任人与复盘记录"
+        ],
+        [
+          "预算与目标",
+          "预算版本、预测、实际结果和审批权限",
+          "区分假设变化与执行偏差",
+          "补齐预算假设基线并明确重测触发条件与审批边界"
+        ]
+      ],
+      "columnsEn": [
+        "Review question",
+        "Records to check",
+        "Screening boundary",
+        "Next verification step"
+      ],
+      "rowsEn": [
+        [
+          "Market and guests",
+          "Bookings by channel, guest origin, trip purpose and cancellations",
+          "Confirm definitions and periods are comparable",
+          "Verify key segment mix and cancellation shifts under consistent definitions"
+        ],
+        [
+          "Product and pricing",
+          "Room types, sellable inventory, realized rates, discounts and booking pace",
+          "Do not infer long-term willingness to pay from a short sample",
+          "Separate displayed rates, realized rates, package benefits and promotional costs"
+        ],
+        [
+          "Channels and acquisition",
+          "Settlement revenue, commissions, marketing and payment costs",
+          "Document attribution and separate unattributed activity",
+          "Align booking, stay, cancellation and settlement periods to measure net contribution"
+        ],
+        [
+          "Revenue mix",
+          "Business revenue, direct costs and allocation methods",
+          "Separate incremental demand from shifted demand",
+          "Check allocation consistency and exclude one-off or internal items"
+        ],
+        [
+          "Labor and operating costs",
+          "Schedules, hours, outsourcing, service volume and exceptions",
+          "Do not attribute operating issues to headcount alone",
+          "Compare hours against service volume on one timeline and note seasonal exceptions"
+        ],
+        [
+          "Service and execution",
+          "Complaints, rework, response times and process records",
+          "Define the sample; do not generalize from isolated cases",
+          "Map cross-department handoffs and verify owners and review logs"
+        ],
+        [
+          "Budget and goals",
+          "Budget versions, forecasts, actuals and approval authority",
+          "Separate changed assumptions from execution variance",
+          "Establish the assumption baseline and clarify reforecast triggers and approval limits"
+        ]
+      ]
+    },
+    "internalLinks": [
+      {
+        "role": "stage",
+        "label": "经营诊断与改善优先级",
+        "url": "/zh/hotel-operation-improvement#operating-diagnosis",
+        "labelEn": "Operating diagnosis and improvement priorities"
+      },
+      {
+        "role": "service",
+        "label": "酒店经营改善服务",
+        "url": "/zh/services",
+        "labelEn": "Hotel operating improvement services"
+      },
+      {
+        "role": "case",
+        "label": "酒店加盟品牌的持续价值判断",
+        "url": "/zh/knowledge/how-to-choose-hotel-franchise-brand-long-term-value-2026-07-25",
+        "labelEn": "Assessing the ongoing value of a hotel franchise brand"
+      },
+      {
+        "role": "cluster",
+        "label": "从 RevPAR 到 GOPPAR：酒店精益经营管理的三张利润流失体检表",
+        "url": "/zh/knowledge/hotel-gop-par-diagnostic-sheets-2026-12-10",
+        "labelEn": "From RevPAR to GOPPAR: Three Profit-Leakage Diagnostic Sheets for Lean Hotel Operations Management"
+      }
+    ],
+    "content": [
+      "存量酒店经营诊断服务清单：大盘回暖时如何排查经营落差？",
+      "市场数据只能说明一段时间内的行业表现，不能替单家酒店解释经营结果。业主看到市场回暖而自己的营收、利润或现金流没有改善，第一步不是立刻换牌、装修或削减人员，而是把“落差”拆成可以核对的问题：比较对象是否相同，客源结构发生了什么变化，价格和渠道带来多少净收入，成本增长又由哪些经营动作造成。经营诊断的价值，在于帮助业主有序提出问题、核对资料和决定下一步；它不能仅凭一个行业数字替代现场调查，也不能预先承诺经营结果。",
+      "哪些存量门店适合先做诊断？适合已经营业、有可供比较的近期经营资料，并且业主或管理者愿意围绕明确问题复盘的酒店。例如，实际收入偏离预算、主要客源发生变化、价格调整后出租表现没有按预期变化、人工费用与业务量变化不同步，或经营会议反复讨论同一问题却缺少一致口径。规模大小不是唯一条件，资料是否能按月份和业务类别整理、决策者是否能参与核实，更直接影响初筛能否形成有用的下一步。",
+      "市场背景是诊断的参照物，不是诊断结论。行业或区域数据可能来自不同样本、时间段、酒店类型和统计定义，不能把大盘平均直接套到某家酒店。即使市场指标改善，特定门店也可能因客源构成、营业天数、装修停房、渠道成本或产品定位而表现不同。反过来，单店暂时改善也不能单独证明某项投入有效。诊断时要先列出数据来源和统计口径，再确定哪些指标可以比较；来源不明、期间不一致或定义不一致的数据，应标记待核，不用于因果判断。",
+      "第一问是市场与客源：门店真正竞争的需求来自哪里，主要客源的预订提前期、入住目的、停留时长和价格敏感度是否变化？需要核对的资料可以包括分渠道预订、客源地、协议客户、周中周末差异和取消情况。不要只看一个总入住率，因为相同的入住率可能由不同客源组合形成，带来不同的价格、佣金和服务成本。若客源分类在不同月份发生变化，应先确认分类规则是否一致，再解释趋势。",
+      "第二问是产品与定价：房型、可售房量、服务承诺和主要客群是否匹配？不同日期和房型的价格变化与预订节奏是否有记录？检查价格时，应把标价、成交价、折扣、套餐权益、税费和取消条件分开看，并确认促销带来的收入有没有被额外成本抵消。没有足够需求样本时，不能仅凭几天的价格结果判断市场愿付价格；一次临时提价或降价，也不足以证明长期策略成立。",
+      "第三问是渠道与获客：每个渠道带来多少可确认的净收入，扣除佣金、营销费用、支付费用、会员权益和运营工作量后，渠道贡献是否仍符合门店目标？渠道间可能存在归因重叠，直接预订也可能使用了付费推广或会员优惠，因此不能把“直订占比”直接当作低成本或高利润的证明。诊断时要统一预订、入住、取消和结算的统计周期，说明渠道归属规则，并把未能归因的部分单列。",
+      "第四问是营收结构：客房、餐饮、会议、零售或其他业务各自承担什么功能，收入变化是否伴随相应的直接成本和人力投入？收入增加不等于利润同比增加。复盘需要区分已实现收入、优惠折让、退款、内部结算和一次性项目，并检查部门间分摊方法是否稳定。对于新业务或产品试点，应把新增需求与原有业务迁移分开观察；若只是客人把消费从一个部门移到另一个部门，不能把全部收入都算成新增收益。",
+      "第五问是人工与运营成本：排班、工时、外包、加班和服务量是否能放在同一时间轴上比较？成本变化应拆成价格、人数、工时、服务标准和工作量等可观察因素，而不是先从人数下结论。也要记录淡旺季、岗位空缺、临时活动和维修停房等背景，避免把短期异常当成长期规律。诊断不替代劳动、财务或安全合规审查；发现需要专业审查的问题，应转交相应专业人员。",
+      "第六问是服务与执行：投诉、评价、返工、响应时长和员工反馈是否显示出重复发生的流程问题？服务质量指标需要明确记录范围、样本和处理方式，不能挑选个别评价代表全部客人。业主可以核查关键流程是否有负责人、完成记录和复盘机制，但单次访谈不能证明执行质量已经稳定。若问题集中在跨部门交接，应把流程和责任节点画清楚，再判断需要培训、排班调整、系统改进还是管理决策。",
+      "第七问是预算与经营目标：年度预算的假设、滚动预测、实际结果和调整权限是否能互相对照？哪些偏差需要管理者解释，哪些变化触发重新预测，谁可以批准价格、促销和额外支出？预算不是单纯的目标数字，还应写明客源、价格、可售房量和成本假设。若原始假设已经变化，先区分预测失准与执行偏差，再决定纠正动作。没有预算基线或版本记录时，先补齐口径比直接追责更有用。",
+      "七问完成后，建议把每个发现分成三类：已经有资料支持的事实、需要补资料才能判断的问题、目前只能作为假设的解释。每项问题记录对应期间、资料负责人、口径和下一步核验动作。随后由业主与经营管理者共同确定优先级，优先处理影响决策且能较快核实的事项。不要把一份初筛清单包装成完整审计，也不要把相关变化写成已经证实的因果关系。诊断之后是否投入资金、改变品牌或调整经营模式，仍须结合预算、合同、现场条件和业主授权另行评估。",
+      "免费经营诊断七问适合作为初筛入口。业主可先说明门店类型、希望解决的问题、可比较的经营期间，以及目前能够提供的关键资料；涉及客户、员工或经营敏感信息时，应先确认安全的提交方式和使用范围。初筛可帮助整理待核重点与资料缺口，不含现场查勘、财务审计、估值、法律意见或实施承诺。若后续需要更深入的工作，应先明确范围、交付物、责任人、时间安排、费用和数据保护要求，再决定是否开展。",
+      "谁参与核验也应在开始前说清。业主或授权代表负责确认目标、范围和可用资料；酒店管理者解释日常流程并指出记录限制；财务人员核对收入、成本及预算口径；需要专业意见的事项交给相应专业人员。咨询方可以协助整理问题、提出核验路径和汇总发现，但资料真实性仍需由资料提供方确认，重大经营决定也由业主或其授权决策者作出。这样分清责任，能减少把建议误当成审批或把未经验证的假设写成结论。",
+      "判断一家门店是否需要更深的经营复盘，不必从宏大口号开始。先把七个问题逐项放到可核对的资料上：客源、产品、渠道、营收、成本、执行和预算。能由资料回答的先核实，暂时回答不了的标注缺口；只有在口径一致、限制明确之后，才讨论可能的原因和行动。这样的顺序不保证某个经营指标一定上升，却能帮助业主减少凭印象决策，并把咨询对话落到具体问题、证据和下一步责任上。"
+    ],
+    "contentEn": [
+      "Existing Hotel Operating Diagnosis Service Scope: How to Investigate a Performance Gap as the Market Recovers?",
+      "Market data describes industry performance over a period; it does not explain the result of an individual hotel. When an owner sees the market recovering while the property’s revenue, profit or cash flow does not improve, the first move is not immediately to rebrand, renovate or cut staff. Break the gap into questions that can be checked: whether the comparison is like for like, how the guest mix has changed, how much net revenue pricing and channels produced, and which operating actions drove cost growth. Diagnosis helps owners raise questions in order, verify records and decide what to do next. One industry figure cannot replace a site review or promise an operating result.",
+      "Which operating hotels are suitable for an initial diagnosis? A property should be open, have recent operating records that can be compared, and have an owner or manager willing to review a clear question. Examples include actual revenue diverging from budget, a shift in key demand segments, booking performance failing to match expectations after a price change, labor expense moving differently from workload, or recurring management discussions without consistent definitions. Size is not the only factor. Whether records can be organized by month and business category, and whether decision makers can help verify them, has a more direct effect on whether the initial review can produce a useful next step.",
+      "Market context is a reference point, not a diagnosis. Industry or regional data may differ by sample, time period, hotel type and statistical definition; an aggregate average cannot simply be applied to one property. Even when market indicators improve, an individual hotel may perform differently because of guest mix, operating days, rooms out of order, channel costs or product positioning. Conversely, a temporary improvement at one property does not by itself prove that an investment worked. First record each data source and definition, then decide which indicators are comparable. Data with unclear sources, mismatched periods or definitions should be marked for verification and not used to claim causation.",
+      "The first question concerns market and guest mix: where does the property’s demand come from, and have lead times, trip purposes, length of stay or price sensitivity changed among key segments? Records to check may include bookings by channel, guest origin, corporate accounts, weekday and weekend differences, and cancellations. Do not rely on total occupancy alone. The same occupancy can result from different guest mixes, with different rates, commissions and service costs. If guest categories changed across months, confirm that classification rules stayed consistent before interpreting a trend.",
+      "The second question concerns product and pricing: do room types, sellable inventory and service promises fit the main guest segments? Are price changes by date and room type recorded alongside booking pace? Separate displayed rates, realized rates, discounts, package benefits, taxes and cancellation terms. Check whether extra costs offset revenue from a promotion. With too little demand evidence, a few days of pricing results cannot establish what the market will pay; one temporary increase or reduction does not prove a long-term strategy.",
+      "The third question concerns channels and acquisition: how much verifiable net revenue does each channel bring after commissions, marketing, payment costs, member benefits and operating workload? Attribution may overlap, and direct bookings may still use paid promotion or member discounts, so a higher direct-booking share alone does not prove lower cost or higher profit. Use consistent periods for bookings, stays, cancellations and settlement; document channel attribution rules and list unattributed activity separately.",
+      "The fourth question concerns revenue mix: what role do rooms, food and beverage, meetings, retail or other businesses play, and are changes in revenue accompanied by the relevant direct costs and labor? Higher revenue does not mean profit rose by the same amount. Separate realized revenue, discounts, refunds, internal settlements and one-off items, and check whether departmental allocation methods stayed stable. For a new business or pilot, distinguish incremental demand from shifted demand. If guests merely move spending from one department to another, the full revenue cannot be counted as new value.",
+      "The fifth question concerns labor and operating costs: can schedules, hours, outsourcing, overtime and service volume be compared on the same timeline? Break cost changes into observable factors such as rates, headcount, hours, service standards and workload instead of beginning with a conclusion about staffing levels. Record seasonality, vacancies, temporary events and rooms out of order to avoid treating short-term exceptions as lasting patterns. Diagnosis does not replace labor, financial or safety compliance review; matters requiring professional review should go to the relevant specialists.",
+      "The sixth question concerns service and execution: do complaints, reviews, rework, response times and employee feedback point to recurring process problems? Service indicators need a defined scope, sample and handling method; isolated comments cannot represent all guests. Owners can check whether key processes have an accountable owner, completion records and a review mechanism, but one interview cannot prove execution is consistent. If issues cluster around handoffs between departments, map the process and responsibility points before deciding whether training, scheduling, systems or management decisions are needed.",
+      "The seventh question concerns budget and operating goals: can budget assumptions, rolling forecasts, actual results and approval authority be compared? Which variances require an explanation, what changes trigger a new forecast, and who may approve prices, promotions and extra spending? A budget is more than a target; it should state assumptions about guests, rates, sellable inventory and costs. If the original assumptions have changed, distinguish forecast error from execution variance before choosing corrective action. When there is no baseline or version history, clarifying definitions is more useful than assigning blame immediately.",
+      "After the seven questions, classify each finding as a fact supported by records, a question that needs more evidence, or an explanation that remains a hypothesis. Record the period, data owner, definition and next verification step for each item. The owner and operating manager can then set priorities, starting with issues that affect a decision and can be checked promptly. Do not present an initial checklist as a full audit or describe related changes as proven causes. Any decision to invest, change brands or alter the operating model requires a separate review of budget, contracts, site conditions and owner authority.",
+      "The free Operating Diagnosis Seven Questions is an initial screening step. Owners can describe the property type, the issue they want to address, the operating period available for comparison and the key records currently on hand. For customer, employee or commercially sensitive information, first confirm a secure submission method and the permitted use. The initial screen can organize questions and evidence gaps; it does not include a site inspection, financial audit, valuation, legal opinion or implementation commitment. Before deeper work begins, define its scope, deliverables, responsible parties, schedule, fees and data protection requirements.",
+      "Agree on verification roles before work begins. The owner or authorized representative confirms the objective, scope and available records; hotel managers explain daily processes and record limitations; finance staff check revenue, cost and budget definitions; and matters requiring specialist advice go to the relevant professionals. An adviser can organize questions, suggest verification steps and summarize findings, while the source of each record remains responsible for confirming its accuracy. Material operating decisions remain with the owner or an authorized decision maker. Clear responsibilities reduce the risk of treating advice as approval or writing an unverified assumption as a conclusion.",
+      "An owner does not need a broad slogan to decide whether a deeper operating review is needed. Put the seven questions against records that can be checked: guests, product, channels, revenue, costs, execution and budget. Verify what the records can answer and mark what remains unknown. Only after definitions and limitations are clear should the parties discuss possible causes and actions. This sequence cannot guarantee that a metric will rise, but it can reduce impression-based decisions and keep an advisory discussion focused on specific questions, evidence and accountable next steps."
+    ],
+    "gateMeta": {
+      "topicApproval": "approved by chair on 2026-12-15",
+      "publicationApproval": "pending separate chair approval",
+      "bilingualParagraphCount": 15,
+      "zhCharacterCountExcludingWhitespace": 2553,
+      "primaryKeyword": "酒店经营诊断",
+      "zeroMarkdownCheck": "passed by raw-token scan",
+      "bannedTermsCheck": "passed by exact banned-term scan"
+    }
+  }
+}
