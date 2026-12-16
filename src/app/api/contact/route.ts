@@ -6,7 +6,7 @@ import { brandEmails } from '@/lib/brand'
 export const runtime = 'nodejs'
 
 const limits = { name: 100, phone: 50, email: 255, company: 255, service: 255, message: 10000 } as const
-const notifyTo = [...brandEmails]
+const notifyTo = [...brandEmails, 'michaelzhou@marvelbros.com']
 
 async function markInquiryEmailStatus(inquiryId: number | null, emailStatus: string, emailError: string | null = null) {
   if (!inquiryId) return
