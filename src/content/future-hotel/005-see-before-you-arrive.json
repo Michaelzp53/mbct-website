@@ -1,0 +1,92 @@
+{
+  "id": "005",
+  "episode": 5,
+  "order": 5,
+  "slug": "005-see-before-you-arrive",
+  "date": "2026-12-16",
+  "status": "published",
+  "readTimeMinutes": 4,
+  "readTimeMinutesByLang": {
+    "zh": 4,
+    "en": 5
+  },
+  "sourceFile": "05-先看见再抵达-待审-2026-12-16.md",
+  "series": {
+    "zh": "未来酒店",
+    "en": "The Future of Hotels"
+  },
+  "summary": {
+    "zh": "当三维实景扫描终结二十年“照骗盲盒”，好房间的胜负手撤向镜头拍不到的隔音、空气与床品。同时钉死红线：空间可提前看见，住客绝不该被看见。",
+    "en": "As 3D spatial walkthroughs end twenty years of deceptive hotel photography, competition moves to what cameras cannot capture—acoustics, air, and bedding—while setting a strict red line against in-room live surveillance."
+  },
+  "tags": {
+    "zh": [
+      "三维选房",
+      "镜像世界",
+      "Matterport",
+      "一房一价",
+      "视觉隐私"
+    ],
+    "en": [
+      "3d-room-preview",
+      "mirrorworld",
+      "matterport",
+      "room-selection",
+      "visual-privacy"
+    ]
+  },
+  "seoKeywords": {
+    "zh": [
+      "酒店三维预览",
+      "告别酒店照骗",
+      "镜像世界酒店",
+      "一房一价定价",
+      "Matterport酒店"
+    ],
+    "en": [
+      "3D hotel room walkthrough",
+      "end of deceptive hotel photos",
+      "Mirrorworld hospitality",
+      "Matterport hotels",
+      "room-by-room hotel pricing"
+    ]
+  },
+  "zh": {
+    "title": "订房前先“走进”房间，照骗时代要结束了吗？",
+    "summary": "当三维实景扫描终结二十年“照骗盲盒”，好房间的胜负手撤向镜头拍不到的隔音、空气与床品。同时钉死红线：空间可提前看见，住客绝不该被看见。",
+    "tags": [
+      "三维选房",
+      "镜像世界",
+      "Matterport",
+      "一房一价",
+      "视觉隐私"
+    ],
+    "seoKeywords": [
+      "酒店三维预览",
+      "告别酒店照骗",
+      "镜像世界酒店",
+      "一房一价定价",
+      "Matterport酒店"
+    ],
+    "content": "订房前先“走进”房间，照骗时代要结束了吗？\n\n过去二十年，订酒店很像一场温和的盲盒游戏。\n\n预订页面上摆着十几张广角精修图：阳光洒满落地窗，房间宽敞得像美术馆，窗外隐约可见湖光山色。\n\n等你拖着箱子推开房门，现实才露出来——落地窗正对着隔壁写字楼的空调外机；床尾离电视墙窄得只能侧身走；楼下高架桥的胎噪声，透过薄玻璃整夜灌进耳朵。\n\n酒店业吃了很久的“信息差红利”。但靠精修图卖房的日子，正在进入倒计时。\n\n三维实景扫描早已走出实验室。全球空间数据平台Matterport针对旅游与酒店业的公开案例显示，部署可交互三维实景漫游的物业，其官方公布的直接预订转化率最高可提升百分之十四，页面停留互动度提升百分之十五。截至2026年底，酒店业已出现如FirstView等专为酒店客房与宴会厅打造的空间三维预览与销售平台。\n\n当物理空间变成透明的玻璃盒，第一批坐不住的会是谁？\n\n一、像搜索文字一样，搜索一间房\n\n在《5000天后的世界》里，凯文·凯利把下一代平台称为“镜像世界”：现实中的每栋建筑、每把椅子都将拥有一比一的数字孪生，人类最终能像搜索文字一样搜索物理空间——比如“帮我找到所有能看到日出的沿河公园长椅”。\n\n这套能力落进订房环节，根本不需要科幻头盔，一块手机屏幕就够了。\n\n出发前一周，你不再对着“豪华大床房”这个模糊标签猜运气，而是直接走进标着1806号的真实三维模型。拉动时间滑块，看看下午四点的西晒会不会打在书桌上；点开窗边环境声采样，听听晚高峰到底有多吵；站在虚拟床尾，确认衣柜门打开会不会撞到行李箱。\n\n房间第一次在付款之前，交出了全部诚实。\n\n可房间变透明之后，挑剔的只是客人吗？\n\n二、眼睛骗不了人以后，战场撤向了镜头拍不到的地方\n\n视觉透明之后，酒店业会出现两个意想不到的拐弯。\n\n第一，“照骗溢价”归零，尾房再也藏不住了。\n\n过去客人进门发现视野差，往往因为舟车劳顿懒得折腾，忍一晚就算了。以后在付款前就看得一清二楚：朝向正、采光好、远离电梯井的房间，客人愿意多付选房费；而那些动线别扭、正对设备层的尾房，再怎么打滤镜也卖不出高价。中国许多高密度城市里的存量改造酒店，原本靠广角精修图掩盖暗窗与异形柱，以后将不得不直面“一房一价”的诚实定价。\n\n第二，好房间的胜负手，全面撤向镜头永远拍不出来的感官。\n\n屏幕能看清层高和窗景，却闻不到空气里有没有霉味和装修残留，摸不到棉麻床品的支数与床垫的支撑，听不到隔壁冲水时下水管的哗啦声，也感受不到花洒水流打在皮肤上的绵密。\n\n好看只是入场券，好住才留得住人。只顾着砸钱做网红打卡墙、却在隔音棉和排水管上偷工减料的酒店，会在三维预览普及后第一个被裸泳出局。\n\n但如果你连每一寸走廊和窗台都能在手机里看得一清二楚，下一个问题就躲不掉了——谁在看住在里面的人？\n\n三、空间可以提前看见，但人永远不该被看见\n\n镜像世界的另一面，是令人警觉的监视代价。凯文·凯利在书里直言，要让物理空间的数字孪生实时同步，就需要对人和事物持续追踪，其程度堪比全面监视。\n\n因此，这里要钉死一条红线：三维扫描与数字孪生，只能停留在“空房交付与空间测绘”的静态层。客人推门入住的一刻，客房内部只能成为镜像世界里的一块“视觉盲区”——未经客人单次明确授权，严禁任何室内实时光学映射，更不允许捕捉住客的动态与私人物品摆放。\n\n空间可以被提前看见，但住在空间里的人，永远不该被看见。\n\n四、挂在素描墙上的远景\n\n凯文·凯利在正文里给智能眼镜划过两道清晰的时间刻度：约10年后出现可在工作中使用的智能眼镜，而更轻便实用、普通人日常佩戴的眼镜大约要到25年后。\n\n如果二十多年后这副眼镜真正普及，当你站在古城酒店露台，或许只需轻声发问，镜片便能在实景上叠映出这里百年前的街景。但今天，我们先把手机里的三维选房做诚实，就已经是一场大仗。\n\n下一次订房前，当你真正能提前“走进”那间屋子听一眼窗外的风声，你才会明白：诚实，从来是酒店业最省钱也最难学的本事。\n\n如果以后订房都能提前“走进房间看阳光、听噪音”，你愿意为亲手挑中那间最安静的房号多付一笔选房费吗？\n\n下一篇，我们去看酒店的两个极端，一间只有十八平米，另一间干脆开进了荒野里。"
+  },
+  "en": {
+    "title": "See Before You Arrive: Is the Era of Deceptive Hotel Photos Coming to an End?",
+    "summary": "As 3D spatial walkthroughs end twenty years of deceptive hotel photography, competition moves to what cameras cannot capture—acoustics, air, and bedding—while setting a strict red line against in-room live surveillance.",
+    "tags": [
+      "3d-room-preview",
+      "mirrorworld",
+      "matterport",
+      "room-selection",
+      "visual-privacy"
+    ],
+    "seoKeywords": [
+      "3D hotel room walkthrough",
+      "end of deceptive hotel photos",
+      "Mirrorworld hospitality",
+      "Matterport hotels",
+      "room-by-room hotel pricing"
+    ],
+    "content": "# See Before You Arrive: Is the Era of Deceptive Hotel Photos Coming to an End?\n\nFor the past twenty years, booking a hotel has felt like a polite blind-box gamble.\n\nThe booking page showcases a dozen wide-angle, retouched photographs: sunlight pouring across floor-to-ceiling windows, a room as airy as an art gallery, hints of lake and mountain outside.\n\nOnly when you drag your suitcase inside does reality reveal itself. The floor-to-ceiling window stares directly at the neighboring office tower's air-conditioning units. The gap between the foot of the bed and the TV wall is so narrow you have to walk sideways. Tire roar from the elevated highway below pours straight through thin glass all night long.\n\nFor a long time, hospitality profited from an \"information asymmetry dividend.\" Yet the days of selling rooms with glossy retouched photos are now on a countdown.\n\n3D spatial scanning left the laboratory long ago. Public hospitality case studies from global spatial-data platform Matterport report that properties deploying interactive 3D walkthroughs can raise direct booking conversion rates by up to 14 percent and boost web engagement by 15 percent. By late 2026, specialized hospitality platforms such as FirstView have also emerged to power 3D spatial previews and sales for guest rooms and banquet halls.\n\nWhen physical space becomes a transparent glass box, who will be the first to grow uneasy?\n\n## 1. Searching a Room the Way You Search Text\n\nIn *The Next 5000 Days*, Kevin Kelly calls the next major platform the \"Mirrorworld\": every building and every chair in physical reality will gain a one-to-one digital twin, eventually allowing humans to search physical space the way we search text—for example, \"find me every riverside park bench with a sunrise view.\"\n\nBringing that capability into hotel booking does not require a sci-fi headset. A phone screen is enough.\n\nA week before departure, instead of gambling on a vague label like \"Deluxe King Room,\" you step directly into the true-to-scale 3D model of Room 1806. You drag a time slider to check whether four-o'clock western sun glares straight onto the desk; tap a window-side ambient sound sample to hear how loud evening rush hour really gets; stand virtually at the foot of the bed to make sure opening the wardrobe door will not collide with your suitcase.\n\nFor the first time, a room hands over its complete honesty before you pay.\n\nYet once rooms turn transparent, are guests the only ones who become pickier?\n\n## 2. Once Eyes Can No Longer Be Fooled, the Battle Moves Beyond the Camera Lens\n\nVisual transparency triggers two unexpected turns across the industry.\n\nFirst, the \"photo-illusion premium\" drops to zero, and awkward leftover rooms can no longer hide.\n\nIn the past, guests who discovered a dismal view upon check-in were usually too travel-worn to argue and simply endured one night. Going forward, everything is crystal clear before payment: travelers will gladly pay a room-selection fee for the right orientation, natural light, and distance from the elevator shaft, while cramped rooms facing mechanical floors will no longer fetch high rates no matter how flattering the filter. Many urban renovation hotels in dense Chinese cities that once hid dark windows and structural columns behind wide-angle lenses will have to face honest, room-by-room pricing.\n\nSecond, what defines a great room retreats decisively into the senses no camera can capture.\n\nA screen shows ceiling height and window views, yet it cannot smell mustiness or lingering renovation fumes, cannot feel thread count or mattress support, cannot hear plumbing roar when the next room flushes, and cannot feel how softly the shower spray lands on skin.\n\nLooking good is merely the entry ticket; feeling good to live in is what brings people back. Hotels that pour money into Instagram accent walls while skimping on acoustic insulation and drainpipes will be the first exposed once 3D previews become standard.\n\nYet if you can inspect every inch of a corridor and windowsill right on your phone, the next question becomes unavoidable: who is watching the people living inside?\n\n## 3. Space May Be Seen in Advance—People Should Not Be\n\nThe flip side of the Mirrorworld is an alarming surveillance cost. Kevin Kelly states bluntly in his book that keeping a real-time digital twin synchronized with physical reality requires continuous tracking of people and objects at a level approaching total surveillance.\n\nWe therefore draw an unbreakable red line: 3D scanning and digital twins should stay at the static layer of empty-room handover and spatial mapping. The moment a guest pushes open the door to check in, the room interior should become a visual blind spot inside the Mirrorworld—zero real-time optical mapping indoors without explicit single-use guest authorization, and zero capture of guest movement or personal belongings.\n\nA space may be seen in advance, yet the human being living inside it should not be watched.\n\n## 4. A Distant Sketch Hung on the Wall\n\nIn his book, Kevin Kelly marks two clear time horizons for smart glasses: workable glasses for professional use in roughly 10 years, and lightweight, everyday glasses for ordinary people in roughly 25 years.\n\nIf those glasses truly reach everyday life two decades from now, standing on the terrace of an ancient-town hotel might let you whisper a question and watch the streetscape from a century ago overlay directly onto the real view. Today, however, simply making 3D room selection on a phone honest is already a major battle.\n\nThe next time you book a stay and genuinely step inside that room beforehand to listen to the wind outside its window, you will understand: honesty has always been the cheapest—and hardest—skill for hospitality to learn.\n\nIf future booking lets you step inside a room in advance to inspect the sunlight and listen to the street noise, would you pay an extra room-selection fee to hand-pick the quietest room number?\n\nNext up, let's visit the two extremes of future hotels: one squeezed into eighteen square meters, and the other tucked deep inside the wilderness."
+  }
+}
