@@ -4,6 +4,7 @@ import { plainArticleText } from '@/lib/article-labels'
 // Existing article URLs omitted from the manually maintained hub index.
 // Read their original metadata and text; do not duplicate or rewrite their bodies.
 export const supplementalKnowledgeSlugs = [
+  'hotel-ota-dependence-ai-direct-booking-case-2026-12-22',
   'hotel-labor-cost-reduction-four-step-method-2026-12-19',
   'legacy-hotel-renovate-reposition-or-exit-2026-12-17',
   'hotel-operating-diagnosis-service-scope-2026-12-15',
