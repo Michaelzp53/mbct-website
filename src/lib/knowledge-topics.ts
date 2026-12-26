@@ -74,6 +74,7 @@ export function getPrimaryTopic(article: KnowledgeLike): PrimaryTopic {
   if (title === "酒店投后治理怎么落地：交割后业主先管住哪三项权力？") return 'governance'
   if (title === "从 RevPAR 到 GOPPAR：酒店精益经营管理的三张利润流失体检表") return 'operations'
   if (title === "酒店收购底价怎么定：从验真现金流倒推买方最高出价与撤退线") return 'investment'
+  if (title === "酒店借持有型ABS退出怎么定价：金茂深圳JW万豪底价成交的三个信号") return 'investment'
   if (title === "酒店餐饮，该自营还是外包") return 'operations'
   if (title === "酒店早餐含在房价里，账应该怎么拆") return 'operations'
   if (title === "酒店宴会，这场会该不该接") return 'operations'

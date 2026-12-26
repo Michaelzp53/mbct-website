@@ -1,0 +1,151 @@
+{
+  "hotel-holding-abs-exit-three-signals-2026-12-26": {
+    "id": 2026122601,
+    "h1": "酒店借持有型ABS退出怎么定价：金茂深圳JW万豪底价成交的三个信号",
+    "title": "酒店借持有型ABS退出怎么定价：金茂深圳JW万豪底价成交的三个信号",
+    "titleEn": "Pricing Hotel Exits Through Holding-Type ABS: Three Signals from Jinmao's Shenzhen JW Marriott Sale",
+    "description": "结合中国金茂15.63亿元底价出售深圳JW万豪酒店并对接10.10亿元持有型ABS的公开公告，拆解2027年存量高端酒店资本退出的三条定价纪律。",
+    "descriptionEn": "Drawing on China Jinmao's RMB 1.563B floor-price sale of JW Marriott Shenzhen alongside a RMB 1.01B holding-type ABS, this note outlines three exit-pricing signals for upscale hotels.",
+    "seoDescription": "中国金茂以15.63亿元底价出售深圳JW万豪酒店持有公司100%股权并对接10.10亿元持有型不动产ABS。从零溢价成交、卖方自持与收益波动三方面，判断存量高端酒店如何定退出底价。",
+    "seoDescriptionEn": "China Jinmao agreed to sell 100% of the holding company for JW Marriott Shenzhen at the RMB 1.563B floor price backed by a RMB 1.01B holding-type ABS. Examine three exit-pricing disciplines.",
+    "documentTitle": "酒店借持有型ABS退出怎么定价：金茂深圳JW万豪底价成交的三个信号｜迈创兄弟 C&T",
+    "documentTitleEn": "Pricing Hotel Exits Through Holding-Type ABS: Three Signals from Jinmao's Shenzhen JW Marriott Sale",
+    "keywords": [
+      "酒店持有型ABS",
+      "存量酒店退出",
+      "酒店资产定价"
+    ],
+    "keywordsEn": [
+      "hotel holding-type ABS",
+      "hotel asset exit",
+      "hotel exit pricing"
+    ],
+    "author": "MBCT（MarvelBros C&T）",
+    "date": "2026-12-26",
+    "readTime": "11分钟",
+    "tag": "决策文库",
+    "primaryKeyword": "酒店持有型ABS",
+    "primaryKeywordEn": "Hotel holding-type ABS",
+    "sector": "hotel-investment",
+    "cluster": "investment-decision",
+    "budget": 2480,
+    "answer": "高端酒店借持有型ABS退出，买方为可核验现金流而非品牌光环付费；零溢价成交、卖方自持与运营合约清晰度决定退出能否落地。",
+    "answerEn": "When exiting an upscale hotel via a holding-type ABS, buyers pay for verifiable cash flow rather than brand prestige. Floor-price clearing, seller retention and contract clarity decide whether a deal closes.",
+    "faq": [
+      {
+        "question": "持有型不动产ABS等于公募酒店C-REIT吗？",
+        "answer": "不等于。两者在公开募集范围、流动性与信息披露要求上存在差异；持有型不动产ABS更常作为重资产酒店阶段性盘活与机构退出的现实通道。",
+        "questionEn": "Is a holding-type real estate ABS the same as a public hotel C-REIT?",
+        "answerEn": "No. They differ in investor base, liquidity and disclosure rules. A holding-type ABS typically serves as a practical institutional liquidity channel for stabilized or core hotel assets."
+      },
+      {
+        "question": "为什么深圳JW万豪会按挂牌底价零溢价成交？",
+        "answer": "公开公告显示该物业近三年税后损益波动明显（2024年1140万元、2025年-271万元、2026年前4个月559万元），且公告未披露Cap Rate与后续管理合同安排，机构定价自然趋于克制。",
+        "questionEn": "Why did JW Marriott Shenzhen clear at the listing floor price with zero premium?",
+        "answerEn": "Disclosed after-tax earnings swung noticeably across recent periods (RMB 11.40M in 2024, -RMB 2.71M in 2025, RMB 5.59M in 4M 2026), and neither Cap Rate nor future management-contract terms were disclosed."
+      },
+      {
+        "question": "业主筹备酒店资产证券化退出前要先核清哪三项资料？",
+        "answer": "一是可跨周期验证的经营现金流与真实资本开支；二是品牌管理合同、续约条款及费用结构；三是资产估值、税务成本与卖方风险共担比例。",
+        "questionEn": "Which three records should an owner verify before preparing a securitized hotel exit?",
+        "answerEn": "First, through-the-cycle operating cash flow and true capital expenditure; second, brand management agreements, renewal terms and fee structure; third, valuation, tax friction and seller risk-retention requirements."
+      }
+    ],
+    "toolTable": {
+      "columns": [
+        "核查维度",
+        "金茂深圳JW万豪公开口径",
+        "业主常见误判",
+        "退出前应补齐的核验动作"
+      ],
+      "rows": [
+        [
+          "成交对价与单房锚",
+          "底价15.63亿元成交（402间，约388.86万元/间），零溢价",
+          "按地段或品牌声望预期竞价溢价",
+          "用经核验净现金流倒推买方可接受的最高出价"
+        ],
+        [
+          "产品与风险共担",
+          "10.10亿元持有型ABS，上海金茂认购20%，其他机构80%",
+          "认为资产装入ABS即实现风险完全出表",
+          "提前核算自持份额、现金留存及流动性折价"
+        ],
+        [
+          "盈利连续性",
+          "2024年1140万、2025年-271万、2026前4月559万元（周期不等）",
+          "以单一旺季或阶段利润外推全年估值",
+          "拉通完整年度并剥离非经常性损益与大修支出"
+        ],
+        [
+          "合约与运营权",
+          "公告未披露Cap Rate及万豪品牌管理合同续约安排",
+          "交割前忽略管理合同、员工与品牌存续",
+          "在产权合同前置清单中明确管理权与切换成本"
+        ]
+      ]
+    },
+    "internalLinks": [
+      {
+        "role": "stage",
+        "label": "酒店投资决策与交易判断",
+        "url": "/zh/hotel-investment#investment-decision",
+        "labelEn": "Hotel investment decisions and transaction review"
+      },
+      {
+        "role": "cluster",
+        "label": "酒店收购底价怎么定：从验真现金流倒推买方最高出价与撤退线",
+        "url": "/zh/knowledge/hotel-acquisition-floor-price-2026-12-05",
+        "labelEn": "Setting a Hotel Acquisition Floor Price from Verified Cash Flow"
+      },
+      {
+        "role": "cluster",
+        "label": "存量酒店该轻改、重改还是止损？供给红利为何绕开部分老店",
+        "url": "/zh/knowledge/legacy-hotel-renovate-reposition-or-exit-2026-12-17",
+        "labelEn": "Legacy Hotel: Light Upgrade, Reposition or Exit?"
+      },
+      {
+        "role": "service",
+        "label": "存量酒店经营诊断服务清单",
+        "url": "/zh/knowledge/hotel-operating-diagnosis-service-scope-2026-12-15",
+        "labelEn": "Operating diagnosis service scope for existing hotels"
+      }
+    ],
+    "content": [
+      "酒店借持有型ABS退出怎么定价：金茂深圳JW万豪底价成交的三个信号",
+      "过去几年，很多重资产高端酒店业主一直在等两件事：要么等公募酒店C-REIT开闸，要么等下一位战略买家带着品牌溢价接盘。但2026-12-22晚中国金茂（00817.HK）披露的一笔交易，把存量高端酒店退出的现实定价摆上了桌面。",
+      "根据港交所须予披露交易公告，上海金茂与深圳峦茂签订产权交易合同，通过北京产权交易所公开挂牌程序，以人民币1,563,236,249.22元的挂牌底价出售金茂深投100%股权。金茂深投仅持有2009年开业的深圳JW万豪酒店，共402间客房，按股权对价折算约每间388.86万元。本次交易溢价为零，预计确认税前收益约7.3024亿元，收到全部价款后180个工作日内完成工商变更。",
+      "这笔交易真正值得业主细读的，不是“央企回款15.63亿元”的标题，而是它背后的资金结构与定价克制。买方深圳峦茂由申万宏源证券资管担任管理人，依托“申万宏源-中国金茂深圳酒店持有型不动产资产支持专项计划”承接全部股权；该ABS已发行人民币10.10亿元，其中上海金茂认购20%，其他机构认购80%。",
+      "需要首先把口径划清：股权转让对价不等于单纯物业评估估值，持有型不动产ABS也不直接等同于公募C-REIT，而且公告未披露该酒店的Cap Rate以及万豪品牌管理合同的后续续约安排。在严格尊重披露边界的前提下，这笔样本向2027年准备盘活或退出高端酒店的业主释放了三个清晰信号。",
+      "第一个信号是：机构资金认“底价”，不认“情绪溢价”。深圳JW万豪地处一线城市核心商务区，属于典型的优质重资产标的，却依然完全按照挂牌底价成交、零溢价。把镜头拉向海外市场，同样的冷静定价也在发生。2026-12-17，Host Hotels & Resorts披露与White Lodging合资布局夏洛特两家会展酒店，Host权益估值2.24亿美元、净出资1.04亿美元，按2026年预计业绩折算为10.8倍EBITDA和8.1%的Cap Rate（非并表持股比例口径）。同日，澳大利亚国家橄榄球联盟以1.15亿澳元收购271间客房的悉尼机场诺富特，折合约每间42.44万澳元。无论中美澳，2026年底的成熟买家都在回到严谨的收益倍数与单房置换成本锚点上。",
+      "第二个信号是：卖方“完全甩手出表”越来越难，风险共担正在成为ABS落地的门票。这次10.10亿元专项计划中，上海金茂自持20%，其余机构认购80%。这说明在公募退出通道仍有限的阶段，机构投资者更愿意与熟悉资产底层情况的原业主绑在一起分担波动，而不是独自接走全部经营不确定性。对民营或地方国企酒店业主而言，筹备类似结构化退出时，不能只盯着“能回笼多少账面现金”，还要提前算清自持份额占用多少流动性、收益分配顺序如何安排，以及未来3到5年的现金回流节奏。",
+      "第三个信号是：波动的净利润会让买方把折扣打在明处。公告披露的金茂深投经审计税后损益分别为：2024年盈利1140万元、2025年亏损271万元、2026年前4个月盈利559万元（统计周期不等，不能直接横向比较增速）。即便这是一座2009年开业的成熟五星级酒店，账面盈利依然会受折旧、费用与市场周期影响而剧烈摆动。当标的历史利润缺乏稳定性时，机构资金只会按保守底价出价，而不会为某个复苏年份的峰值想象买单。",
+      "更值得业主警惕的，是公告里“没写出来的部分”。截至目前，公开信息未披露该物业的资本化率，也未明确交割后的万豪管理合同、品牌授权与员工安置方案。在现实酒店交易中，一纸管理合同的期限、业主终止权、激励管理费算法以及未来几年的FF&E翻新义务，往往会直接改写买方的净现值测算。如果是筹备退出的一线业主，至少要在挂牌前把三件事理顺：过去三个完整年度的经营净现金流与真实大修开支、品牌管理或特许经营协议中的关键约束，以及资产交割后的品牌延续与人员过渡安排。",
+      "回到最初的判断问题：存量高端酒店在2027年该继续持有等待行情，还是借持有型ABS等工具主动退出？答案并不取决于市场热度，而取决于业主自身的资金成本、债务久期和物业能否稳定产出可核验的现金流。如果继续持有只能靠不断追加资本开支维持体面，而经营现金流长期跑不赢资金成本，那么接受零溢价的理性底价、换取资产负债表重获弹性，往往比空等一个高溢价接盘方更符合业主利益。",
+      "需要说明的是，本文基于公开披露公告进行商业与资本退出框架分析，不构成估值、审计、法律、税务或投资建议。具体酒店资产在筹备转让或证券化时，应结合经审计财务资料、独立评估报告、合同条款与专业顾问意见综合决策。",
+      "在把任何一座高端酒店推向交易桌面之前，不妨先问自己一句：如果剥离地段光环和品牌Logo，仅凭过去36个月可核验的经营现金流，你自己愿不愿意按底价接下剩下的20%份额？"
+    ],
+    "contentEn": [
+      "Pricing Hotel Exits Through Holding-Type ABS: Three Signals from Jinmao's Shenzhen JW Marriott Sale",
+      "For the past few years, many owners of full-service upscale hotels have waited for one of two outcomes: either the opening of public hotel C-REITs, or a strategic buyer willing to pay a brand premium. An exchange filing released by China Jinmao (00817.HK) on 2026-12-22 brings exit pricing for legacy upscale hotels firmly back down to earth.",
+      "According to the Hong Kong Stock Exchange discloseable transaction filing, Shanghai Jinmao signed an equity transfer agreement with Shenzhen Luanmao following a public listing at the China Beijing Equity Exchange. The transaction transfers 100% equity in Jinmao Shenzhen Investment—the holding company whose sole property is the 402-key JW Marriott Hotel Shenzhen, opened in 2009—at the listing floor price of RMB 1,563,236,249.22, or roughly RMB 3.8886 million per key. The deal cleared with zero premium above the floor price, carries an expected pre-tax gain of approximately RMB 730.24 million, and schedules business-registration transfer within 180 working days after full payment.",
+      "What deserves close reading is not the RMB 1.563 billion headline, but the capital structure behind it. The buyer, Shenzhen Luanmao, is backed by a holding-type real estate asset-backed special scheme managed by Shenwan Hongyuan Securities Asset Management. The ABS raised RMB 1,010 million, with Shanghai Jinmao retaining a 20% subscription and other institutional investors taking the remaining 80%.",
+      "Precision matters here: an equity transfer price is not identical to a pure real-property appraisal, a holding-type ABS is not the same vehicle as a public C-REIT, and the filing disclosed neither a Cap Rate nor post-closing renewal terms for the Marriott management contract. Respecting those disclosure limits, the transaction sends three practical signals to owners evaluating hotel exits in 2027.",
+      "First, institutional capital prices to the floor, not to sentiment. Even a core-city flagship asset cleared with zero premium. Cross-border benchmarks point to the same discipline. On 2026-12-17, Host Hotels & Resorts announced a joint venture with White Lodging covering two convention hotels in Charlotte at a Host equity value of USD 224 million and net funding of USD 104 million—implied at 10.8x 2026E EBITDA and an 8.1% Cap Rate on a non-consolidated share basis. The same day, Australia's National Rugby League acquired the 271-key Novotel Sydney International Airport for AUD 115 million (about AUD 424,400 per key). Across major markets, buyers are anchoring firmly to verifiable earnings multiples and per-key replacement discipline.",
+      "Second, a clean walk-away exit is increasingly rare; seller risk retention is often the ticket to closing an ABS. Retaining 20% of the RMB 1.01 billion scheme signals that institutional buyers want the original owner aligned with operating volatility while public exit channels remain narrow. For private or regional owners considering structured liquidity, the real question is not merely headline gross proceeds, but how much capital stays locked in subordinated or retained tranches, how cash distributions cascade, and what liquidity remains over the next three to five years.",
+      "Third, uneven net earnings translate directly into conservative pricing. The filing reported audited after-tax profit or loss of RMB 11.40 million in 2024, a loss of RMB 2.71 million in 2025, and RMB 5.59 million for the first four months of 2026 (unequal periods that cannot be directly annualized or compared). Even for a mature five-star hotel opened in 2009, depreciation, operating costs and cycle swings can produce sharp earnings fluctuations. When historical profit lacks consistency, institutional buyers price cautiously rather than capitalizing a single peak recovery year.",
+      "Equally telling is what the filing leaves undisclosed. Neither the property's Cap Rate nor post-closing arrangements for the Marriott management agreement, brand license and staffing were published. In real-world hotel transactions, management-contract duration, termination rights, incentive-fee formulas and upcoming FF&E capital needs often reshape a buyer's net present value. Owners preparing an exit should organize three dossiers before listing: three full fiscal years of verified operating cash flow and true capital expenditure, key constraints inside brand or franchise agreements, and a clear transition plan for brand continuity and staff.",
+      "That brings owners back to the core decision: hold through 2027 waiting for a stronger cycle, or accept structured liquidity now? The right call turns less on headline market optimism than on debt duration, funding cost and whether the asset consistently generates verifiable cash flow. When holding requires ongoing capital injections that outpace cash returns, clearing at a disciplined floor price to restore balance-sheet flexibility can serve owners better than waiting indefinitely for a premium buyer.",
+      "Note: This analysis draws strictly on publicly disclosed filings to illustrate commercial and exit-pricing frameworks. It does not constitute valuation, audit, legal, tax or investment advice. Any specific disposal or securitization requires audited financial records, independent appraisals, contract review and qualified professional counsel.",
+      "Before putting a flagship hotel on the market, ask one blunt test question: strip away the address and the brand logo, and looking only at the past 36 months of verified operating cash flow, would you willingly buy the retained 20% slice yourself?"
+    ],
+    "gateMeta": {
+      "topicApproval": "approved by chair on 2026-12-26",
+      "publicationApproval": "approved by chair on 2026-12-26",
+      "bilingualParagraphCount": 12,
+      "primaryKeyword": "酒店持有型ABS",
+      "zeroMarkdownCheck": "passed",
+      "bannedTermsCheck": "passed"
+    }
+  }
+}
