@@ -13,6 +13,11 @@ import ArticleNeighbors from '@/components/ArticleNeighbors'
 
 const storedValueRefundSlug = 'hotel-stored-value-card-refund-rules-2026-11-07'
 const cashGuestsSlug = 'hotel-self-check-in-cash-guests'
+const aiGuestOpsPilotSlug = 'ai-guest-ops-without-replacing-pms-four-pilot-gates-2026-12-31'
+const aiGuestOpsPilotTags = {
+  zh: ['酒店AI试点', '酒店PMS外挂工具', '住中工单管理'],
+  en: ['hotel AI pilot', 'PMS overlay tools', 'hotel guest operations'],
+}
 const cashGuestsSeoDescription = {
   zh: '酒店采用自助办理入住，现金客人如何接待？从人工承接权限、房费和约定押金的凭据、支付与依法登记到故障切换，梳理一条可核对的接待路径，避免重复收费或绕过登记条件。',
   en: 'How should hotels using self-service check-in serve cash-paying guests? Map a checkable reception process covering staff authority, records for room charges and agreed deposits, payment, legally required registration and backup procedures, without duplicate charges or bypassing registration conditions.',
@@ -73,7 +78,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? winterFireTags
       : slug === cashGuestsSlug
         ? cashGuestsKeywords[isZh ? 'zh' : 'en']
-        : articleData.tags
+        : slug === aiGuestOpsPilotSlug
+          ? aiGuestOpsPilotTags[isZh ? 'zh' : 'en']
+          : articleData.tags
   const canonical = `https://www.marvelbros.com/${lang}/lean/article/${slug}`
 
   return {
@@ -141,7 +148,9 @@ export default async function LeanArticlePage({ params }: { params: Promise<{ la
       ? winterFireTags
       : slug === cashGuestsSlug
         ? cashGuestsKeywords[isZh ? 'zh' : 'en']
-        : articleData.tags
+        : slug === aiGuestOpsPilotSlug
+          ? aiGuestOpsPilotTags[isZh ? 'zh' : 'en']
+          : articleData.tags
   const articleContent = isZh ? articleData.contentZh : (articleData.contentEn?.trim() || articleData.contentZh)
   const displayContent = (() => {
     if (slug === cashGuestsSlug) {
@@ -413,6 +422,11 @@ ${heading}
       }
       return text
     }
+    if (slug === aiGuestOpsPilotSlug) {
+      return articleContent.startsWith(`${articleTitle}\n\n`)
+        ? articleContent.slice(articleTitle.length + 2)
+        : articleContent
+    }
     const energyArticle = slug === 'hotel-energy-management-after-golden-week-2026-10-07'
 
     if (!energyArticle && slug !== 'hotel-orders-cash-shortage-operating-loan-2026-09-29') return articleContent
@@ -575,7 +589,7 @@ ${heading}
           <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
             <span className="flex items-center gap-1.5">
               <User className="h-3.5 w-3.5 text-[#b08d57]" />
-              {(slug === 'hotel-winter-fire-inspection-rectification-evidence-2026-11-15' || slug === cashGuestsSlug) && !isZh ? 'MarvelBros C&T' : articleData.author}
+              {(slug === 'hotel-winter-fire-inspection-rectification-evidence-2026-11-15' || slug === cashGuestsSlug || slug === aiGuestOpsPilotSlug) && !isZh ? 'MarvelBros C&T' : articleData.author}
             </span>
             <time dateTime={articleData.date} className="flex items-center gap-1.5 tabular-nums">
               <Clock className="h-3.5 w-3.5 text-[#b08d57]" />
