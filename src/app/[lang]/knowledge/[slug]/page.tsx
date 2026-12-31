@@ -1,3 +1,4 @@
+import articles20261231 from './articles-2026-12-31.json'
 import articles20261226 from './articles-2026-12-26.json'
 import articles20261222 from './articles-2026-12-22.json'
 import articles20261219 from './articles-2026-12-19.json'
@@ -98,6 +99,7 @@ export const articlesData: Record<string, {
   content: string[]
   contentEn?: string[]
 }> = {
+  ...articles20261231,
   ...articles20261226,
   ...articles20261222,
   ...articles20261219,

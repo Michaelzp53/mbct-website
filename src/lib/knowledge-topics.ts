@@ -75,6 +75,7 @@ export function getPrimaryTopic(article: KnowledgeLike): PrimaryTopic {
   if (title === "从 RevPAR 到 GOPPAR：酒店精益经营管理的三张利润流失体检表") return 'operations'
   if (title === "酒店收购底价怎么定：从验真现金流倒推买方最高出价与撤退线") return 'investment'
   if (title === "酒店借持有型ABS退出怎么定价：金茂深圳JW万豪底价成交的三个信号") return 'investment'
+  if (title === "账面营收涨了，年底落袋没多？2027 酒店业主必核的六笔“扣款账”") return 'operations'
   if (title === "酒店餐饮，该自营还是外包") return 'operations'
   if (title === "酒店早餐含在房价里，账应该怎么拆") return 'operations'
   if (title === "酒店宴会，这场会该不该接") return 'operations'

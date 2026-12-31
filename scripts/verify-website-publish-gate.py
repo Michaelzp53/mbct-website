@@ -227,8 +227,8 @@ def extract_key_numbers(text: str) -> set[str]:
         v = cn_to_num(m.group(1))
         if v is not None:
             nums.add(fmt_num(v) + "%")
-    # 2) Chinese X成 (excluding 成本/成为/成立/成交/成长/成果/成功/成员/成熟)
-    for m in re.finditer(r"([一二两三四五六七八九])成(?!本|为|立|交|长|果|功|员|熟)", clean):
+    # 2) Chinese X成 (excluding 成本/成为/成立/成交/成长/成果/成功/成员/成熟 and approximate ranges like 五六成)
+    for m in re.finditer(r"(?<![一二两三四五六七八九])([一二两三四五六七八九])成(?!本|为|立|交|长|果|功|员|熟)", clean):
         v = CN_DIG.get(m.group(1))
         if v is not None:
             nums.add(f"{v * 10}%")
@@ -236,10 +236,14 @@ def extract_key_numbers(text: str) -> set[str]:
     for m in re.finditer(r"(?<![A-Za-z0-9])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:%|percent\b)", clean, re.I):
         v = float(m.group(1).replace(",", ""))
         nums.add(fmt_num(v) + "%")
-    # 4) Chinese scaled quantities: 万 / 亿
-    for m in re.finditer(r"([零〇一二两三四五六七八九十百千\d.,]+)(万|亿)", clean):
+    # 4) Chinese scaled quantities: 万 / 亿 (allow pangu space; skip purely vague phrases like 几十万/上百万/数百亿)
+    for m in re.finditer(r"([零〇一二两三四五六七八九十百千\d.,]+)\s*(万|亿)", clean):
+        raw_num = m.group(1)
+        prev_ch = clean[m.start() - 1] if m.start() > 0 else ""
+        if prev_ch in "几数上" and not re.search(r"\d", raw_num) and re.fullmatch(r"[十百千]+", raw_num):
+            continue
         scale = 10000 if m.group(2) == "万" else 100000000
-        v = cn_to_num(m.group(1))
+        v = cn_to_num(raw_num)
         if v is not None and v > 0:
             nums.add(fmt_num(v * scale))
     # 5) English scaled quantities: thousand / million / billion
@@ -247,6 +251,10 @@ def extract_key_numbers(text: str) -> set[str]:
         v = float(m.group(1).replace(",", ""))
         mult = {"thousand": 1e3, "million": 1e6, "billion": 1e9}[m.group(2).lower()]
         nums.add(fmt_num(v * mult))
+    # 5b) English month names (Oct/Nov/Dec) in date expressions matching Chinese 10/11/12 月
+    en_months = {"october": "10", "november": "11", "december": "12"}
+    for m in re.finditer(r"\b(october|november|december)\b(?=\s+\d{1,2}\b|\s+\d{4}\b)", clean, re.I):
+        nums.add(en_months[m.group(1).lower()])
     # 6) Standalone Arabic numbers >= 10 or decimals (excluding already scaled/percentage tokens)
     for m in re.finditer(
         r"(?<![A-Za-z0-9.-])(\d+(?:,\d{3})*(?:\.\d+)?)(?![0-9])(?!\.[0-9])(?!,[0-9])(?!\s*(?:%|percent\b|万|亿|thousand\b|million\b|billion\b))",
