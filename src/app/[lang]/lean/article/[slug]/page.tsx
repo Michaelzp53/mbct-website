@@ -18,6 +18,11 @@ const aiGuestOpsPilotTags = {
   zh: ['酒店AI试点', '酒店PMS外挂工具', '住中工单管理'],
   en: ['hotel AI pilot', 'PMS overlay tools', 'hotel guest operations'],
 }
+const channelOutageGuardrailsSlug = 'hotel-channel-outage-overbooking-reconciliation-guardrails-2027-01-02'
+const channelOutageGuardrailsTags = {
+  zh: ['酒店渠道直连断线', '酒店防超售', '渠道人工对账', '酒店系统风控', '酒店精益经营管理'],
+  en: ['hotel channel manager outage', 'hotel overbooking prevention', 'OTA reconciliation checklist', 'hospitality system risk control', 'lean hotel operations'],
+}
 const cashGuestsSeoDescription = {
   zh: '酒店采用自助办理入住，现金客人如何接待？从人工承接权限、房费和约定押金的凭据、支付与依法登记到故障切换，梳理一条可核对的接待路径，避免重复收费或绕过登记条件。',
   en: 'How should hotels using self-service check-in serve cash-paying guests? Map a checkable reception process covering staff authority, records for room charges and agreed deposits, payment, legally required registration and backup procedures, without duplicate charges or bypassing registration conditions.',
@@ -80,7 +85,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         ? cashGuestsKeywords[isZh ? 'zh' : 'en']
         : slug === aiGuestOpsPilotSlug
           ? aiGuestOpsPilotTags[isZh ? 'zh' : 'en']
-          : articleData.tags
+          : slug === channelOutageGuardrailsSlug
+            ? channelOutageGuardrailsTags[isZh ? 'zh' : 'en']
+            : articleData.tags
   const canonical = `https://www.marvelbros.com/${lang}/lean/article/${slug}`
 
   return {
@@ -150,7 +157,9 @@ export default async function LeanArticlePage({ params }: { params: Promise<{ la
         ? cashGuestsKeywords[isZh ? 'zh' : 'en']
         : slug === aiGuestOpsPilotSlug
           ? aiGuestOpsPilotTags[isZh ? 'zh' : 'en']
-          : articleData.tags
+          : slug === channelOutageGuardrailsSlug
+            ? channelOutageGuardrailsTags[isZh ? 'zh' : 'en']
+            : articleData.tags
   const articleContent = isZh ? articleData.contentZh : (articleData.contentEn?.trim() || articleData.contentZh)
   const displayContent = (() => {
     if (slug === cashGuestsSlug) {
@@ -589,14 +598,14 @@ ${heading}
           <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
             <span className="flex items-center gap-1.5">
               <User className="h-3.5 w-3.5 text-[#b08d57]" />
-              {(slug === 'hotel-winter-fire-inspection-rectification-evidence-2026-11-15' || slug === cashGuestsSlug || slug === aiGuestOpsPilotSlug) && !isZh ? 'MarvelBros C&T' : articleData.author}
+              {(slug === 'hotel-winter-fire-inspection-rectification-evidence-2026-11-15' || slug === cashGuestsSlug || slug === aiGuestOpsPilotSlug || slug === channelOutageGuardrailsSlug) && !isZh ? 'MarvelBros C&T' : articleData.author}
             </span>
             <time dateTime={articleData.date} className="flex items-center gap-1.5 tabular-nums">
               <Clock className="h-3.5 w-3.5 text-[#b08d57]" />
               {articleData.date}
             </time>
             <span className="ml-auto">
-              {articleData.readTime} {isZh ? '分钟阅读' : 'min read'}
+              {(isZh ? articleData.readTimeMinutesByLang?.zh : articleData.readTimeMinutesByLang?.en) ?? articleData.readTimeMinutes ?? articleData.readTime} {isZh ? '分钟阅读' : 'min read'}
             </span>
           </div>
         </div>
